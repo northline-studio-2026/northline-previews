@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Northline Studio — Fast Websites That Turn Searches Into Phone Calls</title>
-<meta name="description" content="Northline Studio builds fast, mobile-first websites for local service businesses. Live in 48 hours. $499 flat. No monthly lock-in.">
+<meta name="description" content="Northline Studio builds fast, mobile-first websites for local service businesses. Live in 48 hours. Founding offer $349 (usually $499). No monthly lock-in.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@
     </a>
     <nav class="hidden md:flex gap-7 text-sm font-medium text-slate-600">
       <a href="#work" class="hover:text-slate-900">Work</a>
+      <a href="#calculator" class="hover:text-slate-900">Calculator</a>
       <a href="#pricing" class="hover:text-slate-900">Pricing</a>
       <a href="#process" class="hover:text-slate-900">Process</a>
       <a href="#faq" class="hover:text-slate-900">FAQ</a>
@@ -42,7 +43,7 @@
       <p class="text-lg text-slate-600 mt-5 leading-relaxed">We rebuild slow, outdated local business websites into fast, mobile-first pages built for one job: more phone calls, more quote requests, more bookings.</p>
       <div class="flex flex-wrap gap-3 mt-7">
         <a href="#contact" class="bg-slate-900 text-white font-semibold px-6 py-3.5 rounded-full hover:bg-slate-700">See My Free Preview →</a>
-        <a href="#pricing" class="border border-slate-300 font-semibold px-6 py-3.5 rounded-full hover:border-slate-900">See pricing — $499 flat</a>
+        <a href="#pricing" class="border border-slate-300 font-semibold px-6 py-3.5 rounded-full hover:border-slate-900">See pricing — from $349</a>
       </div>
       <p class="text-sm text-slate-500 mt-4">No contracts. No setup fees. You own your website outright.</p>
       <div class="flex gap-6 mt-8 text-sm">
@@ -94,15 +95,84 @@
   </div>
 </section>
 
+<!-- ROI Calculator -->
+<section id="calculator" class="max-w-6xl mx-auto px-5 py-14">
+  <div class="text-center max-w-2xl mx-auto">
+    <p class="inline-block text-xs font-bold tracking-widest uppercase bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">Free tool &nbsp;•&nbsp; No email needed</p>
+    <h2 class="serif text-3xl md:text-4xl font-bold mt-4">See how many leads a slow website costs you per month</h2>
+    <p class="text-slate-600 mt-3 leading-relaxed">Move the sliders to match your business. We compare your current site against a fast, quote-ready site — and show you the gap.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 mt-10 max-w-5xl mx-auto items-stretch">
+    <!-- Inputs -->
+    <div class="border border-slate-200 rounded-2xl p-6 md:p-8">
+      <div>
+        <div class="flex justify-between items-baseline">
+          <label for="calc-visitors" class="font-bold text-sm">Monthly website visitors</label>
+          <span id="out-visitors" class="font-extrabold text-lg">1,000</span>
+        </div>
+        <input id="calc-visitors" type="range" min="100" max="50000" step="100" value="1000" class="w-full mt-3 accent-slate-900" aria-label="Monthly website visitors">
+        <div class="flex justify-between text-xs text-slate-400 mt-1"><span>100</span><span>50,000</span></div>
+      </div>
+
+      <div class="mt-8">
+        <div class="flex justify-between items-baseline">
+          <label for="calc-rate" class="font-bold text-sm">Your current conversion rate</label>
+          <span id="out-rate" class="font-extrabold text-lg">1.0%</span>
+        </div>
+        <input id="calc-rate" type="range" min="0.5" max="10" step="0.5" value="1" class="w-full mt-3 accent-slate-900" aria-label="Current conversion rate">
+        <div class="flex justify-between text-xs text-slate-400 mt-1"><span>0.5%</span><span>10%</span></div>
+        <p class="text-xs text-slate-500 mt-2">Share of visitors who call, message or request a quote today.</p>
+      </div>
+
+      <div class="mt-8">
+        <p class="font-bold text-sm">Average value of one job</p>
+        <div class="flex flex-wrap gap-2 mt-3" id="calc-job-btns">
+          <button type="button" data-value="100" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$100</button>
+          <button type="button" data-value="250" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$250</button>
+          <button type="button" data-value="500" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full bg-slate-900 text-white border-slate-900">$500</button>
+          <button type="button" data-value="1000" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$1,000</button>
+          <button type="button" data-value="2500" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$2,500</button>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-8 leading-relaxed">Assumption shown on screen: a fast, quote-ready website converts <strong class="text-slate-700">3% of visitors</strong> into calls or quote requests. Your current rate is whatever you set above.</p>
+    </div>
+
+    <!-- Results -->
+    <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 flex flex-col">
+      <p class="text-xs font-bold tracking-widest uppercase text-slate-400">Your estimated monthly gap</p>
+      <div class="mt-5">
+        <p class="text-sm text-slate-300">Leads lost per month</p>
+        <p class="mt-1"><span id="out-leads-lost" class="text-5xl font-extrabold">20</span> <span class="text-slate-400 text-sm">leads / month</span></p>
+        <p class="text-xs text-slate-400 mt-1">Illustrative estimate</p>
+      </div>
+      <div class="mt-6">
+        <p class="text-sm text-slate-300">Revenue lost per month</p>
+        <p class="mt-1"><span id="out-revenue-lost" class="text-5xl font-extrabold">$10,000</span> <span class="text-slate-400 text-sm">/ month</span></p>
+        <p class="text-xs text-slate-400 mt-1">Illustrative estimate</p>
+      </div>
+      <div class="border-t border-slate-700 mt-7 pt-5 text-sm text-slate-300 space-y-1.5">
+        <p>Your site now: <strong class="text-white"><span id="out-leads-now">10</span> leads / month</strong></p>
+        <p>At a 3% conversion rate: <strong class="text-white"><span id="out-leads-potential">30</span> leads / month</strong></p>
+      </div>
+      <p id="calc-note" class="text-sm text-emerald-300 mt-5 hidden">Your site already converts at 3% or better — a faster site would mainly protect that rate, not add leads.</p>
+      <a href="mailto:tikzyre3@gmail.com?subject=Free%20website%20preview%20for%20my%20business" class="block text-center bg-white text-slate-900 font-bold py-3.5 rounded-full mt-7 hover:bg-slate-100">Get your free preview →</a>
+      <p class="text-xs text-slate-400 mt-4 text-center">Free preview first — you pay nothing until you approve it. Illustrative estimates only, not a guarantee of results.</p>
+    </div>
+  </div>
+</section>
+
 <!-- Pricing -->
 <section id="pricing" class="max-w-6xl mx-auto px-5 py-14">
   <h2 class="serif text-3xl md:text-4xl font-bold text-center">Simple, flat pricing. No surprises.</h2>
   <p class="text-center text-slate-600 mt-3">Most local agencies charge $2,000–$5,000 for this. We keep it lean — and fast.</p>
   <div class="grid md:grid-cols-2 gap-6 mt-10 max-w-4xl mx-auto">
     <div class="border-2 border-slate-900 rounded-2xl p-7 relative">
-      <span class="absolute -top-3 left-6 bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</span>
+      <span class="absolute -top-3 left-6 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">FOUNDING OFFER — FIRST 5 CLIENTS</span>
       <h3 class="font-bold text-xl">Express Website Launch</h3>
-      <p class="mt-2"><span class="text-4xl font-extrabold">$499</span> <span class="text-slate-500">one-time</span></p>
+      <p class="mt-2"><span class="text-4xl font-extrabold">$349</span> <span class="text-slate-500">one-time</span> <span class="text-slate-400 line-through ml-1">$499</span></p>
+      <p class="text-sm text-slate-600 mt-1">Founding offer for the first 5 clients — then back to the standard $499.</p>
       <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
         <li>✓ Complete 5-section mobile-first website</li>
         <li>✓ Click-to-Call + Get a Free Quote buttons</li>
@@ -112,7 +182,7 @@
         <li>✓ You own the website outright</li>
       </ul>
       <a href="#contact" class="block text-center bg-slate-900 text-white font-semibold py-3 rounded-full mt-7">Start with a free preview →</a>
-      <p class="text-xs text-slate-500 mt-3 text-center">50% deposit ($250) to start · 50% on launch · Payoneer / Wise / bank wire</p>
+      <p class="text-xs text-slate-500 mt-3 text-center">50% deposit ($175) to start · 50% ($174) on launch · Payoneer / Wise / bank wire</p>
     </div>
     <div class="border border-slate-200 rounded-2xl p-7">
       <h3 class="font-bold text-xl">Monthly Care &amp; Growth Plan</h3>
@@ -150,7 +220,7 @@
     <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">Do I own the website?</summary><p class="text-slate-600 mt-2">Yes — 100%. After final payment, the site, files and content are yours.</p></details>
     <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">What about hosting and my domain?</summary><p class="text-slate-600 mt-2">You keep your domain in your own account. We connect the new site to it at launch. Hosting is covered in the $99/mo Care Plan, or we can set you up on a low-cost host of your choice.</p></details>
     <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">Can we change photos, colours or wording?</summary><p class="text-slate-600 mt-2">Absolutely — two rounds of tweaks are included before launch, and unlimited minor updates are included in the Care Plan.</p></details>
-    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">How does payment work from the US / UK / UAE?</summary><p class="text-slate-600 mt-2">50% deposit ($250) via Payoneer, Wise or international bank wire before we finalize, and the remaining 50% when your site goes live. You'll get a proper invoice for both.</p></details>
+    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">How does payment work from the US / UK / UAE?</summary><p class="text-slate-600 mt-2">50% deposit via Payoneer, Wise or international bank wire before we finalize — $175 on the $349 founding offer ($250 on the standard $499) — and the remaining 50% when your site goes live. You'll get a proper invoice for both.</p></details>
     <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">What if I don't like the preview?</summary><p class="text-slate-600 mt-2">Then you pay nothing. The preview is free, with no obligation — if it's not for you, just tell us.</p></details>
   </div>
 </section>
@@ -171,5 +241,43 @@
     <span>Fast, mobile-first websites for local service businesses.</span>
   </div>
 </footer>
+<script>
+(function(){
+  // ROI calculator — assumption: a fast, quote-ready site converts 3% of visitors.
+  var TARGET_RATE = 0.03;
+  var visitorsEl = document.getElementById('calc-visitors');
+  var rateEl = document.getElementById('calc-rate');
+  var jobValue = 500;
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function money(n){ return '$' + n.toLocaleString('en-US'); }
+  function update(){
+    var v = parseInt(visitorsEl.value, 10);
+    var c = parseFloat(rateEl.value) / 100;
+    document.getElementById('out-visitors').textContent = fmt(v);
+    document.getElementById('out-rate').textContent = parseFloat(rateEl.value).toFixed(1) + '%';
+    var leadsNow = Math.round(v * c);
+    var leadsPotential = Math.round(v * TARGET_RATE);
+    var leadsLost = Math.max(0, leadsPotential - leadsNow);
+    document.getElementById('out-leads-now').textContent = fmt(leadsNow);
+    document.getElementById('out-leads-potential').textContent = fmt(leadsPotential);
+    document.getElementById('out-leads-lost').textContent = fmt(leadsLost);
+    document.getElementById('out-revenue-lost').textContent = money(leadsLost * jobValue);
+    document.getElementById('calc-note').classList.toggle('hidden', leadsLost > 0);
+  }
+  visitorsEl.addEventListener('input', update);
+  rateEl.addEventListener('input', update);
+  document.querySelectorAll('#calc-job-btns .job-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      jobValue = parseInt(btn.getAttribute('data-value'), 10);
+      document.querySelectorAll('#calc-job-btns .job-btn').forEach(function(b){
+        b.classList.remove('bg-slate-900','text-white','border-slate-900');
+      });
+      btn.classList.add('bg-slate-900','text-white','border-slate-900');
+      update();
+    });
+  });
+  update();
+})();
+</script>
 </body>
 </html>
