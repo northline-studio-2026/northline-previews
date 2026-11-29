@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Agency &mdash; Luxury Houses, Villas &amp; Plots, Islamabad</title>
+<meta name="description" content="Land Agency — real estate agency in Islamabad for luxury houses, villas and plots. Example listings from their reels: 1-kanal houses from Rs 1.65 crore, 5-marla villas from Rs 3.10 crore, G-14 plots Rs 1.35–3.60 crore. Enquire direct on WhatsApp. 4.8 stars from 12 Google reviews.">
+<style>
+  :root{
+    --paper:#F7F4EE; --paper2:#EFE9DC; --card:#FFFDF8;
+    --ink:#14201B; --ink2:#22312A; --muted:#5A6A60;
+    --gold:#B08A3C; --goldlight:#D9B96A; --golddeep:#8A6A24;
+    --green:#1E3A2E; --green2:#16301F; --line:#D8CDB8;
+    --wa:#25D366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;padding-bottom:76px}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  img{max-width:100%}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--green2);color:var(--paper);padding:11px 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .topbar .stars{color:var(--goldlight);font-weight:700;letter-spacing:.02em}
+  .topbar a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--gold)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:58px 0 8px}
+  .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:start}
+  .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--golddeep);font-weight:700;margin-bottom:16px}
+  h1{font-size:54px;line-height:1.04;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--golddeep)}
+  .lede{font-size:18px;margin:20px 0 26px;max-width:520px;color:#2C3A32}
+  .lede strong{color:var(--golddeep)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-size:15px;font-weight:700;padding:14px 22px;border-radius:3px;text-decoration:none}
+  .btn-dark{background:var(--green2);color:var(--paper)}
+  .btn-line{border:2px solid var(--green2);color:var(--green2)}
+  .rating-strip{margin-top:28px;border-top:2px solid var(--green2);padding-top:16px;font-size:14px}
+  .rating-strip b{font-size:20px}
+  .rating-strip a{color:var(--golddeep);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold)}
+
+  /* CSS-only hero visual */
+  .hero-visual{position:relative;margin-top:36px;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,#2C4A3A 0%,#16301F 55%,#0E241A 100%);min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(217,185,106,.5) 0%,rgba(217,185,106,0) 68%);top:-110px;right:-70px}
+  .hero-visual::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(247,244,238,.3);bottom:-70px;left:-60px}
+  .hero-visual .word{position:relative;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:82px;line-height:.95;color:var(--paper);letter-spacing:-.01em}
+  .hero-visual .word span{display:block;font-size:18px;font-style:normal;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:14px;color:var(--goldlight)}
+  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--paper);color:var(--green2);border-radius:50%;width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .hero-visual .seal b{font-size:22px;color:var(--golddeep)}
+  .hero-visual .tag{position:relative;background:rgba(14,36,26,.88);color:var(--paper);font-size:13px;font-weight:600;padding:11px 14px;border-radius:3px;max-width:300px;line-height:1.45;margin-top:18px}
+
+  /* ---------- the fix ---------- */
+  .fix{background:var(--green2);color:var(--paper);padding:52px 0;margin-top:58px}
+  .fix h2{font-size:31px;margin-bottom:6px}
+  .fix .sub{color:#DCE5DB;font-size:16px;margin-bottom:28px;max-width:680px}
+  .fix-row{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-top:1px solid #3D5A49}
+  .fix-row .num{font-size:26px;font-weight:700;color:var(--goldlight)}
+  .fix-row h3{font-size:21px;margin-bottom:4px}
+  .fix-row p{color:#DCE5DB;font-size:15px}
+
+  /* ---------- listings ---------- */
+  .listings{padding:58px 0}
+  .listings h2{font-size:31px;margin-bottom:6px}
+  .listings .sub{font-size:16px;color:var(--muted);margin-bottom:8px;max-width:680px}
+  .listings .label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--golddeep);margin-bottom:26px}
+  .list-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .list-card{border:2px solid var(--green2);border-radius:6px;padding:26px 22px;background:var(--card)}
+  .list-card.dark{background:var(--green);color:var(--paper);border-color:var(--green)}
+  .list-card .num{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--golddeep);margin-bottom:10px}
+  .list-card.dark .num{color:var(--goldlight)}
+  .list-card h3{font-size:23px;margin-bottom:6px}
+  .list-card .price{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:700;color:var(--golddeep);margin:6px 0 10px}
+  .list-card.dark .price{color:var(--goldlight)}
+  .list-card p{font-size:15px;color:var(--muted)}
+  .list-card.dark p{color:#DCE5DB}
+  .list-card .cta{margin-top:16px;font-size:14px;font-weight:700}
+  .list-card .cta a{color:var(--golddeep);text-decoration:none;border-bottom:2px solid var(--gold)}
+  .list-card.dark .cta a{color:var(--goldlight)}
+
+  /* ---------- services ---------- */
+  .services{padding:56px 0;background:var(--paper2)}
+  .services h2{font-size:31px;margin-bottom:6px}
+  .services .sub{font-size:16px;color:var(--muted);margin-bottom:30px;max-width:680px}
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .svc-card{background:var(--card);border-radius:6px;padding:26px 22px;border-top:4px solid var(--gold)}
+  .svc-card h3{font-size:22px;margin-bottom:8px}
+  .svc-card p{font-size:15px;color:var(--muted)}
+
+  /* ---------- reviews ---------- */
+  .reviews{padding:54px 0}
+  .reviews .big{font-size:46px;font-weight:700;line-height:1.1}
+  .reviews .big span{color:var(--golddeep)}
+  .reviews p{font-size:16px;color:var(--muted);max-width:580px;margin-top:10px}
+  .reviews a{color:var(--golddeep);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+
+  /* ---------- enquiry form ---------- */
+  .book{padding:56px 0;background:var(--paper2)}
+  .book .card{background:var(--card);border:2px solid var(--green2);border-radius:6px;padding:30px 26px;max-width:660px}
+  .book h2{font-size:28px;margin-bottom:6px}
+  .book .sub{font-size:15px;color:var(--muted);margin-bottom:22px}
+  .book label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:16px 0 6px}
+  .book input,.book select{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #D8CDB8;border-radius:3px;background:var(--paper);color:var(--ink)}
+  .book input:focus,.book select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .book .type-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .book .type-row label{margin:0}
+  .book .type-pill{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #D8CDB8;border-radius:3px;padding:12px 6px;font-size:14px;font-weight:700;cursor:pointer;background:var(--paper);text-transform:none;letter-spacing:0;color:var(--ink);text-align:center}
+  .book .type-pill input{position:absolute;opacity:0;width:1px;height:1px}
+  .book .type-pill:has(input:checked){background:var(--green2);color:var(--paper);border-color:var(--green2)}
+  .book .fine{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--green2);color:var(--paper);padding:42px 0 28px}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer h3{font-size:22px;margin-bottom:10px}
+  footer p,footer a{font-size:14px;line-height:1.8;color:#DCE5DB;text-decoration:none}
+  footer a{border-bottom:1px solid var(--gold)}
+  footer .note{grid-column:1/-1;border-top:1px solid #3D5A49;padding-top:16px;font-size:12px;color:#A9BCAC}
+
+  /* ---------- sticky bar ---------- */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,36,26,.97);box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .stickybar .wrap{display:flex;gap:12px;padding:12px 20px}
+  .stickybar a{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:3px;text-decoration:none}
+  .stickybar .wa{background:var(--wa);color:#fff}
+  .stickybar .call{background:var(--paper);color:var(--green2)}
+
+  @media(max-width:720px){
+    h1{font-size:38px}
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-visual{margin-top:8px;min-height:330px}
+    .hero-visual .word{font-size:56px}
+    .hero-visual .seal{width:88px;height:88px}
+    .list-grid,.svc-grid{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+    .reviews .big{font-size:34px}
+    .book .type-row{grid-template-columns:1fr}
+    .topbar .wrap{font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span>Land Agency &middot; Islamabad</span>
+    <span><span class="stars">&#9733; 4.8</span> &nbsp;12 Google reviews</span>
+    <a href="https://www.instagram.com/landagency70" target="_blank" rel="noopener">@landagency70 &middot; 6.1K followers</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Real Estate Agency &middot; Islamabad, Pakistan</p>
+      <h1>Luxury homes in Islamabad, <em>found properly.</em></h1>
+      <p class="lede">Land Agency deals in <strong>luxury houses of 1 kanal and above</strong> — but their current site still shows placeholder text where services should be, with no property listings, no prices, no search and no contact details on the homepage. This is what a proper page looks like.</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="https://wa.me/923357070567" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn btn-line" href="#listings">See example listings</a>
+      </div>
+      <p class="rating-strip"><b>&#9733; 4.8</b> &nbsp;from 12 Google reviews &mdash; Islamabad &middot; WhatsApp <a href="https://wa.me/923357070567" target="_blank" rel="noopener">0335 7070567</a></p>
+    </div>
+    <div class="hero-visual">
+      <div class="seal"><b>&#9733; 4.8</b>12 Google<br>reviews</div>
+      <div class="word">Land<span>Agency &middot; Islamabad</span></div>
+      <div class="tag">Luxury houses, villas &amp; plots — Islamabad, Pakistan</div>
+    </div>
+  </div>
+</section>
+
+<section class="fix">
+  <div class="wrap">
+    <h2>What a proper page fixes</h2>
+    <p class="sub">Today landagency.com.pk is a broken 2022 template — all four service descriptions are still placeholder text, and a buyer finds no listings, no prices, no search and no way to reach the agency from the homepage. Three things a real page adds:</p>
+    <div class="fix-row">
+      <div class="num">01</div>
+      <div><h3>Real listings, with real prices</h3><p>Actual houses, villas and plots with prices on the page — so a buyer can see what is on offer before picking up the phone.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">02</div>
+      <div><h3>Services written in plain words</h3><p>Buying, selling and plots, each explained properly — not placeholder text sitting where the services should be.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">03</div>
+      <div><h3>An enquiry that reaches them</h3><p>One form, straight to WhatsApp — your name, what you are looking for, your budget and your area, already in the message.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="listings" id="listings">
+  <div class="wrap">
+    <h2>Example listings</h2>
+    <p class="sub">Prices Land Agency has shown on their own Instagram reels — shown here as examples of what they deal in. Ask on WhatsApp for what is on the market right now.</p>
+    <p class="label">Examples from Land Agency&rsquo;s Instagram reels</p>
+    <div class="list-grid">
+      <div class="list-card">
+        <p class="num">01 &middot; House</p>
+        <h3>1-Kanal House</h3>
+        <p class="price">Rs 1.65 crore</p>
+        <p>Luxury 1-kanal houses in Islamabad — the kind of home Land Agency specialises in.</p>
+        <p class="cta"><a href="https://wa.me/923357070567?text=Hi%20Land%20Agency!%20I%20am%20interested%20in%20a%201-kanal%20house%20in%20Islamabad.%20Please%20share%20details." target="_blank" rel="noopener">Ask about 1-kanal houses &rarr;</a></p>
+      </div>
+      <div class="list-card dark">
+        <p class="num">02 &middot; Villa</p>
+        <h3>5-Marla Villa</h3>
+        <p class="price">Rs 3.10 crore</p>
+        <p>5-marla villas — a finished home, ready to move into, in Islamabad.</p>
+        <p class="cta"><a href="https://wa.me/923357070567?text=Hi%20Land%20Agency!%20I%20am%20interested%20in%20a%205-marla%20villa%20in%20Islamabad.%20Please%20share%20details." target="_blank" rel="noopener">Ask about 5-marla villas &rarr;</a></p>
+      </div>
+      <div class="list-card">
+        <p class="num">03 &middot; Plot</p>
+        <h3>G-14 Plots</h3>
+        <p class="price">Rs 1.35&ndash;3.60 crore</p>
+        <p>Plots in G-14, Islamabad — buy land and build the house you want, where you want it.</p>
+        <p class="cta"><a href="https://wa.me/923357070567?text=Hi%20Land%20Agency!%20I%20am%20interested%20in%20a%20plot%20in%20G-14%2C%20Islamabad.%20Please%20share%20details." target="_blank" rel="noopener">Ask about G-14 plots &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2>What Land Agency does</h2>
+    <p class="sub">Three services, written out properly — the part their current site never got past placeholder text for.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <h3>Buying a home</h3>
+        <p>Tell Land Agency what you are looking for — house, villa or plot, your budget and your preferred area — and they will show you homes that actually match, starting with the luxury 1-kanal houses they know best.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Selling your property</h3>
+        <p>Putting a house or plot on the market in Islamabad? Land Agency lists it, shows it to serious buyers, and handles the back-and-forth until the deal is done.</p>
+      </div>
+      <div class="svc-card">
+        <h3>Plots &amp; land</h3>
+        <p>From plots in G-14 to land elsewhere in Islamabad, they help you buy the right piece of ground at the right price — then you build on your own terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <p class="big"><span>&#9733; 4.8</span> from 12 Google reviews</p>
+    <p>A strong rating from the twelve people who have reviewed Land Agency on Google so far. Read what they actually said before you call.</p>
+    <p style="margin-top:14px"><a href="https://www.google.com/search?q=Land+Agency+Islamabad+Google+reviews" target="_blank" rel="noopener">Read reviews on Google &rarr;</a></p>
+  </div>
+</section>
+
+<section class="book" id="enquire">
+  <div class="wrap">
+    <div class="card">
+      <h2>Enquire about a property</h2>
+      <p class="sub">Fill this in and it opens WhatsApp with your message ready to send to Land Agency. No account, no waiting on a form.</p>
+      <form id="enquiryForm">
+        <label for="ename">Your name</label>
+        <input id="ename" type="text" placeholder="Your name" required>
+        <label>Interested in</label>
+        <div class="type-row">
+          <label class="type-pill"><input type="radio" name="ptype" value="House" checked> House</label>
+          <label class="type-pill"><input type="radio" name="ptype" value="Villa"> Villa</label>
+          <label class="type-pill"><input type="radio" name="ptype" value="Plot"> Plot</label>
+        </div>
+        <label for="budget">Budget range</label>
+        <select id="budget" required>
+          <option value="" selected>Select your budget range</option>
+          <option value="Under Rs 1 crore">Under Rs 1 crore</option>
+          <option value="Rs 1 – 2 crore">Rs 1 &ndash; 2 crore</option>
+          <option value="Rs 2 – 4 crore">Rs 2 &ndash; 4 crore</option>
+          <option value="Above Rs 4 crore">Above Rs 4 crore</option>
+        </select>
+        <label for="area">Area</label>
+        <input id="area" type="text" placeholder="e.g. G-14, or any area in Islamabad" required>
+        <div style="margin-top:22px"><button class="btn btn-dark" type="submit" style="border:none;cursor:pointer;width:100%">Send enquiry on WhatsApp</button></div>
+      </form>
+      <p class="fine">This opens WhatsApp with your message ready to send to 0335 7070567. Nothing is stored anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Land Agency</h3>
+      <p>Real estate agency<br>Islamabad, Pakistan</p>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>WhatsApp / Call: <a href="https://wa.me/923357070567" target="_blank" rel="noopener">0335 7070567</a><br>
+      Instagram: <a href="https://www.instagram.com/landagency70" target="_blank" rel="noopener">@landagency70</a><br>
+      Website: <a href="https://landagency.com.pk" target="_blank" rel="noopener">landagency.com.pk</a></p>
+    </div>
+    <p class="note">Preview concept for Land Agency, Islamabad — built by Northline Studio. Rating (4.8 / 12 Google reviews), follower count (6.1K) and example listing prices as shown on Land Agency&rsquo;s Instagram reels. Example listings only — ask on WhatsApp for current availability.</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="wrap">
+    <a class="wa" href="https://wa.me/923357070567" target="_blank" rel="noopener">WhatsApp Now</a>
+    <a class="call" href="tel:+923357070567">Call 0335 7070567</a>
+  </div>
+</div>
+
+<script>
+  function buildEnquiryLink(name, ptype, budget, area) {
+    var text = "Hi Land Agency! I would like to enquire about a property.\n\nName: " + name + "\nInterested in: " + ptype + "\nBudget range: " + budget + "\nArea: " + area;
+    return "https://wa.me/923357070567?text=" + encodeURIComponent(text);
+  }
+  document.getElementById('enquiryForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('ename').value.trim();
+    var ptype = (document.querySelector('input[name="ptype"]:checked') || {}).value || "House";
+    var budget = document.getElementById('budget').value;
+    var area = document.getElementById('area').value.trim();
+    window.open(buildEnquiryLink(name, ptype, budget, area), '_blank');
+  });
+</script>
+
+</body>
+</html>
