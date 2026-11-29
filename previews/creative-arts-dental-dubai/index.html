@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Arts Dental &amp; Aesthetics — Dental &amp; Aesthetic Clinic, Jumeirah 3 Dubai</title>
+<meta name="description" content="Creative Arts Dental &amp; Aesthetics — dental and aesthetic clinic in Jumeirah 3, Dubai. Veneers and smile design, dental implants, Invisalign, in-house dental lab. Rated 4.8 from 242 patient reviews. Book on WhatsApp.">
+<style>
+  :root{
+    --ivory:#FAF7F1; --ivory2:#F3EDE2; --ink:#1E2A26; --ink2:#3C4A45;
+    --teal:#0F3D36; --teal2:#14564B; --gold:#B08D3E; --goldlight:#C9A95C;
+    --muted:#6B7A74; --line:#D8CDB8; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55;padding-bottom:76px;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* top bar */
+  .topbar{background:var(--teal);color:var(--ivory);padding:12px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar .stars{color:var(--goldlight);font-weight:700}
+  .topbar a{color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--goldlight)}
+  /* hero — asymmetric */
+  .hero{padding:56px 0 8px}
+  .hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:start}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+  h1{font-size:54px;line-height:1.04;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--teal2)}
+  .lede{font-size:18px;margin:20px 0 26px;max-width:520px}
+  .lede strong{color:var(--teal2)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-size:15px;font-weight:700;padding:14px 22px;border-radius:4px;text-decoration:none}
+  .btn-dark{background:var(--teal);color:var(--ivory)}
+  .btn-line{border:2px solid var(--teal);color:var(--teal)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .rating-strip{margin-top:26px;border-top:2px solid var(--teal);padding-top:16px;font-size:14px}
+  .rating-strip b{font-size:20px}
+  /* CSS-only hero visual */
+  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#0F3D36 0%,#14564B 48%,#0A2A25 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,92,.45) 0%,rgba(201,169,92,0) 68%);top:-90px;right:-70px}
+  .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(250,247,241,.35);bottom:-60px;left:-50px}
+  .hero-visual .word{position:relative;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:72px;line-height:.98;color:var(--ivory);letter-spacing:-.01em}
+  .hero-visual .word span{display:block;font-size:19px;font-style:normal;font-family:Arial,Helvetica,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin-top:12px;color:var(--goldlight)}
+  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--ivory);color:var(--teal);border-radius:50%;width:108px;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .hero-visual .seal b{font-size:22px;color:var(--gold)}
+  .hero-visual .tag{position:relative;background:rgba(10,42,37,.85);color:var(--ivory);font-size:13px;font-weight:600;padding:10px 14px;border-radius:4px;max-width:300px;line-height:1.4;margin-top:18px}
+  /* fix strip */
+  .fix{background:var(--teal);color:var(--ivory);padding:48px 0;margin-top:56px}
+  .fix h2{font-size:30px;margin-bottom:6px}
+  .fix .sub{color:#D9E4DE;font-size:16px;margin-bottom:28px;max-width:640px}
+  .fix-row{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid #2A5A50}
+  .fix-row .num{font-size:26px;font-weight:700;color:var(--goldlight)}
+  .fix-row h3{font-size:21px;margin-bottom:4px}
+  .fix-row p{color:#D9E4DE;font-size:15px}
+  /* treatments */
+  .treat{padding:56px 0}
+  .treat h2{font-size:30px;margin-bottom:6px}
+  .treat .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:640px}
+  .treat-row{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:baseline;padding:22px 0;border-top:2px solid var(--teal)}
+  .treat-row .num{font-size:15px;font-weight:700;color:var(--gold)}
+  .treat-row h3{font-size:22px}
+  .treat-row p{font-size:15px;color:var(--muted);margin-top:2px}
+  .treat-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .treat-card{border-radius:8px;padding:26px 22px;color:var(--ivory)}
+  .treat-card h3{font-size:22px;margin-bottom:6px}
+  .treat-card p{font-size:14px;opacity:.92}
+  .treat-card.c1{background:linear-gradient(135deg,#14564B,#0F3D36)}
+  .treat-card.c2{background:linear-gradient(135deg,#8A6D2B,#5E4A1C)}
+  .price-note{margin-top:22px;font-size:14px;color:var(--muted);border-left:3px solid var(--gold);padding-left:14px;max-width:640px}
+  /* booking band */
+  .book-band{background:var(--gold);color:#FFF9EC;padding:52px 0}
+  .book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+  .book-band h2{font-size:32px;line-height:1.1;margin-bottom:12px}
+  .book-band p{font-size:16px;margin-bottom:20px}
+  .book-band .steps{font-size:14px;line-height:1.9}
+  .book-band .steps b{color:var(--teal)}
+  .book-band .steps span+span::before{content:"\00a0\00b7\00a0"}
+  .book-card{background:var(--ivory);color:var(--ink);border-radius:8px;padding:26px}
+  .book-card h3{font-size:22px;margin-bottom:8px}
+  .book-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .btn-light{background:#FFF9EC;color:var(--teal)}
+  /* reviews */
+  .reviews{padding:52px 0}
+  .reviews .big{font-size:44px;font-weight:700}
+  .reviews .big span{color:var(--gold)}
+  .reviews p{font-size:16px;color:var(--muted);max-width:560px;margin-top:8px}
+  .reviews a{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:2px solid var(--goldlight)}
+  /* booking form */
+  .book{padding:0 0 56px}
+  .book .card{background:#fff;border:2px solid var(--teal);border-radius:8px;padding:30px 26px;max-width:640px}
+  .book h2{font-size:28px;margin-bottom:6px}
+  .book .sub{font-size:15px;color:var(--muted);margin-bottom:22px}
+  .book label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:14px 0 6px}
+  .book input,.book select{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--ivory);color:var(--ink)}
+  .book input:focus,.book select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .book .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .book .fine{font-size:13px;color:var(--muted);margin-top:14px}
+  .book .preview{margin-top:16px;background:var(--ivory2);border:1px dashed var(--line);border-radius:4px;padding:12px 14px;font-size:13px;color:var(--ink2);word-break:break-word;display:none}
+  .book .preview b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  /* footer */
+  footer{background:var(--teal);color:var(--ivory);padding:40px 0 28px}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer h3{font-size:22px;margin-bottom:10px}
+  footer p,footer a{font-size:14px;line-height:1.8;color:#D9E4DE;text-decoration:none}
+  footer a{border-bottom:1px solid var(--goldlight)}
+  footer .note{grid-column:1/-1;border-top:1px solid #2A5A50;padding-top:16px;font-size:12px;color:#9FB3AA}
+  /* sticky bottom bar */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,61,54,.97);box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .stickybar .wrap{display:flex;gap:12px;padding:12px 20px}
+  .stickybar a{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:4px;text-decoration:none}
+  .stickybar .wa{background:#25D366;color:#fff}
+  .stickybar .call{background:var(--ivory);color:var(--teal)}
+  @media(max-width:720px){
+    h1{font-size:38px}
+    .hero .wrap,.book-band .wrap{grid-template-columns:1fr}
+    .hero-visual{margin-top:8px;min-height:320px}
+    .hero-visual .word{font-size:52px}
+    .hero-visual .seal{width:88px;height:88px}
+    .book-band .steps{line-height:2.1}
+    .book-band .steps span{display:block}
+    .book-band .steps span+span::before{content:""}
+    .treat-cards{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+    .treat-row{grid-template-columns:40px 1fr}
+    .reviews .big{font-size:34px}
+    .book .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span>Creative Arts Dental &amp; Aesthetics · Jumeirah 3, Dubai</span>
+    <span><span class="stars">&#9733; 4.8</span> &nbsp;242 patient reviews</span>
+    <a href="https://wa.me/971566777537" target="_blank" rel="noopener">WhatsApp +971 56 677 7537</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Dental &amp; Aesthetic Clinic · Jumeirah 3, Dubai</p>
+      <h1>A smile designed <em>for you.</em></h1>
+      <p class="lede">Creative Arts Dental &amp; Aesthetics — <strong>rated 4.8 from 242 patient reviews</strong>. Veneers and smile design, dental implants, Invisalign and an in-house dental lab, all under one roof in Jumeirah 3. But today the clinic&rsquo;s website gives no prices and no instant booking — just a 5-step request form and a wait for a reply. This is what a page that actually books patients looks like.</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="https://wa.me/971566777537" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn btn-line" href="#treatments">See treatments</a>
+      </div>
+      <p class="rating-strip"><b>&#9733; 4.8</b> &nbsp;from 242 patient reviews &mdash; Jumeirah 3, Dubai · WhatsApp <a href="https://wa.me/971566777537" target="_blank" rel="noopener">+971 56 677 7537</a></p>
+    </div>
+    <div class="hero-visual">
+      <div class="seal"><b>&#9733; 4.8</b>242 patient<br>reviews</div>
+      <div class="word">Creative Arts<span>Dental &amp; Aesthetics</span></div>
+      <div class="tag">Veneers &amp; smile design · Dental implants · Invisalign · In-house dental lab — Jumeirah 3, Dubai</div>
+    </div>
+  </div>
+</section>
+
+<section class="fix">
+  <div class="wrap">
+    <h2>What a proper page fixes</h2>
+    <p class="sub">Today a patient has to fill in a 5-step request form and wait to hear back within working hours. Three things a real page adds:</p>
+    <div class="fix-row">
+      <div class="num">01</div>
+      <div><h3>Book in under a minute</h3><p>Pick a treatment, pick a day and time, send it on WhatsApp. No 5-step form, no waiting for a reply to start the booking.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">02</div>
+      <div><h3>WhatsApp is the fastest route</h3><p>The clinic already says WhatsApp is the fastest way to reach them. The booking button below goes straight there — with the request written out for you.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">03</div>
+      <div><h3>Reviews you can trust</h3><p>A real 4.8 from 242 patient reviews, shown up front and linked to Google — not hidden behind a form.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="treat" id="treatments">
+  <div class="wrap">
+    <h2>Treatments</h2>
+    <p class="sub">Dental and aesthetic care in Jumeirah 3 — with an in-house dental lab, so veneers and restorations are made on site.</p>
+    <div class="treat-row">
+      <div class="num">01</div>
+      <div><h3>Veneers &amp; smile design</h3><p>A smile designed around your face — veneers crafted in the clinic&rsquo;s own in-house dental lab.</p></div>
+    </div>
+    <div class="treat-row">
+      <div class="num">02</div>
+      <div><h3>Dental implants</h3><p>Implants to replace missing teeth and restore a full, confident smile.</p></div>
+    </div>
+    <div class="treat-row">
+      <div class="num">03</div>
+      <div><h3>Invisalign</h3><p>Clear aligners that straighten teeth discreetly — no brackets, no wires.</p></div>
+    </div>
+    <div class="treat-row">
+      <div class="num">04</div>
+      <div><h3>In-house dental lab</h3><p>The clinic&rsquo;s own lab, on site — veneers and restorations made in-house for a precise fit.</p></div>
+    </div>
+    <div class="treat-cards">
+      <div class="treat-card c1">
+        <h3>One clinic, start to finish</h3>
+        <p>Consultation, treatment and lab work in one place in Jumeirah 3 — no being sent elsewhere for your veneers or implants.</p>
+      </div>
+      <div class="treat-card c2">
+        <h3>Book on WhatsApp</h3>
+        <p>Message the clinic directly — the fastest route they offer. Pick a treatment and a time below and it&rsquo;s written out for you.</p>
+      </div>
+    </div>
+    <p class="price-note">The clinic does not give a final price before an examination — so this page doesn&rsquo;t either. Your price is confirmed after the examination, in the clinic.</p>
+  </div>
+</section>
+
+<section class="book-band">
+  <div class="wrap">
+    <div>
+      <h2>Book in under a minute.</h2>
+      <p>Today booking means a 5-step request form and waiting to hear back within working hours. It should take less than a minute:</p>
+      <p class="steps"><span><b>1.</b> Pick your treatment</span><span><b>2.</b> Pick a day &amp; time</span><span><b>3.</b> Send on WhatsApp</span></p>
+      <a class="btn btn-light" href="#book">Request a booking</a>
+    </div>
+    <div class="book-card">
+      <h3>Visit the clinic</h3>
+      <p>Creative Arts Dental &amp; Aesthetics<br>Jumeirah 3, Dubai, UAE</p>
+      <p>WhatsApp: <a href="https://wa.me/971566777537" target="_blank" rel="noopener">+971 56 677 7537</a><br>
+      Phone: <a href="tel:+97143424444">+971 4 342 4444</a><br>
+      Website: <a href="https://creativeartsaesthetic.com/contact/" target="_blank" rel="noopener">creativeartsaesthetic.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <p class="big"><span>&#9733; 4.8</span> from 242 patient reviews</p>
+    <p>Rated 4.8 on Google from 242 patient reviews (October 2026). That&rsquo;s the rating patients already give the clinic — with a website that makes them wait for a booking.</p>
+    <p style="margin-top:14px"><a href="https://www.google.com/search?q=Creative+Arts+Dental+%26+Aesthetics+Jumeirah+3+Dubai+Google+reviews" target="_blank" rel="noopener">Read reviews on Google &rarr;</a></p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="card">
+      <h2>Request a booking</h2>
+      <p class="sub">Fill this in and it opens WhatsApp with your booking request ready to send to +971 56 677 7537 — no account, no 5-step form, no waiting.</p>
+      <form id="bookForm">
+        <label for="treatment">Treatment</label>
+        <select id="treatment" required>
+          <option value="" selected>Choose a treatment</option>
+          <option>Veneers / Smile Design</option>
+          <option>Dental Implants</option>
+          <option>Invisalign</option>
+          <option>General consultation</option>
+        </select>
+        <label for="bname">Your name</label>
+        <input id="bname" type="text" placeholder="Your name" required>
+        <label for="bphone">Your phone / WhatsApp</label>
+        <input id="bphone" type="tel" placeholder="+971 …" required>
+        <div class="row2">
+          <div>
+            <label for="bday">Preferred day</label>
+            <input id="bday" type="date" required>
+          </div>
+          <div>
+            <label for="btime">Preferred time</label>
+            <select id="btime" required>
+              <option value="" selected>Choose a time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:20px"><button class="btn btn-dark" type="submit" style="border:none;cursor:pointer;width:100%">Send booking request on WhatsApp</button></div>
+      </form>
+      <div class="preview" id="preview"><b>Your WhatsApp message</b><span id="previewText"></span></div>
+      <p class="fine">This opens WhatsApp with your message ready to send to +971 56 677 7537. Nothing is stored anywhere. A final price is given only after an examination, in the clinic.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Creative Arts Dental &amp; Aesthetics</h3>
+      <p>Dental &amp; aesthetic clinic<br>Jumeirah 3, Dubai, UAE</p>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>WhatsApp: <a href="https://wa.me/971566777537" target="_blank" rel="noopener">+971 56 677 7537</a><br>
+      Phone: <a href="tel:+97143424444">+971 4 342 4444</a><br>
+      Website: <a href="https://creativeartsaesthetic.com/contact/" target="_blank" rel="noopener">creativeartsaesthetic.com</a></p>
+    </div>
+    <p class="note">Preview concept for Creative Arts Dental &amp; Aesthetics, Jumeirah 3 Dubai — built by Northline Studio. Rating as listed on the clinic&rsquo;s own contact page (October 2026).</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="wrap">
+    <a class="wa" href="https://wa.me/971566777537" target="_blank" rel="noopener">WhatsApp Now</a>
+    <a class="call" href="tel:+97143424444">Call +971 4 342 4444</a>
+  </div>
+</div>
+
+<script>
+  function buildBookingLink(treatment, name, phone, day, time) {
+    var lines = [
+      "Hi Creative Arts Dental & Aesthetics! I'd like to request a booking.",
+      "Treatment: " + treatment,
+      "Name: " + name,
+      "Phone: " + phone,
+      "Preferred day: " + day,
+      "Preferred time: " + time
+    ];
+    return "https://wa.me/971566777537?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var treatment = document.getElementById('treatment').value;
+    var name = document.getElementById('bname').value.trim();
+    var phone = document.getElementById('bphone').value.trim();
+    var day = document.getElementById('bday').value;
+    var time = document.getElementById('btime').value;
+    var link = buildBookingLink(treatment, name, phone, day, time);
+    var preview = document.getElementById('preview');
+    document.getElementById('previewText').textContent = decodeURIComponent(link.split('text=')[1]);
+    preview.style.display = 'block';
+    window.open(link, '_blank');
+  });
+</script>
+
+</body>
+</html>
