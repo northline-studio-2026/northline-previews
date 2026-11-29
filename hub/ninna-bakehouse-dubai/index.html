@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ninna Bakehouse &amp; Café — JBR Dubai · Revenue Leak X-Ray + Cake Order Builder</title>
+<meta name="description" content="Ninna Bakehouse & Café, JBR Dubai — a 30-second revenue leak X-Ray and a working custom cake & café order builder that sends your order straight to Ninna on WhatsApp.">
+<!-- Fonts are system stacks only — no external font requests, so the page renders identically online and offline. -->
+<style>
+  :root{--cream:#FBF6EC;--cream2:#F5EAD3;--brown:#2E1B10;--brown2:#4A2E1B;--caramel:#B26A1F;--caramel2:#C07A2E;--gold:#D9A441;--goldlight:#E8B04B;--ink:#2B1A12;--muted:#6B4A2F;--red:#9C2B1E;--green:#1E7A46}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:76px}
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-block;font-size:15px;font-weight:700;padding:14px 22px;border-radius:4px;text-decoration:none;cursor:pointer;border:none}
+  .btn-dark{background:var(--brown);color:var(--cream)}
+  .btn-line{border:2px solid var(--brown);color:var(--brown);background:transparent}
+  .btn-gold{background:var(--gold);color:var(--brown)}
+  .btn-wa{background:#25D366;color:#fff}
+  .btn-light{background:#FFF7EA;color:var(--brown)}
+
+  /* top bar */
+  .topbar{background:var(--brown);color:var(--cream);padding:12px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar .stars{color:var(--goldlight);font-weight:700}
+  .topbar a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--caramel2)}
+
+  /* tab switcher */
+  .tabs{background:var(--cream2);border-bottom:2px solid var(--brown);position:sticky;top:0;z-index:40}
+  .tabs .wrap{display:flex;gap:0;padding:0 20px}
+  .tab-btn{flex:1;background:transparent;border:none;border-bottom:4px solid transparent;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding:16px 10px;cursor:pointer;text-align:center}
+  .tab-btn .t-sub{display:block;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--caramel);margin-top:2px}
+  .tab-btn.active{color:var(--brown);border-bottom-color:var(--caramel);background:var(--cream)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* ---------- X-RAY TAB ---------- */
+  .xray-hero{background:var(--brown);color:var(--cream);padding:56px 0 48px}
+  .xray-hero .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldlight);font-weight:700;margin-bottom:14px}
+  .xray-hero h1{font-size:48px;line-height:1.06;font-weight:700;letter-spacing:-.01em;max-width:760px}
+  .xray-hero h1 em{font-style:italic;color:var(--goldlight)}
+  .xray-hero .lede{font-size:18px;margin:20px 0 0;max-width:640px;color:#E8DCC8}
+  .xray-hero .lede strong{color:var(--goldlight)}
+  .xray-hero .meta{margin-top:26px;font-size:13px;color:#B9A68F}
+  .xray-hero .meta a{color:var(--goldlight);text-decoration:none;border-bottom:1px solid var(--caramel2)}
+
+  .vs{padding:52px 0 8px}
+  .vs h2{font-size:30px;margin-bottom:6px}
+  .vs .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:680px}
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs-card{border:2px solid var(--brown);border-radius:8px;padding:26px 24px;background:#fff}
+  .vs-card.winner{border-color:var(--caramel);background:#FFF9EF}
+  .vs-card .tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);margin-bottom:10px}
+  .vs-card h3{font-size:24px;line-height:1.15}
+  .vs-card .area{font-size:14px;color:var(--muted);margin:4px 0 16px}
+  .vs-card .stars-big{font-size:40px;font-weight:700;line-height:1}
+  .vs-card .stars-big span{color:var(--caramel)}
+  .vs-card .count{font-size:15px;margin-top:6px}
+  .bar-row{margin-top:18px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brown2);margin-bottom:5px}
+  .bar{height:10px;border-radius:5px;background:#EADFC8;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--caramel);border-radius:5px}
+  .bar.gold i{background:var(--gold)}
+  .vs-note{margin-top:18px;font-size:13px;color:var(--muted);max-width:720px}
+  .vs-note a{color:var(--caramel);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+  .vs-verdict{margin-top:22px;background:var(--brown);color:var(--cream);border-radius:8px;padding:22px 24px;font-size:16px}
+  .vs-verdict b{color:var(--goldlight)}
+
+  .leaks{padding:52px 0}
+  .leaks h2{font-size:30px;margin-bottom:6px}
+  .leaks .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:680px}
+  .leak{border-top:2px solid var(--brown);padding:26px 0;display:grid;grid-template-columns:64px 1fr;gap:18px}
+  .leak .num{font-size:28px;font-weight:700;color:var(--caramel)}
+  .leak h3{font-size:23px;margin-bottom:6px}
+  .leak p{font-size:15px;color:var(--ink);max-width:720px}
+  .leak p + p{margin-top:8px}
+  .leak .evidence{background:#fff;border:1.5px dashed var(--caramel);border-radius:6px;padding:12px 14px;margin-top:12px;font-size:14px;max-width:720px}
+  .leak .evidence b{color:var(--red)}
+  .leak .cost{margin-top:10px;font-size:14px;font-weight:700;color:var(--red)}
+
+  .estimate{padding:0 0 56px}
+  .estimate .box{background:#FFF3D6;border:2px solid var(--gold);border-radius:8px;padding:30px 26px}
+  .estimate .badge{display:inline-block;background:var(--gold);color:var(--brown);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:4px;margin-bottom:14px}
+  .estimate h2{font-size:28px;margin-bottom:8px}
+  .estimate .big-num{font-size:52px;font-weight:700;line-height:1;color:var(--red);margin:10px 0 4px}
+  .estimate .big-num span{font-size:20px;color:var(--ink)}
+  .estimate p{font-size:15px;max-width:720px}
+  .estimate .basis{margin-top:16px;background:#fff;border:1.5px solid #E3C98F;border-radius:6px;padding:14px 16px;font-size:14px;color:var(--muted)}
+  .estimate .basis b{color:var(--ink)}
+  .estimate .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+  /* ---------- WEBSITE TAB (existing preview, preserved) ---------- */
+  .hero{padding:56px 0 8px}
+  .hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:start}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:14px}
+  .hero h1{font-size:54px;line-height:1.04;font-weight:700;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--caramel)}
+  .lede{font-size:18px;margin:20px 0 26px;max-width:520px}
+  .lede strong{color:var(--caramel)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .rating-strip{margin-top:26px;border-top:2px solid var(--brown);padding-top:16px;font-size:14px}
+  .rating-strip b{font-size:20px}
+  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#8A5A24 0%,#B26A1F 42%,#5C3413 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(232,176,75,.55) 0%,rgba(232,176,75,0) 68%);top:-90px;right:-70px}
+  .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(251,246,236,.35);bottom:-60px;left:-50px}
+  .hero-visual .word{position:relative;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:88px;line-height:.95;color:var(--cream);letter-spacing:-.01em}
+  .hero-visual .word span{display:block;font-size:20px;font-style:normal;font-family:Arial,Helvetica,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--goldlight)}
+  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--cream);color:var(--brown);border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .hero-visual .seal b{font-size:22px;color:var(--caramel)}
+  .hero-visual .tag{position:relative;background:rgba(46,27,16,.85);color:var(--cream);font-size:13px;font-weight:600;padding:10px 14px;border-radius:4px;max-width:280px;line-height:1.4;margin-top:18px}
+
+  .fix{background:var(--brown);color:var(--cream);padding:48px 0;margin-top:56px}
+  .fix h2{font-size:30px;margin-bottom:6px}
+  .fix .sub{color:#E8DCC8;font-size:16px;margin-bottom:28px;max-width:640px}
+  .fix-row{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid #5A4232}
+  .fix-row .num{font-size:26px;font-weight:700;color:var(--goldlight)}
+  .fix-row h3{font-size:21px;margin-bottom:4px}
+  .fix-row p{color:#E8DCC8;font-size:15px}
+
+  .menu{padding:56px 0}
+  .menu h2{font-size:30px;margin-bottom:6px}
+  .menu .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:640px}
+  .menu-row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-top:2px solid var(--brown)}
+  .menu-row .num{font-size:15px;font-weight:700;color:var(--caramel)}
+  .menu-row h3{font-size:22px}
+  .menu-row p{font-size:15px;color:var(--muted);margin-top:2px}
+  .menu-row .price{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--caramel);white-space:nowrap}
+  .menu-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .menu-card{border-radius:8px;padding:26px 22px;color:var(--cream)}
+  .menu-card h3{font-size:22px;margin-bottom:6px}
+  .menu-card p{font-size:14px;opacity:.92}
+  .menu-card.c1{background:linear-gradient(135deg,#B26A1F,#7C4A16)}
+  .menu-card.c2{background:linear-gradient(135deg,#4A2E1B,#2E1B10)}
+
+  /* ---------- ORDER BUILDER ---------- */
+  .builder{padding:56px 0;background:var(--cream2)}
+  .builder h2{font-size:30px;margin-bottom:6px}
+  .builder .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:680px}
+  .builder-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+  .builder-card{background:#fff;border:2px solid var(--brown);border-radius:8px;padding:28px 24px}
+  .builder-card h3{font-size:22px;margin-bottom:4px}
+  .builder-card .card-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+  .fld{margin-bottom:20px}
+  .fld > label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brown2);margin-bottom:8px}
+  .fld > label .req{color:var(--red)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1.5px solid #D8C9AE;background:var(--cream);border-radius:20px;padding:9px 15px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+  .pill:hover{border-color:var(--caramel)}
+  .pill.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+  .pill small{display:block;font-size:11px;font-weight:500;opacity:.75}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .check{display:flex;align-items:center;gap:9px;border:1.5px solid #D8C9AE;background:var(--cream);border-radius:6px;padding:11px 12px;font-size:14px;font-weight:600;cursor:pointer}
+  .check input{width:17px;height:17px;accent-color:var(--caramel);flex:none}
+  .check.on{border-color:var(--caramel);background:#FFF9EF}
+  .builder-card input[type="text"],.builder-card input[type="tel"],.builder-card input[type="date"],.builder-card select,.builder-card textarea{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #D8C9AE;border-radius:4px;background:var(--cream);color:var(--ink)}
+  .builder-card input:focus,.builder-card select:focus,.builder-card textarea:focus{outline:2px solid var(--caramel);border-color:var(--caramel)}
+  .builder-card textarea{min-height:84px;resize:vertical}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .err{display:none;color:var(--red);font-size:13px;font-weight:700;margin-top:6px}
+  .err.show{display:block}
+  .summary-card{background:var(--brown);color:var(--cream);border-radius:8px;padding:28px 24px;position:sticky;top:84px}
+  .summary-card h3{font-size:22px;margin-bottom:4px}
+  .summary-card .card-sub{font-size:14px;color:#E8DCC8;margin-bottom:18px}
+  .summary-lines{border-top:1px solid #5A4232}
+  .summary-line{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #5A4232;font-size:14px}
+  .summary-line .k{color:#B9A68F;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding-top:2px;flex:none}
+  .summary-line .v{text-align:right;font-weight:600}
+  .summary-line .v.muted{color:#B9A68F;font-weight:500}
+  .summary-note{font-size:13px;color:#E8DCC8;margin:16px 0}
+  .summary-note b{color:var(--goldlight)}
+  .summary-card .btn{width:100%;text-align:center;font-size:16px;padding:15px 18px}
+  .summary-card .fine{font-size:12px;color:#B9A68F;margin-top:12px;text-align:center}
+
+  .order{background:var(--caramel2);color:#FFF7EA;padding:52px 0}
+  .order .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+  .order h2{font-size:32px;line-height:1.1;margin-bottom:12px}
+  .order p{font-size:16px;margin-bottom:20px}
+  .order .steps{font-size:14px;line-height:1.9}
+  .order .steps b{color:var(--brown)}
+  .order .steps span+span::before{content:"\00a0\00b7\00a0"}
+  .order-card{background:var(--cream);color:var(--ink);border-radius:8px;padding:26px}
+  .order-card h3{font-size:22px;margin-bottom:8px}
+  .order-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+
+  .reviews{padding:52px 0}
+  .reviews .big{font-size:44px;font-weight:700}
+  .reviews .big span{color:var(--caramel)}
+  .reviews p{font-size:16px;color:var(--muted);max-width:560px;margin-top:8px}
+  .reviews a{color:var(--caramel);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+
+  footer{background:var(--brown);color:var(--cream);padding:40px 0 28px}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer h3{font-size:22px;margin-bottom:10px}
+  footer p,footer a{font-size:14px;line-height:1.8;color:#E8DCC8;text-decoration:none}
+  footer a{border-bottom:1px solid var(--caramel2)}
+  footer .note{grid-column:1/-1;border-top:1px solid #5A4232;padding-top:16px;font-size:12px;color:#B9A68F}
+
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(46,27,16,.97);box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .stickybar .wrap{display:flex;gap:12px;padding:12px 20px}
+  .stickybar a{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:4px;text-decoration:none}
+  .stickybar .wa{background:#25D366;color:#fff}
+  .stickybar .call{background:var(--cream);color:var(--brown)}
+
+  @media(max-width:720px){
+    h1{font-size:38px}
+    .xray-hero h1{font-size:34px}
+    .hero .wrap,.order .wrap,.vs-grid,.builder-grid{grid-template-columns:1fr}
+    .hero-visual{margin-top:8px;min-height:320px}
+    .hero-visual .word{font-size:60px}
+    .hero-visual .seal{width:88px;height:88px}
+    .order .steps{line-height:2.1}
+    .order .steps span{display:block}
+    .order .steps span+span::before{content:""}
+    .menu-cards{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+    .menu-row{grid-template-columns:40px 1fr;grid-template-rows:auto auto}
+    .menu-row .price{grid-column:2}
+    .reviews .big{font-size:34px}
+    .estimate .big-num{font-size:42px}
+    .summary-card{position:static}
+    .tab-btn{font-size:13px;padding:13px 6px}
+    .leak{grid-template-columns:44px 1fr}
+    .leak .num{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span>Ninna Bakehouse &amp; Café · JBR, Dubai</span>
+    <span><span class="stars">&#9733; 4.8</span> &nbsp;765 Google reviews</span>
+    <a href="https://www.instagram.com/ninna.dubai" target="_blank" rel="noopener">@ninna.dubai · 5K followers</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Page sections">
+  <div class="wrap">
+    <button class="tab-btn active" id="tabBtnXray" type="button" onclick="showTab('xray')">Revenue Leak X-Ray<span class="t-sub">30-second audit · JBR</span></button>
+    <button class="tab-btn" id="tabBtnSite" type="button" onclick="showTab('site')">Ninna Website + Cake Builder<span class="t-sub">Order on WhatsApp</span></button>
+  </div>
+</nav>
+
+<!-- ============ TAB 1 : REVENUE LEAK X-RAY ============ -->
+<main class="tab-panel active" id="panel-xray">
+
+  <section class="xray-hero">
+    <div class="wrap">
+      <p class="kicker">Live Revenue Leak X-Ray · JBR, Dubai</p>
+      <h1>Ninna bakes at <em>4.8 stars</em> — but the website is losing the orders.</h1>
+      <p class="lede">Ninna Bakehouse &amp; Café already earns a <strong>4.8 from 765 Google reviews</strong> in JBR. The problem is not the baking. It is the front door: the current site is a broken template, and every visitor who cannot see a menu or place an order simply walks next door.</p>
+      <p class="meta">Audit of <a href="https://www.ninnadubai.com/" target="_blank" rel="noopener">ninnadubai.com</a> · Rating figures as listed on Google · Open daily 7am–10pm, Dubai</p>
+    </div>
+  </section>
+
+  <section class="vs">
+    <div class="wrap">
+      <h2>Ninna vs. the top-rated bakery in the JBR area</h2>
+      <p class="sub">Same neighbourhood, same customers walking The Walk. The gap is not quality — Ninna is 0.1 stars behind. The gap is what happens after a customer finds each business online.</p>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <p class="tag">Your business</p>
+          <h3>Ninna Bakehouse &amp; Café</h3>
+          <p class="area">Sadaf 7, JBR · Argentinian bakery &amp; café</p>
+          <p class="stars-big"><span>&#9733;</span> 4.8</p>
+          <p class="count">765 Google reviews</p>
+          <div class="bar-row">
+            <div class="bar-label"><span>Rating</span><span>4.8 / 5</span></div>
+            <div class="bar"><i style="width:96%"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Review volume</span><span>765</span></div>
+            <div class="bar gold"><i style="width:49%"></i></div>
+          </div>
+        </div>
+        <div class="vs-card winner">
+          <p class="tag">#1 rated bakery in the JBR area</p>
+          <h3>Bakerist — Bluewaters</h3>
+          <p class="area">Bluewaters Island, next to JBR · French bakery &amp; café</p>
+          <p class="stars-big"><span>&#9733;</span> 4.9</p>
+          <p class="count">1,553 Google reviews</p>
+          <div class="bar-row">
+            <div class="bar-label"><span>Rating</span><span>4.9 / 5</span></div>
+            <div class="bar"><i style="width:98%"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Review volume</span><span>1,553</span></div>
+            <div class="bar gold"><i style="width:100%"></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="vs-note">Competitor figures: Bakerist — Bluewaters, 4.9★ from 1,553 Google reviews, listed under Jumeirah Beach Residence in the Dubai bakery directory — <a href="https://directory.pooyagolchian.com/category/bakeries" target="_blank" rel="noopener">directory.pooyagolchian.com</a>, corroborated at <a href="https://www.top-rated.online/cities/unknown/place/p/17102687/Bakerist+-+Bluewaters+-+European+Restaurant%2C+French+Bakery+%26+Cafe" target="_blank" rel="noopener">top-rated.online (4.90 · 1.5K reviews)</a>. Review counts change over time; figures as listed at the time of this audit. Ninna's own figures: 4.8★ / 765, as listed on Google.</p>
+      <div class="vs-verdict"><b>The verdict:</b> Ninna's baking is already rated almost identically to the area's #1 bakery. What Bakerist has that Ninna's site does not: a working page where a visitor can see the menu, check prices and order. That is a fixable gap — not a quality gap.</div>
+    </div>
+  </section>
+
+  <section class="leaks">
+    <div class="wrap">
+      <h2>Three real leaks on Ninna's current site</h2>
+      <p class="sub">Each one was seen live on ninnadubai.com. No guesses — these are the exact words and gaps on the page today.</p>
+
+      <div class="leak">
+        <div class="num">01</div>
+        <div>
+          <h3>The site still shows placeholder template text</h3>
+          <p>Visitors land on a page that was never finished. Instead of the bakery, they see template filler — the kind of text that ships with a demo theme and was never replaced.</p>
+          <div class="evidence">Seen live on the site: <b>"Text Highlight — Put the focus on what you have to say!"</b>, <b>"Powered by - The #1 Open Source eCommerce"</b>, and stray <b>"0 / 0"</b> counters.</div>
+          <p class="cost">Cost: a first-time visitor decides in seconds whether a business is real and open. Placeholder text says the opposite.</p>
+        </div>
+      </div>
+
+      <div class="leak">
+        <div class="num">02</div>
+        <div>
+          <h3>No menu and no prices anywhere online</h3>
+          <p>There is nowhere on the site to see what Ninna bakes or what anything costs. A hungry visitor in JBR has to message and wait — or simply walk to a café whose menu is already in front of them.</p>
+          <div class="evidence">Seen live on the site: <b>no menu page, no price list</b> — the site does not show a single dish or price.</div>
+          <p class="cost">Cost: every "what do you have / how much is it?" question becomes a slow chat instead of an instant order.</p>
+        </div>
+      </div>
+
+      <div class="leak">
+        <div class="num">03</div>
+        <div>
+          <h3>No way to order or book ahead — and reviews shown without stars</h3>
+          <p>The site offers no online ordering at all, so a customer cannot pre-order a cake or a breakfast for collection. Even the proof Ninna already has is wasted: reviews appear as a plain numbered list with no stars, so the 4.8 rating never does its work.</p>
+          <div class="evidence">Seen live on the site: <b>no online ordering</b>, and reviews shown as <b>a plain numbered list with no stars</b>.</div>
+          <p class="cost">Cost: the bakery's best asset — 765 happy customers — is invisible at the exact moment a visitor is deciding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="estimate">
+    <div class="wrap">
+      <div class="box">
+        <span class="badge">Illustrative estimate — not measured data</span>
+        <h2>What those leaks add up to</h2>
+        <p class="big-num">~100 <span>orders a month that never happen</span></p>
+        <p>That is the scale of the leak if a modest share of the people who find Ninna online would order — if only the site let them.</p>
+        <div class="basis"><b>How this number was worked out (basis, stated plainly):</b> we <b>assume</b> 500 people reach ninnadubai.com each month (an illustrative assumption — real traffic was not measured) and that 1 in 5 of them (20%) would place an order or book ahead if the site made it possible. 500 × 20% = <b>~100 orders a month</b>. Real traffic and conversion will differ; the point is the direction, not the exact number. The leaks themselves — placeholder text, no menu, no ordering — are real and verified on the live site.</div>
+        <div class="cta-row">
+          <button class="btn btn-dark" type="button" onclick="showTab('site')">See the fixed website &amp; cake builder &rarr;</button>
+          <a class="btn btn-line" href="https://wa.me/971585743798" target="_blank" rel="noopener">WhatsApp Ninna</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ TAB 2 : NINNA WEBSITE + CAKE BUILDER ============ -->
+<main class="tab-panel" id="panel-site">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Argentinian Bakery &amp; Café · JBR, Dubai</p>
+        <h1>Argentinian baking, <em>fresh in JBR.</em></h1>
+        <p class="lede">Ninna Bakehouse &amp; Café — <strong>4.8 stars from 765 Google reviews</strong>. But the current site is a broken template: placeholder text, empty counters, no menu and no way to order. This is what a proper page looks like.</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="https://wa.me/971585743798" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="btn btn-line" href="#builder">Build a cake order</a>
+        </div>
+        <p class="rating-strip"><b>&#9733; 4.8</b> &nbsp;from 765 Google reviews &mdash; JBR, Dubai · Open daily 7am–10pm · WhatsApp <a href="https://wa.me/971585743798" target="_blank" rel="noopener">+971 58 574 3798</a></p>
+      </div>
+      <div class="hero-visual">
+        <div class="seal"><b>&#9733; 4.8</b>765 Google<br>reviews</div>
+        <div class="word">Ninna<span>Bakehouse &amp; Café</span></div>
+        <div class="tag">Artisan breads &amp; pastries, café &amp; coffee, cakes, breakfast &amp; brunch — JBR, Dubai</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fix">
+    <div class="wrap">
+      <h2>What a proper page fixes</h2>
+      <p class="sub">Today the site shows placeholder text and empty counters — and there is nowhere to see the menu or place an order. Three things a real page adds:</p>
+      <div class="fix-row">
+        <div class="num">01</div>
+        <div><h3>See the menu</h3><p>The full bakery and café menu in one place — breads, pastries, coffee, cakes and brunch, with prices on WhatsApp.</p></div>
+      </div>
+      <div class="fix-row">
+        <div class="num">02</div>
+        <div><h3>Order on WhatsApp</h3><p>Order ahead and collect fresh — or ask what&rsquo;s baking today. One tap, no broken forms.</p></div>
+      </div>
+      <div class="fix-row">
+        <div class="num">03</div>
+        <div><h3>Reviews you can trust</h3><p>A real 4.8 from 765 Google reviews, shown up front and linked — not a plain numbered list with no stars.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <h2>The menu</h2>
+      <p class="sub">Everything baked fresh. Prices on WhatsApp — message for today&rsquo;s menu and prices.</p>
+      <div class="menu-row">
+        <div class="num">01</div>
+        <div><h3>Artisan breads &amp; pastries</h3><p>Fresh-baked breads and pastries, made through the day.</p></div>
+        <div class="price">Prices on WhatsApp</div>
+      </div>
+      <div class="menu-row">
+        <div class="num">02</div>
+        <div><h3>Café &amp; coffee</h3><p>Coffee and café drinks, served in the café or to take away.</p></div>
+        <div class="price">Prices on WhatsApp</div>
+      </div>
+      <div class="menu-row">
+        <div class="num">03</div>
+        <div><h3>Cakes</h3><p>Cakes for the day — and whole cakes to order for birthdays and gatherings.</p></div>
+        <div class="price">Prices on WhatsApp</div>
+      </div>
+      <div class="menu-row">
+        <div class="num">04</div>
+        <div><h3>Breakfast &amp; brunch</h3><p>Breakfast and brunch in JBR — sit in, or order ahead on WhatsApp.</p></div>
+        <div class="price">Prices on WhatsApp</div>
+      </div>
+      <div class="menu-cards">
+        <div class="menu-card c1">
+          <h3>Order ahead</h3>
+          <p>Message on WhatsApp, pick what you want, collect fresh when you arrive — no waiting in line.</p>
+        </div>
+        <div class="menu-card c2">
+          <h3>Whole cakes to order</h3>
+          <p>Birthdays and gatherings — order a whole cake ahead with a date, and it&rsquo;s ready when you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM CAKE & CAFE ORDER BUILDER ============ -->
+  <section class="builder" id="builder">
+    <div class="wrap">
+      <h2>Custom Cake &amp; Café Order Builder</h2>
+      <p class="sub">Build your order in 30 seconds — pick a cake, a flavour and a date, add anything from the café, and it goes straight to Ninna on WhatsApp. Ninna confirms availability and price on WhatsApp; no prices are shown here.</p>
+      <div class="builder-grid">
+        <div class="builder-card">
+          <h3>Build your order</h3>
+          <p class="card-sub">Tap to choose. Your order summary updates live on the right.</p>
+
+          <div class="fld">
+            <label>1 · Cake size <span class="req">*</span></label>
+            <div class="pills" id="sizePills">
+              <button type="button" class="pill" data-value="Small">Small<small>serves 6–8</small></button>
+              <button type="button" class="pill" data-value="Medium">Medium<small>serves 10–12</small></button>
+              <button type="button" class="pill" data-value="Large">Large<small>serves 16–20</small></button>
+              <button type="button" class="pill" data-value="Extra Large">Extra Large<small>serves 24+</small></button>
+            </div>
+            <p class="err" id="errSize">Please pick a cake size.</p>
+          </div>
+
+          <div class="fld">
+            <label>2 · Flavour <span class="req">*</span></label>
+            <div class="pills" id="flavourPills">
+              <button type="button" class="pill" data-value="Chocolate">Chocolate</button>
+              <button type="button" class="pill" data-value="Vanilla">Vanilla</button>
+              <button type="button" class="pill" data-value="Red Velvet">Red Velvet</button>
+              <button type="button" class="pill" data-value="Pistachio">Pistachio</button>
+              <button type="button" class="pill" data-value="Carrot">Carrot</button>
+              <button type="button" class="pill" data-value="Lemon">Lemon</button>
+              <button type="button" class="pill" data-value="Coffee">Coffee</button>
+              <button type="button" class="pill" data-value="Ask Ninna (custom flavour)">Ask Ninna</button>
+            </div>
+            <p class="err" id="errFlavour">Please pick a flavour.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="fld">
+              <label for="orderDate">3 · Date needed <span class="req">*</span></label>
+              <input type="date" id="orderDate">
+              <p class="err" id="errDate">Please pick a date.</p>
+            </div>
+            <div class="fld">
+              <label for="occasion">Occasion</label>
+              <select id="occasion">
+                <option value="">Choose (optional)</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Gathering</option>
+                <option>Office / event</option>
+                <option>Just because</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fld">
+            <label>4 · Add from the café (optional)</label>
+            <div class="checks" id="extrasChecks">
+              <label class="check"><input type="checkbox" value="Artisan breads &amp; pastries"> Artisan breads &amp; pastries</label>
+              <label class="check"><input type="checkbox" value="Café &amp; coffee"> Café &amp; coffee</label>
+              <label class="check"><input type="checkbox" value="Breakfast / brunch"> Breakfast / brunch</label>
+              <label class="check"><input type="checkbox" value="Whole cake for the table"> Whole cake for the table</label>
+            </div>
+          </div>
+
+          <div class="fld">
+            <label>5 · Collection or dine-in?</label>
+            <div class="pills" id="modePills">
+              <button type="button" class="pill on" data-value="Collect in JBR">Collect in JBR</button>
+              <button type="button" class="pill" data-value="Dine-in at the café">Dine-in at the café</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="fld">
+              <label for="custName">Your name <span class="req">*</span></label>
+              <input type="text" id="custName" placeholder="Your name" autocomplete="name">
+              <p class="err" id="errName">Please add your name.</p>
+            </div>
+            <div class="fld">
+              <label for="custPhone">Your phone / WhatsApp</label>
+              <input type="tel" id="custPhone" placeholder="+971 …" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="fld" style="margin-bottom:0">
+            <label for="custNotes">Anything else? (optional)</label>
+            <textarea id="custNotes" placeholder="e.g. “Happy Birthday Sara” written on the cake, nut-free if possible…"></textarea>
+          </div>
+        </div>
+
+        <div class="summary-card" aria-live="polite">
+          <h3>Your order</h3>
+          <p class="card-sub">This is what Ninna will receive on WhatsApp.</p>
+          <div class="summary-lines">
+            <div class="summary-line"><span class="k">Cake</span><span class="v muted" id="sumSize">Not chosen yet</span></div>
+            <div class="summary-line"><span class="k">Flavour</span><span class="v muted" id="sumFlavour">Not chosen yet</span></div>
+            <div class="summary-line"><span class="k">Date</span><span class="v muted" id="sumDate">Not chosen yet</span></div>
+            <div class="summary-line"><span class="k">Occasion</span><span class="v muted" id="sumOccasion">—</span></div>
+            <div class="summary-line"><span class="k">Café extras</span><span class="v muted" id="sumExtras">None</span></div>
+            <div class="summary-line"><span class="k">How</span><span class="v" id="sumMode">Collect in JBR</span></div>
+            <div class="summary-line"><span class="k">Name</span><span class="v muted" id="sumName">—</span></div>
+          </div>
+          <p class="summary-note"><b>No prices here.</b> Ninna confirms availability and the price on WhatsApp before anything is final — you only send an order request, not a payment.</p>
+          <button class="btn btn-wa" type="button" id="sendOrderBtn">Send order on WhatsApp</button>
+          <p class="err" id="errSend" style="text-align:center;margin-top:10px">Please pick a cake size, a flavour, a date and add your name first.</p>
+          <p class="fine">Opens WhatsApp with your order ready to send to +971 58 574 3798. Nothing is stored anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="order">
+    <div class="wrap">
+      <div>
+        <h2>Order ahead on WhatsApp.</h2>
+        <p>Today there is no online ordering at all. Message Ninna on WhatsApp and it&rsquo;s sorted:</p>
+        <p class="steps"><span><b>1.</b> Message what you&rsquo;d like</span><span><b>2.</b> Get today&rsquo;s prices</span><span><b>3.</b> Collect fresh in JBR</span></p>
+        <a class="btn btn-light" href="https://wa.me/971585743798" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+      <div class="order-card">
+        <h3>Visit the café</h3>
+        <p>Ninna Bakehouse &amp; Café<br>Sadaf 7, JBR, Dubai, UAE<br>Open daily 7am–10pm</p>
+        <p>WhatsApp: <a href="https://wa.me/971585743798" target="_blank" rel="noopener">+971 58 574 3798</a><br>
+        Instagram: <a href="https://www.instagram.com/ninna.dubai" target="_blank" rel="noopener">@ninna.dubai</a><br>
+        Website: <a href="https://www.ninnadubai.com/" target="_blank" rel="noopener">ninnadubai.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="wrap">
+      <p class="big"><span>&#9733; 4.8</span> from 765 Google reviews</p>
+      <p>That&rsquo;s the rating people already give Ninna — with a broken site, no menu and no way to order online. Imagine what a page that actually shows the bakery could do.</p>
+      <p style="margin-top:14px"><a href="https://www.google.com/search?q=Ninna+Bakehouse+%26+Caf%C3%A9+JBR+Dubai+Google+reviews" target="_blank" rel="noopener">Read reviews on Google &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Ninna Bakehouse &amp; Café</h3>
+      <p>Argentinian bakery &amp; café<br>Sadaf 7, JBR, Dubai, UAE<br>Open daily 7am–10pm</p>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>WhatsApp: <a href="https://wa.me/971585743798" target="_blank" rel="noopener">+971 58 574 3798</a><br>
+      Instagram: <a href="https://www.instagram.com/ninna.dubai" target="_blank" rel="noopener">@ninna.dubai</a><br>
+      Website: <a href="https://www.ninnadubai.com/" target="_blank" rel="noopener">ninnadubai.com</a></p>
+    </div>
+    <p class="note">Preview concept for Ninna Bakehouse &amp; Café, JBR Dubai — built by Northline Studio. Rating as listed on Google. Competitor figures: Bakerist — Bluewaters, 4.9★ / 1,553 Google reviews (Dubai bakery directory / top-rated.online).</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="wrap">
+    <a class="wa" href="https://wa.me/971585743798" target="_blank" rel="noopener">WhatsApp Now</a>
+    <a class="call" href="tel:+971585743798">Call +971 58 574 3798</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Tabs ---------- */
+  window.showTab = function (name) {
+    var xray = document.getElementById('panel-xray');
+    var site = document.getElementById('panel-site');
+    var btnX = document.getElementById('tabBtnXray');
+    var btnS = document.getElementById('tabBtnSite');
+    if (name === 'site') {
+      xray.classList.remove('active'); site.classList.add('active');
+      btnX.classList.remove('active'); btnS.classList.add('active');
+    } else {
+      site.classList.remove('active'); xray.classList.add('active');
+      btnS.classList.remove('active'); btnX.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ---------- Order builder state ---------- */
+  var state = { size: '', sizeServes: '', flavour: '', date: '', occasion: '', extras: [], mode: 'Collect in JBR', name: '', phone: '', notes: '' };
+  var WA_NUMBER = '971585743798';
+
+  function $(id) { return document.getElementById(id); }
+
+  function setSummary(id, text, chosen) {
+    var el = $(id);
+    el.textContent = text;
+    if (chosen) { el.classList.remove('muted'); } else { el.classList.add('muted'); }
+  }
+
+  function formatDate(iso) {
+    if (!iso) { return ''; }
+    var d = new Date(iso + 'T12:00:00');
+    if (isNaN(d.getTime())) { return iso; }
+    return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function renderSummary() {
+    setSummary('sumSize', state.size ? state.size + ' (' + state.sizeServes + ')' : 'Not chosen yet', !!state.size);
+    setSummary('sumFlavour', state.flavour || 'Not chosen yet', !!state.flavour);
+    setSummary('sumDate', state.date ? formatDate(state.date) : 'Not chosen yet', !!state.date);
+    setSummary('sumOccasion', state.occasion || '—', !!state.occasion);
+    setSummary('sumExtras', state.extras.length ? state.extras.join(', ') : 'None', state.extras.length > 0);
+    setSummary('sumMode', state.mode, true);
+    setSummary('sumName', state.name || '—', !!state.name);
+  }
+
+  function wirePills(containerId, key, servesMap) {
+    var container = $(containerId);
+    var buttons = container.querySelectorAll('.pill');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        state[key] = btn.getAttribute('data-value');
+        if (servesMap) { state.sizeServes = servesMap[state.size] || ''; }
+        hideErr('err' + (key === 'size' ? 'Size' : key === 'flavour' ? 'Flavour' : ''));
+        renderSummary();
+      });
+    });
+  }
+
+  var serves = { 'Small': 'serves 6–8', 'Medium': 'serves 10–12', 'Large': 'serves 16–20', 'Extra Large': 'serves 24+' };
+  wirePills('sizePills', 'size', serves);
+  wirePills('flavourPills', 'flavour');
+  wirePills('modePills', 'mode');
+
+  function hideErr(id) { var e = $(id); if (e) { e.classList.remove('show'); } }
+  function showErr(id) { var e = $(id); if (e) { e.classList.add('show'); } }
+
+  /* date: no past dates */
+  var dateInput = $('orderDate');
+  var today = new Date();
+  var isoToday = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  dateInput.min = isoToday;
+  dateInput.addEventListener('change', function () {
+    state.date = dateInput.value;
+    hideErr('errDate');
+    renderSummary();
+  });
+
+  $('occasion').addEventListener('change', function () {
+    state.occasion = this.value;
+    renderSummary();
+  });
+
+  document.querySelectorAll('#extrasChecks .check input').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var label = cb.closest('.check');
+      if (cb.checked) { label.classList.add('on'); } else { label.classList.remove('on'); }
+      state.extras = Array.prototype.map.call(
+        document.querySelectorAll('#extrasChecks .check input:checked'),
+        function (c) { return c.value; }
+      );
+      renderSummary();
+    });
+  });
+
+  $('custName').addEventListener('input', function () {
+    state.name = this.value.trim();
+    hideErr('errName');
+    renderSummary();
+  });
+  $('custPhone').addEventListener('input', function () { state.phone = this.value.trim(); });
+  $('custNotes').addEventListener('input', function () { state.notes = this.value.trim(); });
+
+  function buildMessage() {
+    var lines = ["Hi Ninna! I'd like to place an order:"];
+    lines.push('• Cake: ' + state.size + ' (' + state.sizeServes + '), ' + state.flavour + ' flavour');
+    lines.push('• Date needed: ' + formatDate(state.date) + (state.occasion ? ' (' + state.occasion + ')' : ''));
+    if (state.extras.length) { lines.push('• Café extras: ' + state.extras.join(', ')); }
+    lines.push('• ' + state.mode);
+    lines.push('• Name: ' + state.name);
+    if (state.phone) { lines.push('• Phone: ' + state.phone); }
+    if (state.notes) { lines.push('• Notes: ' + state.notes); }
+    lines.push('Please confirm availability and price. Thank you!');
+    return lines.join('\n');
+  }
+
+  $('sendOrderBtn').addEventListener('click', function () {
+    var ok = true;
+    if (!state.size) { showErr('errSize'); ok = false; }
+    if (!state.flavour) { showErr('errFlavour'); ok = false; }
+    if (!state.date) { showErr('errDate'); ok = false; }
+    if (!state.name) { showErr('errName'); ok = false; }
+    if (!ok) {
+      showErr('errSend');
+      var firstErr = document.querySelector('.err.show');
+      if (firstErr) { firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      return;
+    }
+    hideErr('errSend');
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage());
+    window.open(url, '_blank');
+  });
+
+  renderSummary();
+})();
+</script>
+
+</body>
+</html>
