@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>55 Car Care — Car Detailing, Al Quoz, Dubai</title>
+<meta name="description" content="55 Car Care — car detailing in Al Quoz, Dubai. 4.9 stars from 491 reviews. Book your slot instantly on WhatsApp.">
+<style>
+  :root{
+    --ink:#0E0F11; --ink2:#17191C; --panel:#1C1F24; --line:#2A2E35;
+    --paper:#F6F4EF; --paper2:#EDE9E0; --text:#141518; --muted:#5B5E63;
+    --gold:#C9A227; --gold2:#E3C766; --copper:#B87333; --green:#25D366;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--text);line-height:1.55;padding-bottom:78px}
+  body, input, select, textarea, button{font-family:Arial,Helvetica,sans-serif}
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* top bar */
+  .topbar{background:var(--ink);color:var(--paper);padding:12px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar .stars{color:var(--gold2);font-weight:700;letter-spacing:.05em}
+  .topbar a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--gold)}
+  /* hero — asymmetric, dark */
+  .hero{background:var(--ink);color:var(--paper);padding:56px 0 60px}
+  .hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:start}
+  .kicker{font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:700;margin-bottom:14px}
+  h1{font-size:54px;line-height:1.04;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--gold2)}
+  .lede{font-size:18px;margin:20px 0 26px;max-width:520px;color:#D8D5CC}
+  .lede strong{color:var(--gold2)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;padding:14px 22px;border-radius:4px;text-decoration:none}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-line{border:2px solid var(--paper);color:var(--paper)}
+  .rating-strip{margin-top:26px;border-top:2px solid var(--gold);padding-top:16px;font-size:14px;color:#D8D5CC}
+  .rating-strip b{font-size:20px;color:var(--paper)}
+  .rating-strip a{color:var(--gold2)}
+  /* CSS-only hero visual: car silhouette */
+  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#26292F 0%,#101214 58%,#2A2118 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.45) 0%,rgba(201,162,39,0) 68%);top:-90px;right:-70px}
+  .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(246,244,239,.28);bottom:-60px;left:-50px}
+  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--paper);color:var(--ink);border-radius:50%;width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .hero-visual .seal b{font-size:22px;color:var(--copper)}
+  .hero-visual svg{position:relative;width:100%;height:auto;display:block;margin-bottom:14px}
+  .hero-visual .word{position:relative;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:72px;line-height:.95;color:var(--paper);letter-spacing:-.01em}
+  .hero-visual .word span{display:block;font-size:19px;font-style:normal;font-family:Arial,Helvetica,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--gold2)}
+  .hero-visual .tag{position:relative;background:rgba(14,15,17,.85);color:var(--paper);font-size:13px;font-weight:600;padding:10px 14px;border-radius:4px;max-width:300px;line-height:1.4;margin-top:18px}
+  /* fix strip */
+  .fix{background:var(--paper2);padding:52px 0}
+  .fix h2{font-size:30px;margin-bottom:6px}
+  .fix .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:640px}
+  .fix-row{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:2px solid var(--ink)}
+  .fix-row .num{font-size:26px;font-weight:700;color:var(--copper)}
+  .fix-row h3{font-size:21px;margin-bottom:4px}
+  .fix-row p{color:var(--muted);font-size:15px}
+  .fix-row p b{color:var(--text)}
+  /* services */
+  .services{padding:56px 0}
+  .services h2{font-size:30px;margin-bottom:6px}
+  .services .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:640px}
+  .svc-row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-top:2px solid var(--ink)}
+  .svc-row .num{font-size:15px;font-weight:700;color:var(--copper)}
+  .svc-row h3{font-size:22px}
+  .svc-row p{font-size:15px;color:var(--muted);margin-top:2px}
+  .svc-row .tag2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--copper);white-space:nowrap}
+  .svc-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .svc-card{border-radius:8px;padding:26px 22px;color:var(--paper)}
+  .svc-card h3{font-size:22px;margin-bottom:6px}
+  .svc-card p{font-size:14px;opacity:.92}
+  .svc-card.c1{background:linear-gradient(135deg,#3A3F46,#141518)}
+  .svc-card.c2{background:linear-gradient(135deg,#8A5A24,#4A2E1B)}
+  /* booking band */
+  .book-band{background:var(--ink);color:var(--paper);padding:52px 0}
+  .book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+  .book-band h2{font-size:32px;line-height:1.1;margin-bottom:12px}
+  .book-band h2 em{font-style:italic;color:var(--gold2)}
+  .book-band p{font-size:16px;color:#D8D5CC;margin-bottom:20px}
+  .book-band .steps{font-size:14px;line-height:1.9;color:#D8D5CC}
+  .book-band .steps b{color:var(--gold2)}
+  .book-band .steps span+span::before{content:"\00a0\00b7\00a0"}
+  .book-card{background:var(--paper);color:var(--text);border-radius:8px;padding:26px}
+  .book-card h3{font-size:22px;margin-bottom:8px}
+  .book-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .btn-light{background:var(--paper);color:var(--ink)}
+  /* price range */
+  .pricing{padding:52px 0}
+  .pricing .card{border:2px solid var(--ink);border-radius:8px;padding:30px 26px;max-width:640px;background:var(--white)}
+  .pricing h2{font-size:28px;margin-bottom:6px}
+  .pricing .range{font-size:26px;font-weight:700;margin:16px 0 8px}
+  .pricing .range span{color:var(--copper)}
+  .pricing p{font-size:15px;color:var(--muted)}
+  .pricing .fine{font-size:13px;color:var(--muted);margin-top:16px;border-top:1px solid var(--paper2);padding-top:12px}
+  /* reviews */
+  .reviews{padding:52px 0;background:var(--paper2)}
+  .reviews .big{font-size:44px;font-weight:700}
+  .reviews .big span{color:var(--copper)}
+  .reviews p{font-size:16px;color:var(--muted);max-width:560px;margin-top:8px}
+  .reviews a{color:var(--copper);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+  /* booking form */
+  .book{padding:56px 0}
+  .book .card{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:30px 26px;max-width:640px}
+  .book h2{font-size:28px;margin-bottom:6px}
+  .book .sub{font-size:15px;color:var(--muted);margin-bottom:22px}
+  .book label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:14px 0 6px}
+  .book input,.book select,.book textarea{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #D8C9AE;border-radius:4px;background:var(--paper);color:var(--text)}
+  .book input:focus,.book select:focus,.book textarea:focus{outline:2px solid var(--copper);border-color:var(--copper)}
+  .book .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .book .fine{font-size:13px;color:var(--muted);margin-top:14px}
+  .book .error{font-size:13px;color:#9B1C1C;margin-top:10px;display:none}
+  /* footer */
+  footer{background:var(--ink);color:var(--paper);padding:40px 0 28px}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer h3{font-size:22px;margin-bottom:10px}
+  footer p,footer a{font-size:14px;line-height:1.8;color:#D8D5CC;text-decoration:none}
+  footer a{border-bottom:1px solid var(--gold)}
+  footer .note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:#9A978C}
+  /* sticky bottom bar */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,15,17,.97);box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+  .stickybar .wrap{display:flex;gap:12px;padding:12px 20px}
+  .stickybar a{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:4px;text-decoration:none}
+  .stickybar .wa{background:var(--green);color:#fff}
+  .stickybar .call{background:var(--paper);color:var(--ink)}
+  @media(max-width:720px){
+    h1{font-size:38px}
+    .hero .wrap,.book-band .wrap{grid-template-columns:1fr}
+    .hero-visual{margin-top:8px;min-height:320px;padding-top:118px}
+    .hero-visual .word{font-size:54px}
+    .hero-visual .seal{width:88px;height:88px}
+    .book-band .steps span{display:block}
+    .book-band .steps span+span::before{content:""}
+    .svc-cards{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+    .svc-row{grid-template-columns:40px 1fr;grid-template-rows:auto auto}
+    .svc-row .tag2{grid-column:2}
+    .reviews .big{font-size:34px}
+    .pricing .range{font-size:22px}
+    .book .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span>55 Car Care · Al Quoz, Dubai</span>
+    <span><span class="stars">&#9733; 4.9</span> &nbsp;491 reviews</span>
+    <a href="https://wa.me/971565095900" target="_blank" rel="noopener">WhatsApp +971 56 509 5900</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Car Detailing · Al Quoz, Dubai</p>
+      <h1>Your car, <em>detailed properly.</em></h1>
+      <p class="lede">55 Car Care — <strong>4.9 stars from 491 reviews</strong>. But right now there is no package price list and no way to book a slot — only a quote form, and you wait up to 1 working hour for a reply. This is what a proper page looks like.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#book">Book a slot on WhatsApp</a>
+        <a class="btn btn-line" href="#services">See detailing</a>
+      </div>
+      <p class="rating-strip"><b>&#9733; 4.9</b> &nbsp;from 491 reviews &mdash; Al Quoz, Dubai · WhatsApp <a href="https://wa.me/971565095900" target="_blank" rel="noopener">+971 56 509 5900</a></p>
+    </div>
+    <div class="hero-visual">
+      <div class="seal"><b>&#9733; 4.9</b>491<br>reviews</div>
+      <svg viewBox="0 0 400 130" role="img" aria-label="Car silhouette" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 96 C60 92 84 88 108 74 C128 62 150 54 190 52 C238 50 268 56 296 68 C322 78 348 88 372 92 L372 100 L28 100 Z" fill="#3A3F46" stroke="#C9A227" stroke-width="1.5"/>
+        <path d="M118 72 C136 62 158 57 188 56 C224 55 252 60 276 70 L262 72 C236 62 208 60 188 61 C160 62 140 66 124 74 Z" fill="#8A94A6" opacity="0.85"/>
+        <circle cx="108" cy="100" r="17" fill="#0E0F11" stroke="#C9A227" stroke-width="2"/>
+        <circle cx="108" cy="100" r="7" fill="#C9A227"/>
+        <circle cx="308" cy="100" r="17" fill="#0E0F11" stroke="#C9A227" stroke-width="2"/>
+        <circle cx="308" cy="100" r="7" fill="#C9A227"/>
+        <rect x="28" y="100" width="344" height="3" fill="#C9A227" opacity="0.7"/>
+      </svg>
+      <div class="word">55<span>Car Care</span></div>
+      <div class="tag">Car detailing in Al Quoz, Dubai — book your slot on WhatsApp, no waiting for a quote reply.</div>
+    </div>
+  </div>
+</section>
+
+<section class="fix">
+  <div class="wrap">
+    <h2>What a proper page fixes</h2>
+    <p class="sub">Today the site has no package price list and no instant slot booking — just a quote form. Three things a real page adds:</p>
+    <div class="fix-row">
+      <div class="num">01</div>
+      <div><h3>See the price range up front</h3><p>No more guessing before you ask. The range from their own FAQ is shown clearly — <b>from ~AED 400, up to AED 1,500 for full premium</b> — with the exact quote confirmed on WhatsApp.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">02</div>
+      <div><h3>Book a slot instantly</h3><p>Pick your car, your service and your day and time — and send it straight on WhatsApp. <b>No waiting up to 1 working hour</b> for a quote reply just to get a slot.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">03</div>
+      <div><h3>Reviews you can trust</h3><p>A real <b>4.9 from 491 reviews</b>, shown up front and linked — the rating their customers already give them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2>Detailing</h2>
+    <p class="sub">Car detailing in Al Quoz, Dubai. Detailing packages are by quote — message on WhatsApp for the exact price for your car.</p>
+    <div class="svc-row">
+      <div class="num">01</div>
+      <div><h3>Detailing packages</h3><p>Detailing packages by quote — tell us your car and what you need, and the exact price is confirmed on WhatsApp.</p></div>
+      <div class="tag2">By quote</div>
+    </div>
+    <div class="svc-row">
+      <div class="num">02</div>
+      <div><h3>Basic detailing</h3><p>Basic detailing — the starting point in their FAQ range. Exact price confirmed on WhatsApp for your car.</p></div>
+      <div class="tag2">From ~AED 400*</div>
+    </div>
+    <div class="svc-row">
+      <div class="num">03</div>
+      <div><h3>Full premium detailing</h3><p>Full premium detailing — the top end of their FAQ range. Exact price confirmed on WhatsApp for your car.</p></div>
+      <div class="tag2">Up to AED 1,500*</div>
+    </div>
+    <div class="svc-cards">
+      <div class="svc-card c1">
+        <h3>Book a slot, not a wait</h3>
+        <p>Pick your day and time in the form below and send it on WhatsApp — your slot request goes straight through.</p>
+      </div>
+      <div class="svc-card c2">
+        <h3>Al Quoz, Dubai</h3>
+        <p>Car detailing in Al Quoz, Dubai. Message on WhatsApp for directions and the exact price for your car.</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:18px">* Price range as listed in their FAQ — see the pricing section below.</p>
+  </div>
+</section>
+
+<section class="book-band">
+  <div class="wrap">
+    <div>
+      <h2>Book your slot <em>instantly.</em></h2>
+      <p>Today there is no instant slot booking at all — only a quote form, and you wait up to 1 working hour for a reply. With this page, it works like this:</p>
+      <p class="steps"><span><b>1.</b> Pick your car &amp; service</span><span><b>2.</b> Choose your day &amp; time</span><span><b>3.</b> Send it on WhatsApp</span></p>
+      <a class="btn btn-light" href="#book" style="margin-top:20px">Book a slot now</a>
+    </div>
+    <div class="book-card">
+      <h3>Visit 55 Car Care</h3>
+      <p>Car detailing<br>Al Quoz, Dubai, UAE</p>
+      <p>WhatsApp: <a href="https://wa.me/971565095900" target="_blank" rel="noopener">+971 56 509 5900</a><br>
+      Booking: <a href="https://book.55carcare.ae/detailing" target="_blank" rel="noopener">book.55carcare.ae/detailing</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="wrap">
+    <div class="card">
+      <h2>What does detailing cost?</h2>
+      <p class="range">From ~AED 400, up to <span>AED 1,500</span> for full premium</p>
+      <p>That is the range given in their own FAQ — basic detailing from around AED 400, and full premium detailing up to AED 1,500. There is no published package price list, so the exact price for your car is confirmed on WhatsApp when you book.</p>
+      <p class="fine">Price range as listed in their FAQ: from ~AED 400, up to AED 1,500 for full premium — as listed in their FAQ. Exact quote confirmed on WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <p class="big"><span>&#9733; 4.9</span> from 491 reviews</p>
+    <p>That&rsquo;s the rating customers already give 55 Car Care — with no price list and no way to book a slot online. Imagine what a page that actually lets people book could do.</p>
+    <p style="margin-top:14px"><a href="https://www.google.com/search?q=55+Car+Care+Al+Quoz+Dubai+Google+reviews" target="_blank" rel="noopener">Read reviews on Google &rarr;</a></p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="card">
+      <h2>Book a detailing slot</h2>
+      <p class="sub">Pick your car, service and time — it opens WhatsApp with your booking ready to send to +971 56 509 5900. No account, no waiting up to 1 working hour for a quote reply.</p>
+      <form id="bookForm">
+        <label for="car">Car make &amp; model</label>
+        <input id="car" type="text" placeholder="e.g. Toyota Land Cruiser" required>
+        <label for="service">Service</label>
+        <select id="service" required>
+          <option value="" selected>Choose a service…</option>
+          <option>Detailing package — please advise (quote)</option>
+          <option>Basic detailing</option>
+          <option>Full premium detailing</option>
+        </select>
+        <div class="row2">
+          <div>
+            <label for="day">Preferred day</label>
+            <input id="day" type="date" required>
+          </div>
+          <div>
+            <label for="time">Preferred time</label>
+            <input id="time" type="time" required>
+          </div>
+        </div>
+        <label for="name">Your name</label>
+        <input id="name" type="text" placeholder="Your name" required>
+        <label for="phone">Your phone / WhatsApp</label>
+        <input id="phone" type="tel" placeholder="+971 …" required>
+        <p class="error" id="formError">Please fill in every field so your booking message is complete.</p>
+        <div style="margin-top:20px"><button class="btn btn-gold" type="submit" style="border:none;cursor:pointer;width:100%">Send booking on WhatsApp</button></div>
+      </form>
+      <p class="fine">This opens WhatsApp with your booking ready to send to +971 56 509 5900. Nothing is stored anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>55 Car Care</h3>
+      <p>Car detailing<br>Al Quoz, Dubai, UAE</p>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>WhatsApp: <a href="https://wa.me/971565095900" target="_blank" rel="noopener">+971 56 509 5900</a><br>
+      Booking: <a href="https://book.55carcare.ae/detailing" target="_blank" rel="noopener">book.55carcare.ae/detailing</a></p>
+    </div>
+    <p class="note">Preview concept for 55 Car Care, Al Quoz Dubai — built by Northline Studio. Rating 4.9 from 491 reviews as listed on their own booking page. Price range as listed in their FAQ.</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="wrap">
+    <a class="wa" href="https://wa.me/971565095900" target="_blank" rel="noopener">WhatsApp Now</a>
+    <a class="call" href="tel:+971565095900">Call +971 56 509 5900</a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var car = document.getElementById('car').value.trim();
+    var service = document.getElementById('service').value;
+    var day = document.getElementById('day').value;
+    var time = document.getElementById('time').value;
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var err = document.getElementById('formError');
+    if (!car || !service || !day || !time || !name || !phone) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    var text = "Hi 55 Car Care! I'd like to book a detailing slot.\n"
+      + "Car: " + car + "\n"
+      + "Service: " + service + "\n"
+      + "Preferred day: " + day + "\n"
+      + "Preferred time: " + time + "\n"
+      + "Name: " + name + "\n"
+      + "Phone: " + phone;
+    window.open('https://wa.me/971565095900?text=' + encodeURIComponent(text), '_blank');
+  });
+</script>
+
+</body>
+</html>
