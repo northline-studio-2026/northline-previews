@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tooth Crew Clinic — Dental Clinic, F-10 Islamabad | Book Online</title>
+<meta name="description" content="Tooth Crew Clinic, F-10 Islamabad. Dental implants, veneers and 24-hour emergency dentistry. Rated 4.7 from 177 Google reviews. Book your appointment online in under a minute — it opens on WhatsApp.">
+<style>
+  :root{
+    --navy:#0E2A3F; --navy2:#123A55; --mint:#E7F2ED; --mint2:#CFE6DA;
+    --coral:#E4572E; --coral-dark:#C7431F; --ink:#16242E; --ink2:#46565F;
+    --muted:#6A7B84; --line:#D5DEE2; --white:#FFFFFF; --paper:#F7F5F0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;padding-bottom:74px;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* masthead */
+  .mast{background:var(--navy);color:#fff}
+  .mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+  .brand{font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:.01em}
+  .brand span{color:#8FD0B4;font-style:italic}
+  .mast .loc{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#B9D2DE}
+  .mast .wa-link{color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-bottom:2px solid var(--coral);padding-bottom:2px}
+
+  /* hero — editorial, left text / right panel */
+  .hero{padding:64px 0 10px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+  .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--coral-dark);font-weight:700;margin-bottom:16px}
+  h1{font-size:56px;line-height:1.02;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--navy2)}
+  .lede{font-size:18px;margin:22px 0 26px;max-width:540px;color:var(--ink2)}
+  .lede strong{color:var(--navy)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-size:15px;font-weight:700;padding:14px 22px;border-radius:6px;text-decoration:none}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-line{border:2px solid var(--navy);color:var(--navy)}
+  .under-cta{font-size:13px;color:var(--muted);margin-top:12px}
+  .rating-line{margin-top:28px;padding-top:18px;border-top:3px solid var(--navy);font-size:15px}
+  .rating-line b{font-size:22px;color:var(--coral-dark)}
+  .rating-line .stars{color:var(--coral);letter-spacing:.1em}
+
+  /* right panel — the fix, in the hero */
+  .hero-panel{background:var(--navy);color:#fff;border-radius:10px;padding:30px 26px;position:relative;overflow:hidden;margin-top:6px}
+  .hero-panel::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.28);right:-90px;bottom:-130px}
+  .hero-panel .tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8FD0B4;font-weight:700}
+  .hero-panel h2{font-size:27px;line-height:1.15;margin:10px 0 14px}
+  .hero-panel p{font-size:15px;color:#D3E2E9;line-height:1.6}
+  .hero-panel .old-new{margin-top:18px;border-top:1px solid #2A4A61;padding-top:16px;font-size:14px;line-height:1.7}
+  .hero-panel .old-new s{color:#9DB4C0}
+  .hero-panel .old-new b{color:#fff}
+  .hero-panel .emg{margin-top:18px;background:var(--coral);border-radius:6px;padding:12px 14px;font-size:14px;font-weight:700}
+  .hero-panel .emg small{display:block;font-weight:400;font-size:12px;opacity:.92;margin-top:2px}
+
+  /* strip: three facts */
+  .facts{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts .wrap{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .fact{padding:24px 22px 24px 0;border-right:1px solid var(--line)}
+  .fact+.fact{padding-left:22px}
+  .fact:last-child{border-right:none}
+  .fact .n{font-family:Georgia,'Times New Roman',serif;font-size:30px;color:var(--navy)}
+  .fact h3{font-size:16px;font-family:Arial,Helvetica,sans-serif;margin:4px 0 2px}
+  .fact p{font-size:14px;color:var(--muted)}
+
+  /* treatments */
+  .treat{padding:60px 0 8px}
+  .treat-head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:30px}
+  .treat-head h2{font-size:32px;line-height:1.1}
+  .treat-head p{font-size:15px;color:var(--muted)}
+  .treat-list{border-top:3px solid var(--navy)}
+  .treat-row{display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+  .treat-row .num{font-family:Georgia,'Times New Roman',serif;font-size:15px;color:var(--coral-dark);font-weight:700;letter-spacing:.08em}
+  .treat-row h3{font-size:23px}
+  .treat-row p{font-size:15px;color:var(--muted);margin-top:2px;max-width:560px}
+  .treat-row .pill{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--mint);border-radius:20px;padding:7px 13px;white-space:nowrap}
+  .treat-row .pill.hot{background:#FBE3DB;color:var(--coral-dark)}
+  .price-note{margin:26px 0 0;font-size:14px;color:var(--muted);border-left:3px solid var(--coral);padding-left:14px;max-width:660px}
+  .price-note b{color:var(--ink)}
+
+  /* booking band */
+  .band{background:var(--mint);padding:54px 0;margin-top:56px}
+  .band .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+  .band h2{font-size:32px;line-height:1.12;margin-bottom:12px}
+  .band p{font-size:16px;color:var(--ink2);max-width:520px}
+  .steps{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+  .steps span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:14px;font-weight:700;color:var(--navy)}
+  .steps span b{color:var(--coral-dark)}
+  .visit-card{background:#fff;border-radius:8px;padding:26px;box-shadow:0 6px 24px rgba(14,42,63,.08)}
+  .visit-card h3{font-size:21px;margin-bottom:8px}
+  .visit-card p{font-size:14px;color:var(--ink2);line-height:1.8}
+  .visit-card a{font-weight:700;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--coral)}
+
+  /* reviews */
+  .reviews{padding:54px 0}
+  .reviews .wrap{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+  .reviews .score{font-family:Georgia,'Times New Roman',serif;font-size:64px;line-height:1;color:var(--navy)}
+  .reviews .score span{color:var(--coral-dark)}
+  .reviews h2{font-size:26px;margin-bottom:6px}
+  .reviews p{font-size:15px;color:var(--muted);max-width:560px}
+  .reviews a{color:var(--coral-dark);font-weight:700;text-decoration:none;border-bottom:2px solid #F3B7A6}
+
+  /* booking form */
+  .book{padding:0 0 60px}
+  .book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  .book-intro h2{font-size:30px;line-height:1.12;margin-bottom:10px}
+  .book-intro p{font-size:15px;color:var(--muted);margin-bottom:16px}
+  .book-intro ul{list-style:none;font-size:14px;color:var(--ink2);line-height:2}
+  .book-intro ul li::before{content:"\2014\00a0";color:var(--coral-dark);font-weight:700}
+  .card{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:30px 26px}
+  .card h3{font-size:23px;margin-bottom:6px}
+  .card .sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+  .card label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);margin:14px 0 6px}
+  .card input,.card select{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+  .card input:focus,.card select:focus{outline:2px solid var(--coral);border-color:var(--coral)}
+  .card .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .emg-check{margin-top:18px;background:#FBE3DB;border:1.5px solid #F0B9A6;border-radius:6px;padding:14px}
+  .emg-check label{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;margin:0;font-size:14px;font-weight:700;color:var(--coral-dark);text-transform:none;letter-spacing:0;cursor:pointer}
+  .emg-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--coral-dark);flex-shrink:0}
+  .emg-check small{display:block;font-weight:400;color:var(--ink2);margin-top:4px;line-height:1.5}
+  .card button{width:100%;border:none;cursor:pointer;margin-top:20px}
+  .preview{margin-top:16px;background:var(--mint);border:1px dashed #9DB4A8;border-radius:6px;padding:12px 14px;font-size:13px;color:var(--ink2);word-break:break-word;display:none}
+  .preview b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-dark);margin-bottom:4px}
+  .fine{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* footer */
+  footer{background:var(--navy);color:#fff;padding:42px 0 28px}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer h3{font-size:22px;margin-bottom:10px}
+  footer p,footer a{font-size:14px;line-height:1.8;color:#C7D8E0;text-decoration:none}
+  footer a{border-bottom:1px solid var(--coral)}
+  footer .note{grid-column:1/-1;border-top:1px solid #2A4A61;padding-top:16px;font-size:12px;color:#8FA8B5}
+
+  /* sticky bar */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,42,63,.97);box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .stickybar .wrap{display:flex;gap:12px;padding:12px 22px}
+  .stickybar a{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:6px;text-decoration:none}
+  .stickybar .wa{background:#25D366;color:#fff}
+  .stickybar .bookbtn{background:#fff;color:var(--navy)}
+
+  @media(max-width:760px){
+    h1{font-size:38px}
+    .hero{padding-top:44px}
+    .hero .wrap,.treat-head,.band .wrap,.book .wrap{grid-template-columns:1fr}
+    .hero-panel{margin-top:6px}
+    .facts .wrap{grid-template-columns:1fr}
+    .fact{border-right:none;border-bottom:1px solid var(--line);padding:18px 0}
+    .fact+.fact{padding-left:0}
+    .fact:last-child{border-bottom:none}
+    .treat-row{grid-template-columns:56px 1fr}
+    .treat-row .pill{grid-column:2;justify-self:start}
+    .reviews .wrap{grid-template-columns:1fr;gap:10px}
+    .reviews .score{font-size:52px}
+    .card .row2{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <span class="brand">Tooth Crew <span>Clinic</span></span>
+    <span class="loc">F-10 · Islamabad</span>
+    <a class="wa-link" href="https://wa.me/923334786007" target="_blank" rel="noopener">WhatsApp +92 333 4786007</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Dental Clinic · F-10, Islamabad</p>
+      <h1>Your teeth, <em>sorted.</em><br>Booked in a minute.</h1>
+      <p class="lede">Tooth Crew Clinic in F-10, Islamabad — <strong>rated 4.7 from 177 Google reviews</strong>. Dental implants, veneers and 24-hour emergency dentistry. But today there is no way to book online: the site says &ldquo;no forms&rdquo; — one call and you have a time. This page fixes that.</p>
+      <div class="cta-row">
+        <a class="btn btn-coral" href="#book">Book an appointment</a>
+        <a class="btn btn-line" href="#treatments">See treatments</a>
+      </div>
+      <p class="under-cta">No account. No forms to download. Your request opens on WhatsApp, ready to send.</p>
+      <p class="rating-line"><b>4.7</b> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &nbsp;177 Google reviews &mdash; F-10, Islamabad · WhatsApp <a href="https://wa.me/923334786007" target="_blank" rel="noopener">+92 333 4786007</a></p>
+    </div>
+    <aside class="hero-panel">
+      <p class="tag">What this page fixes</p>
+      <h2>From &ldquo;one call&rdquo; to one tap.</h2>
+      <p>Today a patient has to call to get a time — and the price of treatment is only known after an examination. That second part stays honest. The first part changes:</p>
+      <div class="old-new">
+        <p><s>Call the clinic, wait, agree a time</s></p>
+        <p><b>Pick a treatment, pick a day &amp; time, send on WhatsApp</b></p>
+      </div>
+      <div class="emg">24-hour emergency dentistry
+        <small>Tooth pain at 2am? Tick the emergency box in the booking form below — your request is flagged as urgent.</small>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div class="fact">
+      <div class="n">4.7 &#9733;</div>
+      <h3>177 Google reviews</h3>
+      <p>The rating patients already give the clinic in F-10.</p>
+    </div>
+    <div class="fact">
+      <div class="n">24-hour</div>
+      <h3>Emergency dentistry</h3>
+      <p>Round-the-clock cover for urgent dental pain and accidents.</p>
+    </div>
+    <div class="fact">
+      <div class="n">1 minute</div>
+      <h3>To book online</h3>
+      <p>Name, treatment, day and time — sent on WhatsApp, no account needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="treat" id="treatments">
+  <div class="wrap">
+    <div class="treat-head">
+      <h2>Treatments at Tooth Crew Clinic</h2>
+      <p>Three things the clinic is known for in F-10 — implants, veneers and emergency cover, all in one clinic in Islamabad.</p>
+    </div>
+    <div class="treat-list">
+      <div class="treat-row">
+        <div class="num">01</div>
+        <div><h3>Dental implants</h3><p>Implants to replace missing teeth and restore a full, confident smile.</p></div>
+        <span class="pill">Book online</span>
+      </div>
+      <div class="treat-row">
+        <div class="num">02</div>
+        <div><h3>Veneers</h3><p>Veneers for a straighter, brighter smile — designed around your teeth.</p></div>
+        <span class="pill">Book online</span>
+      </div>
+      <div class="treat-row">
+        <div class="num">03</div>
+        <div><h3>24-hour emergency dentistry</h3><p>Urgent dental care, day or night — pain, breakage or an accident, dealt with the same day.</p></div>
+        <span class="pill hot">Urgent · 24-hour</span>
+      </div>
+    </div>
+    <p class="price-note"><b>No prices on this page — on purpose.</b> The clinic gives the cost of treatment only after an examination, so this page doesn&rsquo;t invent one. Your price is confirmed after your examination, in the clinic.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Booking used to mean a phone call. Now it takes a minute.</h2>
+      <p>The clinic&rsquo;s own words today: &ldquo;No forms&hellip; One call and you have a time.&rdquo; A call still works — but a patient should be able to book at midnight, without waiting on hold:</p>
+      <div class="steps"><span><b>1.</b> Pick your treatment</span><span><b>2.</b> Pick a day &amp; time</span><span><b>3.</b> Send on WhatsApp</span></div>
+    </div>
+    <div class="visit-card">
+      <h3>Visit the clinic</h3>
+      <p>Tooth Crew Clinic<br>F-10, Islamabad, Pakistan</p>
+      <p>WhatsApp: <a href="https://wa.me/923334786007" target="_blank" rel="noopener">+92 333 4786007</a><br>
+      Emergency: 24-hour dentistry, day or night</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="score">4.7<span>&#9733;</span></div>
+    <div>
+      <h2>177 Google reviews</h2>
+      <p>Rated 4.7 on Google from 177 reviews — the rating patients already give Tooth Crew Clinic in F-10, on a site that still makes them call to book.</p>
+      <p style="margin-top:14px"><a href="https://www.google.com/search?q=Tooth+Crew+Clinic+F-10+Islamabad+Google+reviews" target="_blank" rel="noopener">Read reviews on Google &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="book-intro">
+      <h2>Book an appointment</h2>
+      <p>Fill this in and it opens WhatsApp with your booking request ready to send to Tooth Crew Clinic on +92 333 4786007.</p>
+      <ul>
+        <li>No account, no registration</li>
+        <li>Your message is written out for you</li>
+        <li>Emergency? Tick the box — it&rsquo;s flagged urgent</li>
+        <li>Cost is confirmed after examination, in the clinic</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Request a booking</h3>
+      <p class="sub">Your request goes to Tooth Crew Clinic, F-10 Islamabad, on WhatsApp — +92 333 4786007.</p>
+      <form id="bookForm">
+        <label for="bname">Your name</label>
+        <input id="bname" type="text" placeholder="Your name" required>
+        <label for="treatment">Treatment</label>
+        <select id="treatment" required>
+          <option value="" selected>Choose a treatment</option>
+          <option>Dental Implants</option>
+          <option>Veneers</option>
+          <option>24-Hour Emergency Dentistry</option>
+          <option>General consultation</option>
+        </select>
+        <div class="row2">
+          <div>
+            <label for="bday">Preferred date</label>
+            <input id="bday" type="date" required>
+          </div>
+          <div>
+            <label for="btime">Preferred time</label>
+            <select id="btime" required>
+              <option value="" selected>Choose a time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+        <div class="emg-check">
+          <label for="bemg"><input id="bemg" type="checkbox"> <span>This is a dental emergency
+            <small>Tick this for urgent pain, breakage or an accident — your request is marked urgent and the clinic&rsquo;s 24-hour emergency cover applies.</small>
+          </span></label>
+        </div>
+        <button class="btn btn-coral" type="submit">Send booking request on WhatsApp</button>
+      </form>
+      <div class="preview" id="preview"><b>Your WhatsApp message</b><span id="previewText"></span></div>
+      <p class="fine">This opens WhatsApp with your message ready to send to +92 333 4786007. Nothing is stored anywhere. The cost of treatment is confirmed only after an examination, in the clinic.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Tooth Crew Clinic</h3>
+      <p>Dental clinic<br>F-10, Islamabad, Pakistan</p>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>WhatsApp: <a href="https://wa.me/923334786007" target="_blank" rel="noopener">+92 333 4786007</a><br>
+      Emergency: 24-hour dentistry, day or night</p>
+    </div>
+    <p class="note">Preview concept for Tooth Crew Clinic, F-10 Islamabad — built by Northline Studio. Rating (4.7 from 177 Google reviews), services and WhatsApp number as listed on the clinic&rsquo;s own site.</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="wrap">
+    <a class="wa" href="https://wa.me/923334786007" target="_blank" rel="noopener">WhatsApp Now</a>
+    <a class="bookbtn" href="#book">Book an Appointment</a>
+  </div>
+</div>
+
+<script>
+  function buildBookingLink(treatment, name, day, time, emergency) {
+    var lines = [
+      "Hi Tooth Crew Clinic! I'd like to request an appointment.",
+      "Treatment: " + treatment,
+      "Name: " + name,
+      "Preferred date: " + day,
+      "Preferred time: " + time
+    ];
+    if (emergency) { lines.push("URGENT: This is a dental emergency."); }
+    return "https://wa.me/923334786007?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var treatment = document.getElementById('treatment').value;
+    var name = document.getElementById('bname').value.trim();
+    var day = document.getElementById('bday').value;
+    var time = document.getElementById('btime').value;
+    var emergency = document.getElementById('bemg').checked;
+    var link = buildBookingLink(treatment, name, day, time, emergency);
+    var preview = document.getElementById('preview');
+    document.getElementById('previewText').textContent = decodeURIComponent(link.split('text=')[1]);
+    preview.style.display = 'block';
+    window.open(link, '_blank');
+  });
+</script>
+
+</body>
+</html>
