@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DM Roofing — Revenue Leak X-Ray + New Website &amp; Quote Builder | Clayton, Manchester</title>
+<meta name="description" content="DM Roofing (DM Roofing Projects Ltd) — a 30-second revenue leak X-Ray for your Manchester roofing business, plus your new website with a working Roof Repair & Replacement Quote Builder. 4.6 stars from 94 Google reviews. Call 07792 703612.">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0f172a;background:#fff;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .container{max-width:1152px;margin:0 auto;padding-left:20px;padding-right:20px}
+  .display{font-weight:900;letter-spacing:-.02em}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ea580c}
+  .eyebrow-light{color:#fb923c}
+  h1{font-size:40px;line-height:1.05;margin:14px 0 0}
+  h2{font-size:32px;line-height:1.1;margin:8px 0 0}
+  p{line-height:1.6}
+  @media(max-width:640px){h1{font-size:32px}h2{font-size:26px}}
+  .btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;text-align:center;cursor:pointer;border:0}
+  .btn-orange{background:#f97316;color:#fff}
+  .btn-orange:hover{background:#fb923c}
+  .btn-navy{background:#0b2239;color:#fff}
+  .btn-navy:hover{background:#14365a}
+  .btn-green{background:#10b981;color:#fff}
+  .btn-green:hover{background:#34d399}
+  .btn-white{background:#fff;color:#0f172a}
+  .btn-block{display:block;width:100%}
+
+  /* Header */
+  .site-header{background:#0b2239;color:#fff}
+  .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-mark{width:40px;height:40px;border-radius:10px;background:#f97316;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex:none}
+  .brand-name{display:block;font-weight:900;font-size:17px;letter-spacing:-.01em;line-height:1.1}
+  .brand-sub{display:block;font-size:11px;color:#cbd5e1;letter-spacing:.04em;margin-top:2px}
+  .header-actions{display:flex;align-items:center;gap:10px}
+  .header-phone{font-size:14px;font-weight:600;color:#e2e8f0;text-decoration:none}
+  .header-phone:hover{color:#fff}
+  @media(max-width:860px){.header-phone{display:none}}
+  .btn-sm{padding:10px 16px;font-size:14px}
+  @media(max-width:640px){.btn-wa-top{display:none}}
+
+  /* Tab bar */
+  .tabbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 12px rgba(2,6,23,.06)}
+  .tabbar .container{display:flex;gap:10px;padding-top:10px;padding-bottom:10px}
+  .tab-btn{flex:1;padding:13px 10px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-weight:800;font-size:14px;color:#334155;cursor:pointer;text-align:center}
+  .tab-btn small{display:block;font-weight:600;font-size:12px;color:#64748b;margin-top:2px}
+  .tab-btn.active{background:#0b2239;border-color:#0b2239;color:#fff}
+  .tab-btn.active small{color:#fdba74}
+  @media(max-width:520px){.tab-btn small{display:none}.tab-btn{font-size:13px}}
+  .tabpanel{display:none}
+  .tabpanel.active{display:block}
+
+  /* X-Ray */
+  .xray-hero{background:#0b2239;color:#fff;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+  .xray-hero .container{padding-top:48px;padding-bottom:48px}
+  .xray-hero p.lede{font-size:18px;color:#cbd5e1;max-width:640px;margin-top:16px}
+  .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45);padding:7px 12px;border-radius:999px}
+  .section{padding:56px 0}
+  @media(max-width:640px){.section{padding:40px 0}}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  @media(max-width:700px){.compare{grid-template-columns:1fr}}
+  .compare-card{border:1px solid #e2e8f0;border-radius:20px;padding:26px;position:relative}
+  .compare-card.winner{border-color:#f97316;box-shadow:0 10px 30px rgba(249,115,22,.14)}
+  .compare-tag{position:absolute;top:-12px;left:20px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .tag-you{background:#0b2239;color:#fff}
+  .tag-one{background:#f97316;color:#fff}
+  .rating-big{font-size:58px;font-weight:900;line-height:1;margin-top:14px}
+  .stars{color:#f97316;font-size:20px;letter-spacing:2px}
+  .compare-card p{color:#475569;font-size:15px;margin:10px 0 0}
+  .bar{height:10px;background:#e2e8f0;border-radius:999px;margin-top:18px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:#f97316;border-radius:999px}
+  .bar-label{font-size:12px;font-weight:700;color:#64748b;margin-top:8px}
+  .fineprint{font-size:13px;color:#64748b;margin-top:18px;line-height:1.6}
+  .fineprint a{color:#0b2239;font-weight:600}
+  .leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  @media(max-width:860px){.leaks{grid-template-columns:1fr}}
+  .leak{border:1px solid #e2e8f0;border-radius:20px;padding:24px}
+  .leak-num{width:44px;height:44px;border-radius:12px;background:#0b2239;color:#fb923c;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+  .leak h3{font-size:19px;margin:16px 0 0;line-height:1.25}
+  .leak p{color:#475569;font-size:15px;margin:10px 0 0}
+  .leak p strong{color:#0f172a}
+  .leak .evidence{font-size:13px;color:#64748b;margin-top:12px;border-top:1px dashed #e2e8f0;padding-top:12px}
+  .estimate{background:#fffbeb;border:1px solid #fcd34d;border-radius:20px;padding:28px;margin-top:16px}
+  .estimate h3{font-size:22px;margin:10px 0 0}
+  .est-label{display:inline-block;background:#f59e0b;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .estimate p{color:#57534e;font-size:15px}
+  .est-table{width:100%;border-collapse:collapse;margin-top:18px;background:#fff;border-radius:12px;overflow:hidden}
+  .est-table th,.est-table td{padding:13px 16px;text-align:left;font-size:15px;border-bottom:1px solid #fde68a}
+  .est-table th{background:#fef3c7;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#92400e}
+  .est-table tr:last-child td{border-bottom:0}
+  .est-table td.num{font-weight:900;font-size:18px;color:#b45309}
+  @media(max-width:640px){.est-table th,.est-table td{padding:10px 12px;font-size:14px}}
+  .xray-cta{background:#0b2239;color:#fff;border-radius:20px;padding:32px;text-align:center;margin-top:16px}
+  .xray-cta h3{font-size:24px;margin:0}
+  .xray-cta p{color:#cbd5e1;max-width:560px;margin:12px auto 0}
+  .xray-cta .btn{margin-top:22px}
+  .sources{font-size:13px;color:#64748b;line-height:1.7}
+  .sources a{color:#0b2239;font-weight:600}
+
+  /* Website tab */
+  .hero{background:#0b2239;color:#fff;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+  .hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:64px}
+  @media(max-width:860px){.hero .container{grid-template-columns:1fr;padding-top:40px;padding-bottom:48px}}
+  .hero p.lede{font-size:18px;color:#cbd5e1;margin-top:18px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-ticks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:30px;font-size:14px;color:#cbd5e1}
+  .hero-card{display:block;background:linear-gradient(135deg,#f97316,#ea580c 55%,#0b2239);border-radius:24px;padding:32px 32px 32px;box-shadow:0 24px 48px rgba(2,6,23,.35);position:relative;overflow:hidden}
+  @media(max-width:860px){.hero-card{display:none}}
+  .hero-card::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.1);top:-70px;right:-50px}
+  .roofline{clip-path:polygon(0 100%,0 42%,50% 0,100% 42%,100% 100%);background:rgba(255,255,255,.95);height:110px;width:100%}
+  .hero-card-inner{background:rgba(255,255,255,.95);border-radius:0 0 16px 16px;margin-top:-2px;padding:24px;color:#0f172a}
+  .hero-card-inner p{margin:0}
+  .trust{background:#f97316;color:#fff}
+  .trust .container{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;padding-top:18px;padding-bottom:18px}
+  @media(max-width:700px){.trust .container{grid-template-columns:repeat(2,1fr)}}
+  .trust b{display:block;font-size:22px;font-weight:900}
+  .trust span{font-size:13px;color:#ffedd5}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  @media(max-width:860px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.services-grid{grid-template-columns:1fr}}
+  .service{border:1px solid #e2e8f0;border-radius:18px;padding:24px}
+  .service:hover{box-shadow:0 12px 28px rgba(2,6,23,.08)}
+  .service-dark{background:#0b2239;color:#fff;border-color:#0b2239}
+  .service-dark p{color:#cbd5e1}
+  .service-icon{width:48px;height:48px;border-radius:12px;background:#0b2239;color:#fb923c;display:flex;align-items:center;justify-content:center}
+  .service-dark .service-icon{background:#f97316;color:#fff}
+  .service h3{font-size:18px;margin:16px 0 0}
+  .service p{color:#475569;font-size:14px;margin:8px 0 0}
+  .service .btn{margin-top:16px}
+  .why{background:#f1f5f9}
+  .why .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:860px){.why .container{grid-template-columns:1fr}}
+  .why ul{list-style:none;padding:0;margin:24px 0 0}
+  .why li{display:flex;gap:12px;margin-top:14px;color:#334155;line-height:1.55}
+  .why li b{color:#0f172a}
+  .why li .tick{color:#ea580c;font-weight:900;flex:none}
+  .steps-card{background:#0b2239;color:#fff;border-radius:24px;padding:32px}
+  .steps-card ol{list-style:none;padding:0;margin:20px 0 0}
+  .steps-card li{display:flex;gap:16px;margin-top:20px}
+  .steps-card li .n{font-size:24px;font-weight:900;color:#f97316;flex:none;line-height:1}
+  .steps-card li p{margin:2px 0 0;font-size:14px;color:#cbd5e1}
+  .steps-card li p b{color:#fff;font-size:15px}
+  .reviews{text-align:center}
+  .reviews .big{font-size:64px;font-weight:900;margin:22px 0 0}
+  .reviews .big span{color:#f97316;font-size:38px}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  @media(max-width:640px){.stat-grid{grid-template-columns:1fr}}
+  .stat{border:1px solid #e2e8f0;border-radius:18px;padding:24px;text-align:center}
+  .stat b{display:block;font-size:32px;font-weight:900}
+  .stat span{font-size:14px;color:#64748b}
+
+  /* Quote builder */
+  .builder-section{background:#0b2239;color:#fff}
+  .builder-section .container{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;padding-top:56px;padding-bottom:56px}
+  @media(max-width:900px){.builder-section .container{grid-template-columns:1fr}}
+  .builder-section p.lede{color:#cbd5e1}
+  .contact-lines{margin-top:28px;font-size:15px}
+  .contact-lines p{margin:10px 0;color:#cbd5e1}
+  .contact-lines a{color:#fff;font-weight:600}
+  .contact-lines span.lbl{color:#94a3b8}
+  .builder{background:#fff;color:#0f172a;border-radius:24px;padding:28px;box-shadow:0 24px 48px rgba(2,6,23,.35)}
+  @media(max-width:640px){.builder{padding:20px}}
+  .builder-step{margin-top:22px}
+  .builder-step:first-child{margin-top:0}
+  .builder-step>span.step-label{display:block;font-size:14px;font-weight:800;margin-bottom:10px}
+  .builder-step>span.step-label em{font-style:normal;color:#94a3b8;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:10px 15px;font-weight:600;font-size:14px;color:#334155;cursor:pointer;font-family:inherit}
+  .chip:hover{border-color:#0b2239}
+  .chip.selected{background:#0b2239;border-color:#0b2239;color:#fff}
+  .field{margin-top:18px}
+  .field label{display:block;font-size:14px;font-weight:700}
+  .field input,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit;margin-top:6px}
+  .field input:focus,.field textarea:focus{outline:2px solid #f97316;border-color:#f97316}
+  .summary{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin-top:22px}
+  .summary h4{margin:0;font-size:14px}
+  .summary ul{list-style:none;padding:0;margin:10px 0 0}
+  .summary li{font-size:14px;color:#334155;padding:5px 0;border-bottom:1px dashed #e2e8f0}
+  .summary li:last-child{border-bottom:0}
+  .summary li.missing{color:#94a3b8}
+  .summary li b{color:#0f172a}
+  .msg-preview{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.6;white-space:pre-wrap;margin-top:14px;display:none}
+  .msg-preview.show{display:block}
+  .wa-send{margin-top:18px}
+  .wa-send.disabled{opacity:.45;pointer-events:none}
+  .builder-note{font-size:12px;color:#64748b;text-align:center;margin-top:12px;line-height:1.5}
+  .builder-hint{font-size:13px;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;margin-top:14px;display:none}
+  .builder-hint.show{display:block}
+
+  /* Footer */
+  footer{background:#020617;color:#94a3b8;font-size:14px}
+  footer .container{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:40px;padding-bottom:40px}
+  @media(max-width:700px){footer .container{grid-template-columns:1fr}}
+  footer b{color:#fff}
+  footer a{color:#fff}
+  .footer-bottom{border-top:1px solid #1e293b}
+  .footer-bottom p{font-size:12px;color:#64748b;margin:0;padding:16px 0}
+  .mobile-callbar{display:none}
+  @media(max-width:640px){
+    .mobile-callbar{display:block;background:#f97316;color:#fff;text-align:center;font-size:14px;font-weight:800;padding:10px}
+    .mobile-callbar a{color:#fff;text-decoration:none}
+  }
+  .mobile-actionbar{display:none}
+  @media(max-width:768px){
+    .mobile-actionbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:70}
+    .mobile-actionbar a{display:block;text-align:center;font-weight:800;font-size:14px;color:#fff;text-decoration:none;padding:14px 0}
+    .mobile-actionbar a.call{background:#f97316}
+    .mobile-actionbar a.wa{background:#10b981}
+    body{padding-bottom:48px}
+  }
+  #qa-report{display:none}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="brand">
+      <span class="brand-mark">DM</span>
+      <span>
+        <span class="brand-name">DM ROOFING</span>
+        <span class="brand-sub">Clayton • Manchester M11</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a href="tel:+447792703612" class="header-phone">07792 703612</a>
+      <a href="tel:+447792703612" class="btn btn-orange btn-sm">Call Now</a>
+      <a href="https://wa.me/447792703612" target="_blank" rel="noopener" class="btn btn-green btn-sm btn-wa-top">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile call bar -->
+<div class="mobile-callbar"><a href="tel:+447792703612">Tap to Call 07792 703612 — Free Quote</a></div>
+
+<!-- Tab switcher -->
+<div class="tabbar">
+  <div class="container">
+    <button type="button" class="tab-btn active" id="tabBtnXray" data-tab="xray" aria-selected="true">Revenue Leak X-Ray<small>Your 30-second audit — what the gaps cost you</small></button>
+    <button type="button" class="tab-btn" id="tabBtnWebsite" data-tab="website" aria-selected="false">Website + Quote Builder<small>Your new site — customers get a quote in 60 seconds</small></button>
+  </div>
+</div>
+
+<!-- ============ TAB 1: REVENUE LEAK X-RAY ============ -->
+<section class="tabpanel active" id="panel-xray">
+  <div class="xray-hero">
+    <div class="container">
+      <span class="pill">Prepared for DM Roofing — Manchester</span>
+      <h1 class="display">Revenue Leak X-Ray</h1>
+      <p class="lede">A 30-second read of what your online presence is costing you — and what the fix looks like. Every fact below was checked live; sources are linked at the bottom.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <p class="eyebrow">You vs the #1 roofer in Manchester</p>
+      <h2 class="display">Same city. Same trade. Very different shop window.</h2>
+      <div class="compare">
+        <div class="compare-card">
+          <span class="compare-tag tag-you">You</span>
+          <p class="display" style="font-size:22px;margin-top:6px">DM Roofing</p>
+          <p class="rating-big">4.6 <span style="font-size:26px;color:#f97316">★★★★★</span></p>
+          <p><strong>94 Google reviews</strong> · Clayton, Manchester M11</p>
+          <div class="bar"><i style="width:92%"></i></div>
+          <p class="bar-label">4.6 out of 5 — strong rating, held back by everything below it.</p>
+        </div>
+        <div class="compare-card winner">
+          <span class="compare-tag tag-one">#1 in Manchester</span>
+          <p class="display" style="font-size:22px;margin-top:6px">Boardman Roofing</p>
+          <p class="rating-big">5.0 <span style="font-size:26px;color:#f97316">★★★★★</span></p>
+          <p><strong>168 Google reviews</strong> · Manchester — ranked #1 of 45 Manchester roofers</p>
+          <div class="bar"><i style="width:100%"></i></div>
+          <p class="bar-label">5.0 out of 5 — and a live website that turns searches into enquiries.</p>
+        </div>
+      </div>
+      <p class="fineprint">Ratings are Google review data via <a href="https://topratedroofers.co.uk/england/greater-manchester/manchester/" target="_blank" rel="noopener">TopRatedRoofers.co.uk — 45 Top Rated Roofers in Manchester</a>, checked 29 Nov 2026. Review counts move as new reviews arrive, so re-check live before quoting a number. DM Roofing's 4.6 / 94 is also shown on RatedTraders and Domifyr (4.6 / 92) — aggregator figures, not a live Google Maps read.</p>
+
+      <div style="margin-top:56px">
+        <p class="eyebrow">The 3 leaks</p>
+        <h2 class="display">Three real gaps — all visible to any customer who looks you up.</h2>
+        <div class="leaks">
+          <div class="leak">
+            <span class="leak-num">1</span>
+            <h3>Your website says “Coming Soon” — and nothing else</h3>
+            <p>Your own site, <strong>dm4roofing.co.uk</strong>, shows a single holding page. A homeowner who finds you online sees no services, no photos of your work, no reviews, and no way to get in touch — so they click the next roofer.</p>
+            <p class="evidence">Seen live 28 Nov 2026: “Coming Soon — New WordPress website is being built and will be published soon.”</p>
+          </div>
+          <div class="leak">
+            <span class="leak-num">2</span>
+            <h3>There is no way to ask for a quote online</h3>
+            <p>No quote form, no booking, no enquiry page anywhere. <strong>Every job has to start with a phone call.</strong> Anyone who prefers to enquire online — or rings when the line is busy — simply moves on to a roofer they can reach in 60 seconds.</p>
+            <p class="evidence">Verified: with no live website, no online quote route exists at all — only the phone number 07792 703612 and the email below.</p>
+          </div>
+          <div class="leak">
+            <span class="leak-num">3</span>
+            <h3>Google has nothing of yours to rank</h3>
+            <p>With no live site, there are no service pages for searches like “roof repairs Manchester” or “new roof Clayton”. You appear only in directories — and the email listed there is a <strong>Hotmail address (dmroofing@hotmail.co.uk)</strong>, not one on your own domain.</p>
+            <p class="evidence">Email seen published on three directories: handymanreviewed.com, digitalmarketingdeal.com and bestlocalrated.co.uk. No page of your own could publish it — the site is down.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimate" style="margin-top:56px">
+        <span class="est-label">Illustrative estimate — not measured data</span>
+        <h3 class="display">What that could cost each month</h3>
+        <p>We have no access to DM Roofing's enquiry numbers, so this is a worked example — not your actual figures. It is built on two stated assumptions: <strong>(a)</strong> a modest flow of local homeowners look for a roofer online each month, and <strong>(b)</strong> 8 in 10 visitors who land on a “Coming Soon” page leave without enquiring. Assumption (b) is our estimate, not a measured fact.</p>
+        <table class="est-table">
+          <tr><th>Local enquiries reaching your name / month</th><th>Enquiries likely lost</th></tr>
+          <tr><td>5</td><td class="num">≈ 4 lost</td></tr>
+          <tr><td>10</td><td class="num">≈ 8 lost</td></tr>
+          <tr><td>20</td><td class="num">≈ 16 lost</td></tr>
+        </table>
+        <p style="margin-top:16px">Even at the smallest end, that is several jobs a month going to roofers whose websites let a customer enquire in 60 seconds — while your 4.6-star reputation sits behind a holding page.</p>
+      </div>
+
+      <div class="xray-cta">
+        <h3 class="display">The fix is on the next tab.</h3>
+        <p>Your new website — with a working quote builder that sends every enquiry straight to your WhatsApp. Same business, same 4.6-star reputation, no more “Coming Soon”.</p>
+        <button type="button" class="btn btn-orange" data-goto-tab="website">See the fix — your new website →</button>
+      </div>
+
+      <p class="sources" style="margin-top:32px"><strong>Sources checked live:</strong> dm4roofing.co.uk (“Coming Soon” page, seen 28 Nov 2026) · <a href="https://topratedroofers.co.uk/england/greater-manchester/manchester/" target="_blank" rel="noopener">TopRatedRoofers.co.uk — Manchester roofer rankings</a> (Boardman Roofing 5.0 / 168, checked 29 Nov 2026) · <a href="https://www.handymanreviewed.com/best-roofing-manchester/" target="_blank" rel="noopener">handymanreviewed.com — Best Roofing Manchester</a> (DM Roofing email + phone) · Companies House 13544723 (DM Roofing Projects Ltd). Prepared as a spec preview by Northline Studio for DM Roofing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 2: WEBSITE + QUOTE BUILDER ============ -->
+<section class="tabpanel" id="panel-website">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <div>
+        <p class="pill">★ 4.6 from 94 Google reviews &nbsp;•&nbsp; Clayton, Manchester</p>
+        <h1 class="display">A Proper Roof Over Manchester — Repaired, Replaced, Done Right.</h1>
+        <p class="lede">DM Roofing Projects Ltd — roofing repairs, new roofs, flat roofing and guttering across Clayton and Greater Manchester. Straight-talking advice and free, no-obligation quotes.</p>
+        <div class="hero-cta">
+          <a href="tel:+447792703612" class="btn btn-orange">Call 07792 703612</a>
+          <a href="https://wa.me/447792703612" target="_blank" rel="noopener" class="btn btn-green">WhatsApp Us</a>
+          <a href="#quote-builder" class="btn btn-white">Get My Free Quote →</a>
+        </div>
+        <div class="hero-ticks">
+          <span>✓ Free quotes</span>
+          <span>✓ Local Manchester roofer</span>
+          <span>✓ 4.6★ from 94 reviews</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="roofline"></div>
+        <div class="hero-card-inner">
+          <p class="display" style="font-size:24px;font-weight:900">Your roof, sorted.</p>
+          <p style="font-size:14px;color:#475569;margin-top:8px">One call for repairs, replacements and flat roofing — with a free quote before any work starts.</p>
+          <p style="margin-top:16px"><span style="color:#f97316;font-size:18px;letter-spacing:2px">★★★★★</span> <strong style="font-size:14px">4.6 / 5 — 94 Google reviews</strong></p>
+          <a href="tel:+447792703612" class="btn btn-navy btn-sm" style="margin-top:16px">Call 07792 703612</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="trust">
+    <div class="container">
+      <div><b>4.6 ★</b><span>94 Google reviews</span></div>
+      <div><b>Free Quotes</b><span>No obligation, no pressure</span></div>
+      <div><b>Manchester</b><span>Based in Clayton, M11</span></div>
+      <div><b>Direct Line</b><span>Call or WhatsApp 07792 703612</span></div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div class="section">
+    <div class="container">
+      <p class="eyebrow">What we do</p>
+      <h2 class="display">Roofing Services in Manchester</h2>
+      <p style="color:#475569;max-width:640px">From a slipped tile to a full new roof — DM Roofing covers the work Manchester homes need, with a free quote up front.</p>
+      <div class="services-grid">
+        <div class="service">
+          <span class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <h3>Roofing Repairs</h3>
+          <p>Leaks, slipped tiles, storm damage and worn flashing — diagnosed and repaired properly, not patched over.</p>
+        </div>
+        <div class="service">
+          <span class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+          <h3>New Roofs</h3>
+          <p>Full roof replacements for houses across Manchester — a straight quote, clear scope, and a tidy finish.</p>
+        </div>
+        <div class="service">
+          <span class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+          <h3>Flat Roofing</h3>
+          <p>Flat roofs, extensions and garages — built to keep the rain out and repaired when they start to let it in.</p>
+        </div>
+        <div class="service">
+          <span class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+          <h3>Guttering &amp; Fascias</h3>
+          <p>Gutters, fascias and soffits repaired or replaced — so rainwater goes where it should, away from your walls.</p>
+        </div>
+        <div class="service service-dark">
+          <span class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span>
+          <h3>Free Quotes</h3>
+          <p>Tell us what your roof needs and we will give you a free, no-obligation quote. No pushy sales, no jargon.</p>
+          <a href="#quote-builder" class="btn btn-orange btn-sm">Get My Free Quote →</a>
+        </div>
+        <div class="service">
+          <span class="service-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <h3>Clayton &amp; Greater Manchester</h3>
+          <p>Based at 17 Tottington Street, Clayton, Manchester M11 4WT — working across the city and surrounding areas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why DM -->
+  <div class="section why">
+    <div class="container">
+      <div>
+        <p class="eyebrow">Why DM Roofing</p>
+        <h2 class="display">A Local Roofer You Can Actually Reach.</h2>
+        <p style="color:#475569;margin-top:16px">DM Roofing is DM Roofing Projects Ltd, a Manchester roofing company based in Clayton and run by Darren Mark Duffy. You deal direct — call or WhatsApp and you get a straight answer and a free quote.</p>
+        <ul>
+          <li><span class="tick">✓</span><span><b>Free, no-obligation quotes</b> — before any work starts.</span></li>
+          <li><span class="tick">✓</span><span><b>4.6 stars from 94 Google reviews</b> — real customers, real ratings.</span></li>
+          <li><span class="tick">✓</span><span><b>Local to Clayton &amp; Manchester</b> — we know the roofs around here.</span></li>
+          <li><span class="tick">✓</span><span><b>Call or WhatsApp direct</b> — 07792 703612, or email dmroofing@hotmail.co.uk.</span></li>
+        </ul>
+      </div>
+      <div class="steps-card">
+        <p class="eyebrow eyebrow-light">How it works</p>
+        <ol>
+          <li><span class="n">1</span><div><p><b>Get in touch</b></p><p>Call, WhatsApp or use the quote builder below — tell us what your roof needs.</p></div></li>
+          <li><span class="n">2</span><div><p><b>Free quote</b></p><p>We take a look and give you a clear, free quote. No obligation.</p></div></li>
+          <li><span class="n">3</span><div><p><b>We do the work</b></p><p>Repairs, replacements or flat roofing — done properly, and left tidy.</p></div></li>
+        </ol>
+        <a href="tel:+447792703612" class="btn btn-orange" style="margin-top:28px">Call 07792 703612</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="section reviews">
+    <div class="container">
+      <p class="eyebrow">Google Reviews</p>
+      <h2 class="display">Rated 4.6 out of 5 on Google</h2>
+      <p class="big">4.6 <span>★★★★★</span></p>
+      <p style="color:#475569;max-width:560px;margin:12px auto 0">Based on <strong>94 Google reviews</strong> for DM Roofing, Manchester. These are real customer ratings — read them in full on Google.</p>
+      <a href="https://www.google.com/maps/search/DM+Roofing+Manchester" target="_blank" rel="noopener" class="btn btn-navy" style="margin-top:24px">Read Reviews on Google →</a>
+      <div class="stat-grid">
+        <div class="stat"><b>94</b><span>Google reviews</span></div>
+        <div class="stat"><b>4.6 ★</b><span>Average rating</span></div>
+        <div class="stat"><b>M11</b><span>Clayton, Manchester</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Builder -->
+  <div class="builder-section" id="quote-builder">
+    <div class="container">
+      <div>
+        <p class="eyebrow eyebrow-light">Free Quote Builder</p>
+        <h2 class="display" style="color:#fff">Build Your Quote Request in 60 Seconds</h2>
+        <p class="lede" style="margin-top:16px">Answer four quick questions and your request opens in WhatsApp, ready to send to DM Roofing — no phone call needed, no waiting on hold.</p>
+        <p class="lede" style="margin-top:12px">No prices are shown here — every roof is different, so Darren quotes each job free after seeing your details.</p>
+        <div class="contact-lines">
+          <p><span class="lbl">Phone:</span> <a href="tel:+447792703612">07792 703612</a></p>
+          <p><span class="lbl">WhatsApp:</span> <a href="https://wa.me/447792703612" target="_blank" rel="noopener">wa.me/447792703612</a></p>
+          <p><span class="lbl">Email:</span> <a href="mailto:dmroofing@hotmail.co.uk">dmroofing@hotmail.co.uk</a></p>
+          <p><span class="lbl">Address:</span> 17 Tottington Street, Clayton, Manchester M11 4WT</p>
+        </div>
+      </div>
+      <div class="builder" id="builder">
+        <div class="builder-step">
+          <span class="step-label">1 · What do you need?</span>
+          <div class="chips" data-group="service">
+            <button type="button" class="chip" data-value="Roofing repairs">Roofing repairs</button>
+            <button type="button" class="chip" data-value="New roof">New roof</button>
+            <button type="button" class="chip" data-value="Flat roofing">Flat roofing</button>
+            <button type="button" class="chip" data-value="Guttering &amp; fascias">Guttering &amp; fascias</button>
+            <button type="button" class="chip" data-value="Something else">Something else</button>
+          </div>
+        </div>
+        <div class="builder-step">
+          <span class="step-label">2 · What type of roof is it?</span>
+          <div class="chips" data-group="roofType">
+            <button type="button" class="chip" data-value="Pitched — tiles">Pitched — tiles</button>
+            <button type="button" class="chip" data-value="Pitched — slate">Pitched — slate</button>
+            <button type="button" class="chip" data-value="Flat roof">Flat roof</button>
+            <button type="button" class="chip" data-value="Not sure">Not sure</button>
+          </div>
+        </div>
+        <div class="builder-step">
+          <span class="step-label">3 · How big is the roof? <em>(rough guide — your home type)</em></span>
+          <div class="chips" data-group="roofSize">
+            <button type="button" class="chip" data-value="Terrace / 1–2 bed home">Terrace / 1–2 bed</button>
+            <button type="button" class="chip" data-value="Semi-detached / 3 bed home">Semi / 3 bed</button>
+            <button type="button" class="chip" data-value="Detached / 4+ bed home">Detached / 4+ bed</button>
+            <button type="button" class="chip" data-value="Not sure — need advice">Not sure</button>
+          </div>
+        </div>
+        <div class="builder-step">
+          <span class="step-label">4 · How urgent is it?</span>
+          <div class="chips" data-group="urgency">
+            <button type="button" class="chip" data-value="Leaking now — urgent">Leaking now — urgent</button>
+            <button type="button" class="chip" data-value="Within the next week">Within the next week</button>
+            <button type="button" class="chip" data-value="Planning ahead">Planning ahead</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="qName">Your name</label>
+          <input id="qName" type="text" placeholder="e.g. Sarah Jones" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="qPhone">Phone number</label>
+          <input id="qPhone" type="tel" placeholder="e.g. 07123 456789" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="qMsg">Tell us about your roof <span style="color:#94a3b8;font-weight:600">(optional)</span></label>
+          <textarea id="qMsg" rows="3" placeholder="e.g. Leak above the back bedroom after heavy rain…"></textarea>
+        </div>
+        <div class="summary" id="summaryBox">
+          <h4>Your quote request</h4>
+          <ul id="summaryList"></ul>
+          <div class="msg-preview" id="msgPreview"></div>
+        </div>
+        <div class="builder-hint" id="builderHint"></div>
+        <a href="#" id="waSend" class="btn btn-green btn-block wa-send disabled" target="_blank" rel="noopener">Send my quote request via WhatsApp →</a>
+        <p class="builder-note">Opens WhatsApp with your message ready to send to 07792 703612. No details are stored on this site.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div>
+        <p class="display" style="color:#fff;font-size:18px">DM ROOFING</p>
+        <p style="margin-top:10px">DM Roofing Projects Ltd<br>17 Tottington Street, Clayton<br>Manchester M11 4WT</p>
+      </div>
+      <div>
+        <p><b>Contact</b></p>
+        <p style="margin-top:10px">Phone: <a href="tel:+447792703612">07792 703612</a><br>Email: <a href="mailto:dmroofing@hotmail.co.uk">dmroofing@hotmail.co.uk</a><br>Companies House: 13544723</p>
+      </div>
+      <div>
+        <p><b>Services</b></p>
+        <p style="margin-top:10px">Roofing repairs • New roofs<br>Flat roofing • Guttering &amp; fascias<br>Free quotes across Manchester</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container"><p>© DM Roofing Projects Ltd. Spec preview hub built by Northline Studio for DM Roofing.</p></div>
+    </div>
+  </footer>
+</section>
+
+<!-- Fixed mobile action bar -->
+<div class="mobile-actionbar">
+  <a href="tel:+447792703612" class="call">Call Now</a>
+  <a href="https://wa.me/447792703612" target="_blank" rel="noopener" class="wa">WhatsApp Now</a>
+</div>
+
+<div id="qa-report"></div>
+
+<script>
+(function(){
+  "use strict";
+  var QA_ERRORS = [];
+  window.addEventListener("error", function(e){ QA_ERRORS.push(String(e.message || e.error || "error")); });
+
+  /* ---------- Tabs ---------- */
+  var panels = { xray: document.getElementById("panel-xray"), website: document.getElementById("panel-website") };
+  var btns = { xray: document.getElementById("tabBtnXray"), website: document.getElementById("tabBtnWebsite") };
+  function showTab(name, pushHash){
+    if(!panels[name]) name = "xray";
+    Object.keys(panels).forEach(function(k){
+      panels[k].classList.toggle("active", k === name);
+      btns[k].classList.toggle("active", k === name);
+      btns[k].setAttribute("aria-selected", k === name ? "true" : "false");
+    });
+    if(pushHash !== false){
+      try{ history.replaceState(null, "", "#" + name); }catch(e){}
+    }
+    window.scrollTo(0, 0);
+  }
+  btns.xray.addEventListener("click", function(){ showTab("xray"); });
+  btns.website.addEventListener("click", function(){ showTab("website"); });
+  document.querySelectorAll("[data-goto-tab]").forEach(function(el){
+    el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto-tab")); });
+  });
+  var startHash = (location.hash || "").replace("#", "");
+  showTab(startHash === "website" ? "website" : "xray", false);
+
+  /* ---------- Quote Builder ---------- */
+  var WA_NUMBER = "447792703612";
+  var state = { service: "", roofType: "", roofSize: "", urgency: "" };
+  var LABELS = { service: "Service", roofType: "Roof type", roofSize: "Roof size", urgency: "Urgency" };
+  var summaryList = document.getElementById("summaryList");
+  var msgPreview = document.getElementById("msgPreview");
+  var waSend = document.getElementById("waSend");
+  var builderHint = document.getElementById("builderHint");
+  var qName = document.getElementById("qName");
+  var qPhone = document.getElementById("qPhone");
+  var qMsg = document.getElementById("qMsg");
+
+  function buildMessage(){
+    var lines = ["Hi DM Roofing, I'd like a free quote."];
+    lines.push("Service: " + state.service);
+    lines.push("Roof type: " + state.roofType);
+    lines.push("Roof size: " + state.roofSize);
+    lines.push("Urgency: " + state.urgency);
+    lines.push("Name: " + qName.value.trim());
+    lines.push("Phone: " + qPhone.value.trim());
+    var d = qMsg.value.trim();
+    if(d) lines.push("Details: " + d);
+    return lines.join("\n");
+  }
+  window.__buildQuoteMessage = buildMessage;
+
+  function missing(){
+    var m = [];
+    ["service","roofType","roofSize","urgency"].forEach(function(k){
+      if(!state[k]) m.push(LABELS[k].toLowerCase());
+    });
+    if(!qName.value.trim()) m.push("your name");
+    if(!qPhone.value.trim()) m.push("your phone number");
+    return m;
+  }
+
+  function update(){
+    var html = "";
+    ["service","roofType","roofSize","urgency"].forEach(function(k){
+      html += state[k]
+        ? '<li><b>' + LABELS[k] + ':</b> ' + state[k] + '</li>'
+        : '<li class="missing"><b>' + LABELS[k] + ':</b> — not chosen yet</li>';
+    });
+    var nm = qName.value.trim(), ph = qPhone.value.trim();
+    html += nm ? '<li><b>Name:</b> ' + nm.replace(/</g,"&lt;") + '</li>' : '<li class="missing"><b>Name:</b> — not entered yet</li>';
+    html += ph ? '<li><b>Phone:</b> ' + ph.replace(/</g,"&lt;") + '</li>' : '<li class="missing"><b>Phone:</b> — not entered yet</li>';
+    summaryList.innerHTML = html;
+    var miss = missing();
+    if(miss.length === 0){
+      var msg = buildMessage();
+      var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+      waSend.href = url;
+      waSend.classList.remove("disabled");
+      waSend.setAttribute("aria-disabled", "false");
+      msgPreview.textContent = msg;
+      msgPreview.classList.add("show");
+      builderHint.classList.remove("show");
+      builderHint.textContent = "";
+      window.__qaWaUrl = url;
+    } else {
+      waSend.href = "#";
+      waSend.classList.add("disabled");
+      waSend.setAttribute("aria-disabled", "true");
+      msgPreview.classList.remove("show");
+      msgPreview.textContent = "";
+      builderHint.textContent = "Still needed: " + miss.join(", ") + ".";
+      builderHint.classList.add("show");
+      window.__qaWaUrl = "";
+    }
+  }
+
+  document.querySelectorAll(".chips").forEach(function(group){
+    var key = group.getAttribute("data-group");
+    group.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        group.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("selected"); });
+        chip.classList.add("selected");
+        state[key] = chip.getAttribute("data-value");
+        update();
+      });
+    });
+  });
+  [qName, qPhone, qMsg].forEach(function(el){ el.addEventListener("input", update); });
+  waSend.addEventListener("click", function(e){
+    if(waSend.classList.contains("disabled")){ e.preventDefault(); }
+  });
+  update();
+
+  /* ---------- QA hook: ?qa=1 auto-fills the builder and reports state ---------- */
+  function qaReport(){
+    var overflowX = document.documentElement.scrollWidth > window.innerWidth + 1;
+    var report = {
+      waUrl: window.__qaWaUrl || "",
+      overflowX: overflowX,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      errors: QA_ERRORS,
+      activeTab: document.querySelector(".tabpanel.active").id
+    };
+    var el = document.getElementById("qa-report");
+    if(el) el.textContent = JSON.stringify(report);
+    window.__qaReport = report;
+    return report;
+  }
+  window.__qaReportFn = qaReport;
+  if(/[?&]qa=1/.test(location.search)){
+    showTab("website", false);
+    function pick(group, value){
+      var g = document.querySelector('.chips[data-group="' + group + '"]');
+      if(!g) return;
+      g.querySelectorAll(".chip").forEach(function(c){
+        if(c.getAttribute("data-value") === value){ c.click(); }
+      });
+    }
+    pick("service", "New roof");
+    pick("roofType", "Pitched — tiles");
+    pick("roofSize", "Semi-detached / 3 bed home");
+    pick("urgency", "Planning ahead");
+    qName.value = "Test Name";
+    qPhone.value = "07123 456789";
+    qMsg.value = "QA test — leak above the back bedroom.";
+    qName.dispatchEvent(new Event("input", { bubbles: true }));
+    setTimeout(function(){
+      update();
+      var b = document.getElementById("builder");
+      if(b) b.scrollIntoView({ block: "start", behavior: "instant" });
+      qaReport();
+    }, 300);
+  }
+  window.addEventListener("load", function(){ setTimeout(qaReport, 500); });
+})();
+</script>
+</body>
+</html>
