@@ -5,242 +5,627 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Northline Studio — Fast Websites That Turn Searches Into Phone Calls</title>
 <meta name="description" content="Northline Studio builds fast, mobile-first websites for local service businesses. Live in 48 hours. Founding offer $199 (usually $499). No monthly lock-in.">
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 <style>
-  body{font-family:'Inter',system-ui,sans-serif}
-  .serif{font-family:'Fraunces',serif}
+  @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+
+  :root{
+    --paper:#F7F2E9; --paper2:#EFE7D6; --ink:#1C1A17; --pine:#1E3A2E; --pine2:#163026;
+    --amber:#C07A2E; --amber-soft:#E9D9BE; --cream:#F7F2E9; --muted:#6E6455; --line:#DDD2BC;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1,h2,h3,.serif{font-family:var(--serif)}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+  .rule{border:none;border-top:2px solid var(--ink)}
+
+  /* motion: subtle reveal, respects reduced motion */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* top strip */
+  .strip{background:var(--ink);color:var(--cream);font-size:13px;padding:9px 0}
+  .strip .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .strip a{text-decoration:none;border-bottom:1px solid var(--amber)}
+  .strip .dot{color:var(--amber);padding:0 6px}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(247,242,233,.96);border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand .mark{width:38px;height:38px;background:var(--pine);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1}
+  .brand .name{font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .brand .name span{color:var(--muted);font-weight:600}
+  nav.main{display:flex;gap:26px;font-size:14px;font-weight:600}
+  nav.main a{text-decoration:none;color:var(--muted)}
+  nav.main a:hover{color:var(--ink)}
+  .btn{display:inline-block;font-weight:700;font-size:15px;padding:13px 22px;border-radius:8px;text-decoration:none;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;cursor:pointer;border:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-pine{background:var(--pine);color:var(--cream)}
+  .btn-pine:hover{background:var(--pine2)}
+  .btn-ink{background:var(--ink);color:var(--cream)}
+  .btn-line{border:2px solid var(--ink);color:var(--ink);background:transparent}
+  .btn-line:hover{background:var(--ink);color:var(--cream)}
+  .btn-sm{padding:10px 18px;font-size:14px}
+
+  /* hero — asymmetric editorial */
+  .hero{padding:64px 0 72px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+  .hero h1{font-size:62px;line-height:1.02;font-weight:700;letter-spacing:-.015em;margin:18px 0 0}
+  .hero h1 em{font-style:italic;color:var(--amber)}
+  .hero .lede{font-size:18px;color:#3D372E;max-width:560px;margin-top:22px}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero .fine{font-size:13px;color:var(--muted);margin-top:14px}
+  .hero-stats{display:flex;gap:0;margin-top:36px;border-top:2px solid var(--ink);padding-top:18px}
+  .hero-stats div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}
+  .hero-stats div:last-child{border-right:none;margin-right:0;padding-right:0}
+  .hero-stats b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1}
+  .hero-stats span{font-size:13px;color:var(--muted)}
+  .hero-photo{position:relative}
+  .hero-photo img{width:100%;height:520px;object-fit:cover;border-radius:4px;outline:2px solid var(--amber);outline-offset:14px}
+  .hero-photo figcaption{font-size:13px;color:var(--muted);margin-top:26px}
+  .hero-note{position:absolute;left:-28px;bottom:64px;background:var(--pine);color:var(--cream);padding:18px 20px;max-width:270px;border-radius:4px;box-shadow:0 14px 30px rgba(28,26,23,.28)}
+  .hero-note b{display:block;font-family:var(--serif);font-size:19px;line-height:1.25;margin-bottom:4px}
+  .hero-note p{font-size:13px;line-height:1.5;color:#CFE0D4}
+  .side-label{position:absolute;top:64px;right:6px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+  /* trades band */
+  .trades{background:var(--pine);color:var(--cream);padding:20px 0}
+  .trades .wrap{display:flex;flex-wrap:wrap;gap:8px 0;font-weight:700;font-size:15px}
+  .trades span{padding:0 18px;border-right:1px solid rgba(247,242,233,.25)}
+  .trades span:first-child{padding-left:0}
+  .trades span:last-child{border-right:none}
+  .trades .lbl{color:var(--amber-soft);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding-right:18px}
+
+  /* problem — statement left, numbered rows right */
+  .problem{padding:84px 0}
+  .problem-grid{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+  .problem h2{font-size:42px;line-height:1.12;font-weight:700;letter-spacing:-.01em}
+  .problem h2 em{font-style:italic;color:var(--amber)}
+  .problem .intro{font-size:17px;color:#3D372E;margin-top:18px;max-width:480px}
+  .prow{padding:22px 0;border-top:2px solid var(--ink)}
+  .prow:last-child{border-bottom:2px solid var(--ink)}
+  .prow .n{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--amber)}
+  .prow h3{font-size:22px;margin:6px 0}
+  .prow p{font-size:15px;color:#3D372E}
+
+  /* what you get — dark section, editorial list */
+  .includes{background:var(--pine);color:var(--cream);padding:84px 0}
+  .includes .kicker{color:var(--amber-soft)}
+  .includes h2{font-size:42px;line-height:1.12;font-weight:700;margin-top:14px;max-width:640px}
+  .includes .intro{color:#CFE0D4;margin-top:14px;max-width:560px;font-size:17px}
+  .inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:48px}
+  .inc{padding:26px 0;border-top:1px solid rgba(247,242,233,.22)}
+  .inc.wide{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .inc .n{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--amber-soft)}
+  .inc h3{font-size:23px;margin:8px 0 6px}
+  .inc p{font-size:15px;color:#CFE0D4;max-width:480px}
+
+  /* recent work */
+  .work{padding:84px 0 40px}
+  .work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .work h2{font-size:42px;line-height:1.12;font-weight:700;margin-top:14px}
+  .work .count{font-size:15px;color:var(--muted);max-width:340px}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .work-card{text-decoration:none;display:block}
+  .work-card .shot{overflow:hidden;border-radius:4px;border:1px solid var(--line)}
+  .work-card img{width:100%;height:220px;object-fit:cover;object-position:top center;transition:transform .5s ease}
+  .work-card:hover img{transform:scale(1.03)}
+  .work-card h3{font-size:20px;margin-top:14px}
+  .work-card p{font-size:14px;color:var(--muted)}
+  .work-card .go{font-size:14px;font-weight:700;color:var(--amber);margin-top:6px;display:inline-block}
+
+  /* photo band */
+  .band{padding:44px 0 0}
+  .band figure{position:relative}
+  .band img{width:100%;height:380px;object-fit:cover;border-radius:4px}
+  .band figcaption{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* calculator */
+  .calc{padding:84px 0}
+  .calc-head{max-width:640px}
+  .calc-head h2{font-size:42px;line-height:1.12;font-weight:700;margin-top:14px}
+  .calc-head p{color:#3D372E;margin-top:14px;font-size:17px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:stretch}
+  .calc-panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:34px 32px}
+  .calc-panel h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+  .calc-field{margin-bottom:30px}
+  .calc-field:last-child{margin-bottom:0}
+  .calc-field .row{display:flex;justify-content:space-between;align-items:baseline}
+  .calc-field label{font-weight:700;font-size:15px}
+  .calc-field output{font-family:var(--serif);font-weight:700;font-size:24px}
+  .calc-field input[type=range]{width:100%;margin-top:14px;accent-color:var(--pine);height:28px}
+  .calc-field .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+  .calc-field .hint{font-size:13px;color:var(--muted);margin-top:8px}
+  .job-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .job-btn{font-family:var(--sans);font-size:14px;font-weight:700;padding:10px 18px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .15s ease}
+  .job-btn:hover{border-color:var(--ink)}
+  .job-btn.is-active{background:var(--pine);color:var(--cream);border-color:var(--pine)}
+  .calc-assume{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.6}
+  .calc-assume strong{color:var(--ink)}
+  .calc-results{background:var(--pine);color:var(--cream);border-radius:10px;padding:34px 32px;display:flex;flex-direction:column}
+  .calc-results .lbl{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-soft)}
+  .calc-results .big{margin-top:22px}
+  .calc-results .big p{font-size:14px;color:#CFE0D4}
+  .calc-results .big .val{font-family:var(--serif);font-weight:700;font-size:56px;line-height:1.05;margin-top:2px}
+  .calc-results .big .val small{font-family:var(--sans);font-size:14px;font-weight:400;color:#CFE0D4}
+  .calc-results .big .tag{font-size:12px;color:#9DB8A6;margin-top:2px}
+  .calc-results .split{border-top:1px solid rgba(247,242,233,.22);margin-top:26px;padding-top:20px;font-size:15px;color:#CFE0D4}
+  .calc-results .split strong{color:var(--cream)}
+  .calc-results .split p+p{margin-top:6px}
+  .calc-note{font-size:14px;color:#F0D9A8;margin-top:20px}
+  .calc-results .btn{margin-top:auto}
+  .calc-results .btn-light{background:var(--cream);color:var(--ink);text-align:center;margin-top:26px}
+  .calc-results .fine{font-size:12px;color:#9DB8A6;text-align:center;margin-top:12px}
+
+  /* pricing */
+  .pricing{padding:84px 0}
+  .pricing-head{text-align:left;max-width:640px}
+  .pricing-head h2{font-size:42px;line-height:1.12;font-weight:700;margin-top:14px}
+  .pricing-head p{color:#3D372E;margin-top:14px;font-size:17px}
+  .price-grid{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:44px;align-items:start}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:36px 34px;position:relative}
+  .price-card.featured{border:2px solid var(--ink)}
+  .price-card .flag{position:absolute;top:-14px;left:34px;background:var(--amber);color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:4px}
+  .price-card h3{font-size:24px}
+  .price-card .amount{margin-top:14px}
+  .price-card .amount b{font-family:var(--serif);font-size:56px;line-height:1}
+  .price-card .amount span{color:var(--muted);font-size:15px}
+  .price-card .amount s{color:#A89E8C;font-size:20px;margin-left:8px}
+  .price-card .sub{font-size:15px;color:var(--muted);margin-top:8px}
+  .price-card ul{list-style:none;margin-top:24px}
+  .price-card li{padding:9px 0 9px 26px;position:relative;font-size:15px;border-top:1px solid var(--paper2)}
+  .price-card li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;background:var(--amber)}
+  .price-card .btn{width:100%;text-align:center;margin-top:26px}
+  .price-card .terms{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+  /* process */
+  .process{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:84px 0}
+  .process h2{font-size:42px;line-height:1.12;font-weight:700;margin-top:14px;max-width:560px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+  .step{border-top:2px solid var(--ink);padding-top:18px}
+  .step .n{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--amber);line-height:1}
+  .step h3{font-size:19px;margin-top:12px}
+  .step p{font-size:14px;color:#3D372E;margin-top:6px}
+
+  /* faq */
+  .faq{padding:84px 0}
+  .faq .wrap-narrow{max-width:760px}
+  .faq h2{font-size:42px;line-height:1.12;font-weight:700;margin-top:14px}
+  .faq details{border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:14px;background:#fff}
+  .faq summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--amber);font-weight:800}
+  .faq details[open ] summary::after{content:"–"}
+  .faq details p{color:#3D372E;font-size:15px;margin-top:10px}
+
+  /* contact */
+  .contact{padding:0 0 84px}
+  .contact-panel{background:var(--pine);color:var(--cream);border-radius:12px;padding:64px 56px;display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center}
+  .contact-panel h2{font-size:40px;line-height:1.12;font-weight:700}
+  .contact-panel p{color:#CFE0D4;margin-top:14px;font-size:17px;max-width:520px}
+  .contact-panel .mail{text-align:right}
+  .contact-panel .mail a{display:inline-block;background:var(--cream);color:var(--ink);font-weight:800;font-size:17px;padding:16px 26px;border-radius:8px;text-decoration:none;transition:transform .18s ease}
+  .contact-panel .mail a:hover{transform:translateY(-2px)}
+  .contact-panel .mail p{font-size:13px;color:#9DB8A6;margin-top:12px}
+
+  footer.site{border-top:1px solid var(--line);padding:26px 0}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+  @media (max-width:960px){
+    .hero-grid,.problem-grid,.price-grid,.contact-panel{grid-template-columns:1fr;gap:36px}
+    .hero h1{font-size:48px}
+    .hero-photo img{height:400px}
+    .hero-note{left:12px;bottom:24px}
+    .side-label{display:none}
+    .work-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .inc-grid{grid-template-columns:1fr}
+    .inc.wide{grid-template-columns:1fr}
+    .calc-grid{grid-template-columns:1fr}
+    nav.main{display:none}
+    .contact-panel .mail{text-align:left}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    header.site .btn-sm{font-size:13px;padding:9px 13px;white-space:nowrap}
+    .brand .name{font-size:17px;white-space:nowrap}
+    .brand .mark{width:34px;height:34px;font-size:19px}
+    .hero{padding:44px 0 56px}
+    .hero h1{font-size:38px}
+    .hero .lede{font-size:17px}
+    .hero-photo img{height:300px}
+    .hero-stats{flex-wrap:wrap;gap:16px 0}
+    .hero-stats div{padding-right:20px;margin-right:20px}
+    .hero-stats b{font-size:24px}
+    .problem h2,.includes h2,.work h2,.calc-head h2,.pricing-head h2,.process h2,.faq h2,.contact-panel h2{font-size:31px}
+    .work-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .band img{height:220px}
+    .calc-results .big .val{font-size:44px}
+    .price-card .amount b{font-size:44px}
+    .contact-panel{padding:44px 28px}
+    .calc-panel,.calc-results{padding:26px 22px}
+  }
 </style>
 </head>
-<body class="bg-white text-slate-900 antialiased">
+<body>
+
+<!-- Top strip -->
+<div class="strip">
+  <div class="wrap">
+    <span>Northline Studio <span class="dot">·</span> Websites for local businesses <span class="dot">·</span> USA · UK · Canada · UAE</span>
+    <a href="mailto:tikzyre3@gmail.com">tikzyre3@gmail.com</a>
+  </div>
+</div>
 
 <!-- Header -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
-  <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2">
-      <span class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg">N</span>
-      <span class="font-extrabold tracking-tight text-lg">Northline <span class="text-slate-500 font-semibold">Studio</span></span>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="mark">N</span>
+      <span class="name">Northline <span>Studio</span></span>
     </a>
-    <nav class="hidden md:flex gap-7 text-sm font-medium text-slate-600">
-      <a href="#work" class="hover:text-slate-900">Work</a>
-      <a href="#calculator" class="hover:text-slate-900">Calculator</a>
-      <a href="#pricing" class="hover:text-slate-900">Pricing</a>
-      <a href="#process" class="hover:text-slate-900">Process</a>
-      <a href="#faq" class="hover:text-slate-900">FAQ</a>
+    <nav class="main">
+      <a href="#work">Work</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a href="#contact" class="bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-full hover:bg-slate-700">Get a Free Preview →</a>
+    <a href="#contact" class="btn btn-pine btn-sm">Get a Free Preview</a>
   </div>
 </header>
 
 <!-- Hero -->
-<section class="max-w-6xl mx-auto px-5 pt-14 pb-12 md:pt-20 md:pb-16">
-  <div class="grid md:grid-cols-2 gap-10 items-center">
-    <div>
-      <p class="inline-block text-xs font-bold tracking-widest uppercase bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">Live in 48 hours &nbsp;•&nbsp; No monthly lock-in</p>
-      <h1 class="serif text-4xl md:text-5xl leading-[1.08] font-bold mt-5">Your next customer is Googling you right now.<br><span class="text-slate-500">Make sure they call you — not your competitor.</span></h1>
-      <p class="text-lg text-slate-600 mt-5 leading-relaxed">We rebuild slow, outdated local business websites into fast, mobile-first pages built for one job: more phone calls, more quote requests, more bookings.</p>
-      <div class="flex flex-wrap gap-3 mt-7">
-        <a href="#contact" class="bg-slate-900 text-white font-semibold px-6 py-3.5 rounded-full hover:bg-slate-700">See My Free Preview →</a>
-        <a href="#pricing" class="border border-slate-300 font-semibold px-6 py-3.5 rounded-full hover:border-slate-900">See pricing — from $199</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <p class="kicker">Live in 48 hours &nbsp;·&nbsp; No monthly lock-in</p>
+        <h1>Your next customer is Googling you right now.<br><em>Make sure they call you — not your competitor.</em></h1>
+        <p class="lede">We rebuild slow, outdated local business websites into fast, mobile-first pages built for one job: more phone calls, more quote requests, more bookings.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-pine">See My Free Preview</a>
+          <a href="#pricing" class="btn btn-line">See pricing — from $199</a>
+        </div>
+        <p class="fine">No contracts. No setup fees. You own your website outright.</p>
+        <div class="hero-stats">
+          <div><b>48 hrs</b><span>average launch</span></div>
+          <div><b>157</b><span>live previews built</span></div>
+          <div><b>100%</b><span>mobile-first</span></div>
+        </div>
       </div>
-      <p class="text-sm text-slate-500 mt-4">No contracts. No setup fees. You own your website outright.</p>
-      <div class="flex gap-6 mt-8 text-sm">
-        <div><p class="font-extrabold text-xl">48 hrs</p><p class="text-slate-500">average launch</p></div>
-        <div><p class="font-extrabold text-xl">5 sections</p><p class="text-slate-500">built to convert</p></div>
-        <div><p class="font-extrabold text-xl">100%</p><p class="text-slate-500">mobile-first</p></div>
-      </div>
-    </div>
-    <div class="relative">
-      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop" alt="Modern local business" class="rounded-2xl w-full h-[420px] object-cover shadow-xl">
-      <div class="absolute -bottom-5 left-5 right-5 md:right-auto bg-white rounded-xl shadow-lg border border-slate-100 p-4 flex items-center gap-4">
-        <div class="text-3xl">📞</div>
-        <div><p class="font-bold text-sm">Built for the businesses that run on phone calls.</p><p class="text-xs text-slate-500">Roofers, dentists, salons, detailers, plumbers &amp; more</p></div>
-      </div>
+      <figure class="hero-photo reveal">
+        <img src="assets/hero-cafe.jpg" alt="A local café, full of customers, photographed in daylight" width="1200" height="800">
+        <figcaption>A café that takes orders where its customers already are — on their phones.</figcaption>
+        <div class="hero-note">
+          <b>Built for the businesses that run on phone calls.</b>
+          <p>Roofers, dentists, salons, detailers, plumbers &amp; more.</p>
+        </div>
+      </figure>
     </div>
   </div>
+  <span class="side-label">Est. 2026 — Remote-first studio</span>
 </section>
 
-<!-- Trust strip -->
-<section class="border-y border-slate-100 bg-slate-50">
-  <div class="max-w-6xl mx-auto px-5 py-6 flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm font-semibold text-slate-600">
-    <span>✓ Plumbers</span><span>✓ Roofers</span><span>✓ HVAC</span><span>✓ Dentists</span><span>✓ Auto Detailers</span><span>✓ Electricians</span><span>✓ Med-Spas</span><span>✓ Landscapers</span>
+<!-- Trades band -->
+<section class="trades">
+  <div class="wrap">
+    <span class="lbl">We build for</span>
+    <span>Plumbers</span><span>Roofers</span><span>HVAC</span><span>Dentists</span><span>Auto Detailers</span><span>Electricians</span><span>Med-Spas</span><span>Landscapers</span>
   </div>
 </section>
 
 <!-- Problem -->
-<section class="max-w-6xl mx-auto px-5 py-14">
-  <h2 class="serif text-3xl md:text-4xl font-bold max-w-2xl">If your website looks old, slow, or broken on a phone — you're losing jobs every day.</h2>
-  <div class="grid md:grid-cols-3 gap-5 mt-8">
-    <div class="border border-slate-200 rounded-2xl p-6"><p class="text-2xl">🐢</p><h3 class="font-bold mt-3">Slow = lost calls</h3><p class="text-slate-600 text-sm mt-2 leading-relaxed">53% of mobile visitors leave if a page takes over 3 seconds to load. Your old site is sending them straight to a competitor.</p></div>
-    <div class="border border-slate-200 rounded-2xl p-6"><p class="text-2xl">📱</p><h3 class="font-bold mt-3">Not mobile-friendly</h3><p class="text-slate-600 text-sm mt-2 leading-relaxed">Over 70% of local searches happen on a phone. If your number isn't one tap away, they won't bother hunting for it.</p></div>
-    <div class="border border-slate-200 rounded-2xl p-6"><p class="text-2xl">👻</p><h3 class="font-bold mt-3">No trust on the page</h3><p class="text-slate-600 text-sm mt-2 leading-relaxed">Great Google reviews mean nothing if they're buried — or missing — on your website. Customers choose the business that looks trustworthy.</p></div>
+<section class="problem">
+  <div class="wrap">
+    <div class="problem-grid">
+      <div class="reveal">
+        <h2>If your website looks old, slow, or broken on a phone — <em>you&rsquo;re losing jobs every day.</em></h2>
+        <p class="intro">Most local business sites were built years ago and never touched again. They load slowly, hide the phone number, and bury the reviews that would win the job.</p>
+      </div>
+      <div class="reveal">
+        <div class="prow">
+          <span class="n">01</span>
+          <h3>Slow = lost calls</h3>
+          <p>53% of mobile visitors leave if a page takes over 3 seconds to load. Your old site is sending them straight to a competitor.</p>
+        </div>
+        <div class="prow">
+          <span class="n">02</span>
+          <h3>Not mobile-friendly</h3>
+          <p>Over 70% of local searches happen on a phone. If your number isn&rsquo;t one tap away, they won&rsquo;t bother hunting for it.</p>
+        </div>
+        <div class="prow">
+          <span class="n">03</span>
+          <h3>No trust on the page</h3>
+          <p>Great Google reviews mean nothing if they&rsquo;re buried — or missing — on your website. Customers choose the business that looks trustworthy.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- Work / What you get -->
-<section id="work" class="bg-slate-900 text-white">
-  <div class="max-w-6xl mx-auto px-5 py-14">
-    <h2 class="serif text-3xl md:text-4xl font-bold">What every Northline website includes</h2>
-    <p class="text-slate-300 mt-3 max-w-2xl">Five sections, engineered around one goal — a phone call or a quote request.</p>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-      <div class="bg-slate-800 rounded-2xl p-6"><h3 class="font-bold">1. Hero with Click-to-Call</h3><p class="text-slate-300 text-sm mt-2">Your service, your city, your phone number — front and centre, one tap to call.</p></div>
-      <div class="bg-slate-800 rounded-2xl p-6"><h3 class="font-bold">2. Services that sell</h3><p class="text-slate-300 text-sm mt-2">Clear service list with plain pricing guidance and a “Get a Free Quote” button on every card.</p></div>
-      <div class="bg-slate-800 rounded-2xl p-6"><h3 class="font-bold">3. Real Google reviews</h3><p class="text-slate-300 text-sm mt-2">Your actual star rating and best customer words, showcased — not hidden.</p></div>
-      <div class="bg-slate-800 rounded-2xl p-6"><h3 class="font-bold">4. Trust badges &amp; guarantees</h3><p class="text-slate-300 text-sm mt-2">Licensed &amp; insured, same-day service, free quotes — the reasons to pick you.</p></div>
-      <div class="bg-slate-800 rounded-2xl p-6"><h3 class="font-bold">5. Instant quote / booking form</h3><p class="text-slate-300 text-sm mt-2">A 30-second form that lands straight in your inbox or WhatsApp. No missed leads.</p></div>
-      <div class="bg-slate-800 rounded-2xl p-6"><h3 class="font-bold">+ Basic local SEO setup</h3><p class="text-slate-300 text-sm mt-2">Google Business Profile-ready titles, local keywords and fast loading so Google can find you.</p></div>
+<!-- What you get -->
+<section class="includes">
+  <div class="wrap">
+    <p class="kicker reveal">What every Northline website includes</p>
+    <h2 class="reveal">Five sections, engineered around one goal — a phone call or a quote request.</h2>
+    <p class="intro reveal">No filler pages. No stock-photo clichés. Every section earns its place by turning a visitor into a caller.</p>
+    <div class="inc-grid">
+      <div class="inc wide reveal">
+        <div>
+          <span class="n">01</span>
+          <h3>Hero with Click-to-Call</h3>
+          <p>Your service, your city, your phone number — front and centre, one tap to call.</p>
+        </div>
+        <div>
+          <span class="n">02</span>
+          <h3>Services that sell</h3>
+          <p>Clear service list with plain pricing guidance and a &ldquo;Get a Free Quote&rdquo; button on every card.</p>
+        </div>
+      </div>
+      <div class="inc reveal">
+        <span class="n">03</span>
+        <h3>Real Google reviews</h3>
+        <p>Your actual star rating and best customer words, showcased — not hidden.</p>
+      </div>
+      <div class="inc reveal">
+        <span class="n">04</span>
+        <h3>Trust badges &amp; guarantees</h3>
+        <p>Licensed &amp; insured, same-day service, free quotes — the reasons to pick you.</p>
+      </div>
+      <div class="inc reveal">
+        <span class="n">05</span>
+        <h3>Instant quote / booking form</h3>
+        <p>A 30-second form that lands straight in your inbox or WhatsApp. No missed leads.</p>
+      </div>
+      <div class="inc reveal">
+        <span class="n">06</span>
+        <h3>Basic local SEO setup</h3>
+        <p>Google Business Profile-ready titles, local keywords and fast loading so Google can find you.</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- Recent work -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div class="reveal">
+        <p class="kicker">Recent work</p>
+        <h2>Previews we built — live now, for real businesses.</h2>
+      </div>
+      <p class="count reveal">157 live previews built for real local businesses. Every one starts from the business itself — its name, its city, its reviews — never a template.</p>
+    </div>
+    <div class="work-grid">
+      <a class="work-card reveal" href="https://northline-studio-2026.github.io/northline-previews/previews/ninna-bakehouse-dubai/" target="_blank" rel="noopener">
+        <span class="shot"><img src="assets/work-ninna.png" alt="Ninna Bakehouse and Café preview website" width="1200" height="800" loading="lazy"></span>
+        <h3>Ninna Bakehouse &amp; Café</h3>
+        <p>Argentinian bakery &amp; café — JBR, Dubai</p>
+        <span class="go">View the live preview &rarr;</span>
+      </a>
+      <a class="work-card reveal" href="https://northline-studio-2026.github.io/northline-previews/previews/apex-detail-studio-dubai/" target="_blank" rel="noopener">
+        <span class="shot"><img src="assets/work-apex.png" alt="Apex Detail Studio preview website" width="1200" height="800" loading="lazy"></span>
+        <h3>Apex Detail Studio</h3>
+        <p>Luxury car detailing — Al Quoz, Dubai</p>
+        <span class="go">View the live preview &rarr;</span>
+      </a>
+      <a class="work-card reveal" href="https://northline-studio-2026.github.io/northline-previews/previews/ali-dental-clinic-islamabad/" target="_blank" rel="noopener">
+        <span class="shot"><img src="assets/work-ali.png" alt="Ali Dental Clinic preview website" width="1200" height="800" loading="lazy"></span>
+        <h3>Ali Dental Clinic</h3>
+        <p>Dental clinic — Islamabad, Pakistan</p>
+        <span class="go">View the live preview &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Photo band -->
+<section class="band">
+  <div class="wrap">
+    <figure class="reveal">
+      <img src="assets/storefront.jpg" alt="Clothing rails and shelves inside a local shop" width="1600" height="700" loading="lazy">
+      <figcaption>Every Northline site starts from a real business, a real street, real customers.</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ROI Calculator -->
-<section id="calculator" class="max-w-6xl mx-auto px-5 py-14">
-  <div class="text-center max-w-2xl mx-auto">
-    <p class="inline-block text-xs font-bold tracking-widest uppercase bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">Free tool &nbsp;•&nbsp; No email needed</p>
-    <h2 class="serif text-3xl md:text-4xl font-bold mt-4">See how many leads a slow website costs you per month</h2>
-    <p class="text-slate-600 mt-3 leading-relaxed">Move the sliders to match your business. We compare your current site against a fast, quote-ready site — and show you the gap.</p>
-  </div>
-
-  <div class="grid md:grid-cols-2 gap-6 mt-10 max-w-5xl mx-auto items-stretch">
-    <!-- Inputs -->
-    <div class="border border-slate-200 rounded-2xl p-6 md:p-8">
-      <div>
-        <div class="flex justify-between items-baseline">
-          <label for="calc-visitors" class="font-bold text-sm">Monthly website visitors</label>
-          <span id="out-visitors" class="font-extrabold text-lg">1,000</span>
-        </div>
-        <input id="calc-visitors" type="range" min="100" max="50000" step="100" value="1000" class="w-full mt-3 accent-slate-900" aria-label="Monthly website visitors">
-        <div class="flex justify-between text-xs text-slate-400 mt-1"><span>100</span><span>50,000</span></div>
-      </div>
-
-      <div class="mt-8">
-        <div class="flex justify-between items-baseline">
-          <label for="calc-rate" class="font-bold text-sm">Your current conversion rate</label>
-          <span id="out-rate" class="font-extrabold text-lg">1.0%</span>
-        </div>
-        <input id="calc-rate" type="range" min="0.5" max="10" step="0.5" value="1" class="w-full mt-3 accent-slate-900" aria-label="Current conversion rate">
-        <div class="flex justify-between text-xs text-slate-400 mt-1"><span>0.5%</span><span>10%</span></div>
-        <p class="text-xs text-slate-500 mt-2">Share of visitors who call, message or request a quote today.</p>
-      </div>
-
-      <div class="mt-8">
-        <p class="font-bold text-sm">Average value of one job</p>
-        <div class="flex flex-wrap gap-2 mt-3" id="calc-job-btns">
-          <button type="button" data-value="100" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$100</button>
-          <button type="button" data-value="250" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$250</button>
-          <button type="button" data-value="500" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full bg-slate-900 text-white border-slate-900">$500</button>
-          <button type="button" data-value="1000" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$1,000</button>
-          <button type="button" data-value="2500" class="job-btn border border-slate-300 font-semibold text-sm px-4 py-2 rounded-full hover:border-slate-900">$2,500</button>
-        </div>
-      </div>
-
-      <p class="text-xs text-slate-500 mt-8 leading-relaxed">Assumption shown on screen: a fast, quote-ready website converts <strong class="text-slate-700">3% of visitors</strong> into calls or quote requests. Your current rate is whatever you set above.</p>
+<section class="calc" id="calculator">
+  <div class="wrap">
+    <div class="calc-head reveal">
+      <p class="kicker">Free tool &nbsp;·&nbsp; No email needed</p>
+      <h2>See how many leads a slow website costs you per month</h2>
+      <p>Move the sliders to match your business. We compare your current site against a fast, quote-ready site — and show you the gap.</p>
     </div>
 
-    <!-- Results -->
-    <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 flex flex-col">
-      <p class="text-xs font-bold tracking-widest uppercase text-slate-400">Your estimated monthly gap</p>
-      <div class="mt-5">
-        <p class="text-sm text-slate-300">Leads lost per month</p>
-        <p class="mt-1"><span id="out-leads-lost" class="text-5xl font-extrabold">20</span> <span class="text-slate-400 text-sm">leads / month</span></p>
-        <p class="text-xs text-slate-400 mt-1">Illustrative estimate</p>
+    <div class="calc-grid">
+      <!-- Inputs -->
+      <div class="calc-panel reveal">
+        <h3>Your business today</h3>
+        <div class="calc-field">
+          <div class="row">
+            <label for="calc-visitors">Monthly website visitors</label>
+            <output id="out-visitors" for="calc-visitors">1,000</output>
+          </div>
+          <input id="calc-visitors" type="range" min="100" max="50000" step="100" value="1000" aria-label="Monthly website visitors">
+          <div class="ends"><span>100</span><span>50,000</span></div>
+        </div>
+
+        <div class="calc-field">
+          <div class="row">
+            <label for="calc-rate">Your current conversion rate</label>
+            <output id="out-rate" for="calc-rate">1.0%</output>
+          </div>
+          <input id="calc-rate" type="range" min="0.5" max="10" step="0.5" value="1" aria-label="Current conversion rate">
+          <div class="ends"><span>0.5%</span><span>10%</span></div>
+          <p class="hint">Share of visitors who call, message or request a quote today.</p>
+        </div>
+
+        <div class="calc-field">
+          <p style="font-weight:700;font-size:15px">Average value of one job</p>
+          <div class="job-btns" id="calc-job-btns">
+            <button type="button" data-value="100" class="job-btn">$100</button>
+            <button type="button" data-value="250" class="job-btn">$250</button>
+            <button type="button" data-value="500" class="job-btn is-active">$500</button>
+            <button type="button" data-value="1000" class="job-btn">$1,000</button>
+            <button type="button" data-value="2500" class="job-btn">$2,500</button>
+          </div>
+        </div>
+
+        <p class="calc-assume">Assumption shown on screen: a fast, quote-ready website converts <strong>3% of visitors</strong> into calls or quote requests. Your current rate is whatever you set above.</p>
       </div>
-      <div class="mt-6">
-        <p class="text-sm text-slate-300">Revenue lost per month</p>
-        <p class="mt-1"><span id="out-revenue-lost" class="text-5xl font-extrabold">$10,000</span> <span class="text-slate-400 text-sm">/ month</span></p>
-        <p class="text-xs text-slate-400 mt-1">Illustrative estimate</p>
+
+      <!-- Results -->
+      <div class="calc-results reveal">
+        <p class="lbl">Your estimated monthly gap</p>
+        <div class="big">
+          <p>Leads lost per month</p>
+          <p class="val"><span id="out-leads-lost">20</span> <small>leads / month</small></p>
+          <p class="tag">Illustrative estimate</p>
+        </div>
+        <div class="big">
+          <p>Revenue lost per month</p>
+          <p class="val"><span id="out-revenue-lost">$10,000</span> <small>/ month</small></p>
+          <p class="tag">Illustrative estimate</p>
+        </div>
+        <div class="split">
+          <p>Your site now: <strong><span id="out-leads-now">10</span> leads / month</strong></p>
+          <p>At a 3% conversion rate: <strong><span id="out-leads-potential">30</span> leads / month</strong></p>
+        </div>
+        <p id="calc-note" class="calc-note" hidden>Your site already converts at 3% or better — a faster site would mainly protect that rate, not add leads.</p>
+        <a href="mailto:tikzyre3@gmail.com?subject=Free%20website%20preview%20for%20my%20business" class="btn btn-light">Get your free preview &rarr;</a>
+        <p class="fine">Free preview first — you pay nothing until you approve it. Illustrative estimates only, not a guarantee of results.</p>
       </div>
-      <div class="border-t border-slate-700 mt-7 pt-5 text-sm text-slate-300 space-y-1.5">
-        <p>Your site now: <strong class="text-white"><span id="out-leads-now">10</span> leads / month</strong></p>
-        <p>At a 3% conversion rate: <strong class="text-white"><span id="out-leads-potential">30</span> leads / month</strong></p>
-      </div>
-      <p id="calc-note" class="text-sm text-emerald-300 mt-5 hidden">Your site already converts at 3% or better — a faster site would mainly protect that rate, not add leads.</p>
-      <a href="mailto:tikzyre3@gmail.com?subject=Free%20website%20preview%20for%20my%20business" class="block text-center bg-white text-slate-900 font-bold py-3.5 rounded-full mt-7 hover:bg-slate-100">Get your free preview →</a>
-      <p class="text-xs text-slate-400 mt-4 text-center">Free preview first — you pay nothing until you approve it. Illustrative estimates only, not a guarantee of results.</p>
     </div>
   </div>
 </section>
 
 <!-- Pricing -->
-<section id="pricing" class="max-w-6xl mx-auto px-5 py-14">
-  <h2 class="serif text-3xl md:text-4xl font-bold text-center">Simple, flat pricing. No surprises.</h2>
-  <p class="text-center text-slate-600 mt-3">Most local agencies charge $2,000–$5,000 for this. We keep it lean — and fast.</p>
-  <div class="grid md:grid-cols-2 gap-6 mt-10 max-w-4xl mx-auto">
-    <div class="border-2 border-slate-900 rounded-2xl p-7 relative">
-      <span class="absolute -top-3 left-6 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">FOUNDING OFFER — FIRST 5 CLIENTS</span>
-      <h3 class="font-bold text-xl">Express Website Launch</h3>
-      <p class="mt-2"><span class="text-4xl font-extrabold">$199</span> <span class="text-slate-500">one-time</span> <span class="text-slate-400 line-through ml-1">$499</span></p>
-      <p class="text-sm text-slate-600 mt-1">Founding offer for the first 5 clients — then back to the standard $499.</p>
-      <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-        <li>✓ Complete 5-section mobile-first website</li>
-        <li>✓ Click-to-Call + Get a Free Quote buttons</li>
-        <li>✓ Real Google reviews showcase</li>
-        <li>✓ Basic local SEO setup</li>
-        <li>✓ Live in 48 hours</li>
-        <li>✓ You own the website outright</li>
-      </ul>
-      <a href="#contact" class="block text-center bg-slate-900 text-white font-semibold py-3 rounded-full mt-7">Start with a free preview →</a>
-      <p class="text-xs text-slate-500 mt-3 text-center">50% deposit ($100) to start · 50% ($99) on launch · Payoneer / Wise / bank wire</p>
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="pricing-head reveal">
+      <p class="kicker">Pricing</p>
+      <h2>Simple, flat pricing. No surprises.</h2>
+      <p>Most local agencies charge $2,000–$5,000 for this. We keep it lean — and fast.</p>
     </div>
-    <div class="border border-slate-200 rounded-2xl p-7">
-      <h3 class="font-bold text-xl">Monthly Care &amp; Growth Plan</h3>
-      <p class="mt-2"><span class="text-4xl font-extrabold">$99</span> <span class="text-slate-500">/month · optional</span></p>
-      <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-        <li>✓ Hosting management included</li>
-        <li>✓ Unlimited minor text &amp; photo updates</li>
-        <li>✓ Speed monitoring &amp; fixes</li>
-        <li>✓ Monthly Google Business Profile optimization</li>
-        <li>✓ Priority support — cancel anytime</li>
-      </ul>
-      <a href="#contact" class="block text-center border border-slate-300 font-semibold py-3 rounded-full mt-7">Add after launch →</a>
-      <p class="text-xs text-slate-500 mt-3 text-center">Only after your site is live and you're happy. No lock-in.</p>
+    <div class="price-grid">
+      <div class="price-card featured reveal">
+        <span class="flag">Founding offer — first 5 clients</span>
+        <h3>Express Website Launch</h3>
+        <p class="amount"><b>$199</b> <span>one-time</span> <s>$499</s></p>
+        <p class="sub">Founding offer for the first 5 clients — then back to the standard $499.</p>
+        <ul>
+          <li>Complete 5-section mobile-first website</li>
+          <li>Click-to-Call + Get a Free Quote buttons</li>
+          <li>Real Google reviews showcase</li>
+          <li>Basic local SEO setup</li>
+          <li>Live in 48 hours</li>
+          <li>You own the website outright</li>
+        </ul>
+        <a href="#contact" class="btn btn-ink">Start with a free preview &rarr;</a>
+        <p class="terms">50% deposit ($100) to start · 50% ($99) on launch · Payoneer / Wise / bank wire</p>
+      </div>
+      <div class="price-card reveal">
+        <h3>Monthly Care &amp; Growth Plan</h3>
+        <p class="amount"><b>$99</b> <span>/month · optional</span></p>
+        <ul>
+          <li>Hosting management included</li>
+          <li>Unlimited minor text &amp; photo updates</li>
+          <li>Speed monitoring &amp; fixes</li>
+          <li>Monthly Google Business Profile optimization</li>
+          <li>Priority support — cancel anytime</li>
+        </ul>
+        <a href="#contact" class="btn btn-line">Add after launch &rarr;</a>
+        <p class="terms">Only after your site is live and you&rsquo;re happy. No lock-in.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Process -->
-<section id="process" class="bg-slate-50 border-y border-slate-100">
-  <div class="max-w-6xl mx-auto px-5 py-14">
-    <h2 class="serif text-3xl md:text-4xl font-bold">How it works — zero risk for you</h2>
-    <div class="grid md:grid-cols-4 gap-5 mt-8">
-      <div><p class="text-3xl font-extrabold text-slate-300">01</p><h3 class="font-bold mt-2">Free preview</h3><p class="text-sm text-slate-600 mt-1">We build a live preview of your new website first. You see it before you pay anything.</p></div>
-      <div><p class="text-3xl font-extrabold text-slate-300">02</p><h3 class="font-bold mt-2">You approve</h3><p class="text-sm text-slate-600 mt-1">Love it? Pay the 50% deposit and tell us any tweaks — photos, colours, wording.</p></div>
-      <div><p class="text-3xl font-extrabold text-slate-300">03</p><h3 class="font-bold mt-2">We launch in 48 hrs</h3><p class="text-sm text-slate-600 mt-1">Connected to your domain, tested on phone and desktop, SEO basics in place.</p></div>
-      <div><p class="text-3xl font-extrabold text-slate-300">04</p><h3 class="font-bold mt-2">You own it</h3><p class="text-sm text-slate-600 mt-1">Remaining 50% on launch. The site is yours — add the $99/mo Care Plan only if you want it.</p></div>
+<section class="process" id="process">
+  <div class="wrap">
+    <p class="kicker reveal">Process</p>
+    <h2 class="reveal">How it works — zero risk for you</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <p class="n">01</p>
+        <h3>Free preview</h3>
+        <p>We build a live preview of your new website first. You see it before you pay anything.</p>
+      </div>
+      <div class="step reveal">
+        <p class="n">02</p>
+        <h3>You approve</h3>
+        <p>Love it? Pay the 50% deposit and tell us any tweaks — photos, colours, wording.</p>
+      </div>
+      <div class="step reveal">
+        <p class="n">03</p>
+        <h3>We launch in 48 hrs</h3>
+        <p>Connected to your domain, tested on phone and desktop, SEO basics in place.</p>
+      </div>
+      <div class="step reveal">
+        <p class="n">04</p>
+        <h3>You own it</h3>
+        <p>Remaining 50% on launch. The site is yours — add the $99/mo Care Plan only if you want it.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="max-w-3xl mx-auto px-5 py-14">
-  <h2 class="serif text-3xl font-bold">Questions, answered</h2>
-  <div class="space-y-4 mt-7 text-sm">
-    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">Do I own the website?</summary><p class="text-slate-600 mt-2">Yes — 100%. After final payment, the site, files and content are yours.</p></details>
-    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">What about hosting and my domain?</summary><p class="text-slate-600 mt-2">You keep your domain in your own account. We connect the new site to it at launch. Hosting is covered in the $99/mo Care Plan, or we can set you up on a low-cost host of your choice.</p></details>
-    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">Can we change photos, colours or wording?</summary><p class="text-slate-600 mt-2">Absolutely — two rounds of tweaks are included before launch, and unlimited minor updates are included in the Care Plan.</p></details>
-    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">How does payment work from the US / UK / UAE?</summary><p class="text-slate-600 mt-2">50% deposit via Payoneer, Wise or international bank wire before we finalize — $100 on the $199 founding offer ($250 on the standard $499) — and the remaining 50% when your site goes live. You'll get a proper invoice for both.</p></details>
-    <details class="border border-slate-200 rounded-xl p-5"><summary class="font-bold cursor-pointer">What if I don't like the preview?</summary><p class="text-slate-600 mt-2">Then you pay nothing. The preview is free, with no obligation — if it's not for you, just tell us.</p></details>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="wrap-narrow">
+      <p class="kicker reveal">FAQ</p>
+      <h2 class="reveal">Questions, answered</h2>
+      <div class="reveal">
+        <details><summary>Do I own the website?</summary><p>Yes — 100%. After final payment, the site, files and content are yours.</p></details>
+        <details><summary>What about hosting and my domain?</summary><p>You keep your domain in your own account. We connect the new site to it at launch. Hosting is covered in the $99/mo Care Plan, or we can set you up on a low-cost host of your choice.</p></details>
+        <details><summary>Can we change photos, colours or wording?</summary><p>Absolutely — two rounds of tweaks are included before launch, and unlimited minor updates are included in the Care Plan.</p></details>
+        <details><summary>How does payment work from the US / UK / UAE?</summary><p>50% deposit via Payoneer, Wise or international bank wire before we finalize — $100 on the $199 founding offer ($250 on the standard $499) — and the remaining 50% when your site goes live. You&rsquo;ll get a proper invoice for both.</p></details>
+        <details><summary>What if I don&rsquo;t like the preview?</summary><p>Then you pay nothing. The preview is free, with no obligation — if it&rsquo;s not for you, just tell us.</p></details>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Contact -->
-<section id="contact" class="max-w-6xl mx-auto px-5 pb-16">
-  <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 text-center">
-    <h2 class="serif text-3xl md:text-4xl font-bold">Want to see your business with a website that actually brings in calls?</h2>
-    <p class="text-slate-300 mt-3 max-w-xl mx-auto">Reply with your business name and city — we'll send you a free live preview within 48 hours. No strings attached.</p>
-    <a href="mailto:tikzyre3@gmail.com?subject=Free%20website%20preview%20for%20my%20business" class="inline-block bg-white text-slate-900 font-bold px-7 py-3.5 rounded-full mt-7">tikzyre3@gmail.com →</a>
-    <p class="text-xs text-slate-400 mt-4">Northline Studio • Remote-first web studio • Serving USA, UK, Canada &amp; UAE</p>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div>
+        <h2>Want to see your business with a website that actually brings in calls?</h2>
+        <p>Reply with your business name and city — we&rsquo;ll send you a free live preview within 48 hours. No strings attached.</p>
+      </div>
+      <div class="mail">
+        <a href="mailto:tikzyre3@gmail.com?subject=Free%20website%20preview%20for%20my%20business">tikzyre3@gmail.com &rarr;</a>
+        <p>Northline Studio · Remote-first web studio · Serving USA, UK, Canada &amp; UAE</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer class="border-t border-slate-100">
-  <div class="max-w-6xl mx-auto px-5 py-6 flex flex-wrap justify-between gap-3 text-xs text-slate-500">
+<footer class="site">
+  <div class="wrap">
     <span>© 2026 Northline Studio. All rights reserved.</span>
-    <span>Fast, mobile-first websites for local service businesses.</span>
+    <span>Fast, mobile-first websites for local service businesses. See our work: <a href="https://northline-studio-2026.github.io/northline-previews/">northline-studio-2026.github.io/northline-previews</a></span>
   </div>
 </footer>
+
 <script>
 (function(){
   // ROI calculator — assumption: a fast, quote-ready site converts 3% of visitors.
@@ -262,7 +647,7 @@
     document.getElementById('out-leads-potential').textContent = fmt(leadsPotential);
     document.getElementById('out-leads-lost').textContent = fmt(leadsLost);
     document.getElementById('out-revenue-lost').textContent = money(leadsLost * jobValue);
-    document.getElementById('calc-note').classList.toggle('hidden', leadsLost > 0);
+    document.getElementById('calc-note').hidden = leadsLost > 0;
   }
   visitorsEl.addEventListener('input', update);
   rateEl.addEventListener('input', update);
@@ -270,13 +655,25 @@
     btn.addEventListener('click', function(){
       jobValue = parseInt(btn.getAttribute('data-value'), 10);
       document.querySelectorAll('#calc-job-btns .job-btn').forEach(function(b){
-        b.classList.remove('bg-slate-900','text-white','border-slate-900');
+        b.classList.remove('is-active');
       });
-      btn.classList.add('bg-slate-900','text-white','border-slate-900');
+      btn.classList.add('is-active');
       update();
     });
   });
   update();
+
+  // Subtle scroll reveal — disabled when the user prefers reduced motion.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
 })();
 </script>
 </body>
