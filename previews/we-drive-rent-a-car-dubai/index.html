@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Drive Rent A Car — Luxury &amp; Supercar Rental in Dubai</title>
+<meta name="description" content="We Drive Rent A Car, Dubai. Browse the fleet by type, see the published daily price range, and book on WhatsApp. Daily, weekly and monthly rental with free hotel and airport delivery.">
+<style>
+  :root{
+    --ink:#17130e; --ink2:#2a241c; --paper:#f5f0e6; --paper2:#efe7d8;
+    --sand:#e3d5b8; --gold:#b97f16; --gold-d:#8f6109; --line:#d8cbb2;
+    --white:#fffdf8; --muted:#6d6151; --green:#1f7a4d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  body,button,input,select,textarea{font-family:Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .sans{font-family:'Helvetica Neue',Arial,sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 22px;max-width:1240px;margin:0 auto}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .brand b{font-size:21px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .brand b em{font-style:normal;color:#d9a441}
+  .brand span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#cbbd9f}
+  nav{display:flex;gap:26px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  nav a{text-decoration:none;color:#e8dfca}
+  nav a:hover{color:#d9a441}
+  .top-cta{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--gold);color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em;padding:10px 18px;border-radius:999px;white-space:nowrap}
+  .top-cta:hover{background:var(--gold-d)}
+  .cta-short{display:none}
+  @media(max-width:860px){nav{display:none}.brand span{display:none}.brand b{font-size:15px;letter-spacing:.03em;white-space:nowrap}.top-in{padding:11px 16px;gap:10px}.top-cta{font-size:12px;padding:9px 13px}.cta-full{display:none}.cta-short{display:inline}}
+  /* ---------- hero ---------- */
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;min-height:560px}
+  .hero-copy{padding:64px 48px 56px 22px;display:flex;flex-direction:column;justify-content:center}
+  .kicker{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);margin-bottom:18px}
+  .kicker::before{content:"";display:inline-block;width:34px;height:2px;background:var(--gold);vertical-align:middle;margin-right:12px}
+  h1{font-size:clamp(42px,5.4vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--gold-d)}
+  .hero-copy p.lede{font-size:19px;line-height:1.6;color:#3d352a;margin:22px 0 8px;max-width:560px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 28px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:#4a4132}
+  .hero-points span::before{content:"— ";color:var(--gold-d);font-weight:700}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;text-decoration:none;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;padding:15px 26px;border-radius:999px}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:var(--gold-d)}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .hero-note{margin-top:22px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--muted)}
+  .hero-note b{color:var(--ink)}
+  .hero-art{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:34px 30px}
+  .hero-art .skyline{position:absolute;inset:0;opacity:.9}
+  .hero-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,19,14,0) 30%,rgba(23,19,14,.82) 68%,rgba(23,19,14,.94) 100%)}
+  .hero-art .art-copy{position:relative;z-index:2}
+  .hero-art .art-copy .big{font-size:clamp(30px,3vw,44px);line-height:1.08;font-style:italic}
+  .hero-art .art-copy p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:#d8cdb4;margin-top:14px;max-width:380px;line-height:1.6}
+  .range-chip{position:relative;z-index:2;display:inline-block;align-self:flex-start;margin-bottom:18px;background:#d9a441;color:#17130e;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.05em;padding:9px 16px;border-radius:999px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-copy{padding:44px 22px 40px}.hero-art{min-height:340px}}
+  /* ---------- strip ---------- */
+  .strip{background:var(--white);border-bottom:1px solid var(--line)}
+  .strip-in{display:grid;grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto}
+  .strip-in div{padding:22px 24px;border-left:1px solid var(--line)}
+  .strip-in div:first-child{border-left:none}
+  .strip-in b{display:block;font-size:17px;margin-bottom:3px}
+  .strip-in span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+  @media(max-width:860px){.strip-in{grid-template-columns:1fr 1fr}.strip-in div:nth-child(3){border-left:none}.strip-in div{border-top:1px solid var(--line)}.strip-in div:nth-child(-n+2){border-top:none}}
+  /* ---------- sections ---------- */
+  section{padding:72px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:8px;flex-wrap:wrap}
+  h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;font-weight:700}
+  h2 em{font-style:italic;color:var(--gold-d)}
+  .sec-head p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--muted);max-width:420px;line-height:1.6}
+  .range-note{margin:18px 0 30px;background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px 18px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;color:#4a4132}
+  .range-note b{color:var(--ink)}
+  /* ---------- filters ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 28px}
+  .filters button{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.05em;padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .filters button:hover{background:var(--ink);color:var(--paper)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .filters button .n{opacity:.6;font-weight:400;margin-left:4px}
+  /* ---------- fleet cards ---------- */
+  .fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:960px){.fleet{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.fleet{grid-template-columns:1fr}}
+  .car{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease}
+  .car:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,19,14,.14)}
+  .car.hide{display:none}
+  .car-art{background:var(--ink2);padding:26px 22px 8px;position:relative}
+  .car-art svg{display:block;width:100%;height:auto}
+  .tag{position:absolute;top:14px;left:14px;background:#d9a441;color:#17130e;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+  .car-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .car-body h3{font-size:23px;line-height:1.15}
+  .car-body .sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--gold-d);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 12px}
+  .car-body p{font-size:15.5px;color:#453c2e;line-height:1.6;flex:1}
+  .feats{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
+  .feats li{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:#4a4132}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:16px}
+  .price-row .lbl{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .price-row .val{font-size:19px;font-weight:700}
+  .price-row .val small{display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11.5px;font-weight:400;color:var(--muted);text-align:right}
+  .car .btn{text-align:center}
+  .fleet-empty{display:none;text-align:center;padding:40px 20px;font-family:'Helvetica Neue',Arial,sans-serif;color:var(--muted)}
+  /* ---------- how it works ---------- */
+  .how{background:var(--ink);color:var(--paper)}
+  .how h2 em{color:#d9a441}
+  .how .sec-head p{color:#c9bda2}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid #3a3226}
+  .step{padding:30px 28px 8px;border-left:1px solid #3a3226}
+  .step:first-child{border-left:none;padding-left:0}
+  .step .num{font-size:56px;line-height:1;color:#d9a441;font-style:italic}
+  .step h3{font-size:22px;margin:16px 0 10px}
+  .step p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px;line-height:1.65;color:#cfc4ab}
+  .step p a{color:#ecd28f}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}.step{border-left:none;border-top:1px solid #3a3226;padding-left:0}.step:first-child{border-top:none}}
+  /* ---------- services ---------- */
+  .services{background:var(--white);border-bottom:1px solid var(--line)}
+  .services h2{margin-bottom:26px}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--white);padding:24px 22px}
+  .svc b{display:block;font-size:17px;margin-bottom:6px}
+  .svc span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--muted);line-height:1.55;display:block}
+  @media(max-width:860px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.svc-grid{grid-template-columns:1fr}}
+  /* ---------- booking ---------- */
+  .book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  @media(max-width:860px){.book-grid{grid-template-columns:1fr;gap:36px}}
+  .book-copy p{font-size:17px;line-height:1.65;color:#3d352a;margin-top:18px;max-width:440px}
+  .contact-lines{margin-top:28px;border-top:1px solid var(--line)}
+  .contact-lines div{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px}
+  .contact-lines div span:first-child{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding-top:2px}
+  .contact-lines a{color:var(--ink);font-weight:700;text-decoration:none}
+  .contact-lines a:hover{color:var(--gold-d)}
+  form{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:30px 28px}
+  form h3{font-size:24px;margin-bottom:6px}
+  form .form-sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:var(--muted);margin-bottom:22px;line-height:1.55}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);padding:12px 14px;font-size:15px;color:var(--ink);font-family:'Helvetica Neue',Arial,sans-serif}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold);background:#fff}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.field-row{grid-template-columns:1fr}}
+  .field textarea{min-height:84px;resize:vertical}
+  form .btn{width:100%;border:none;cursor:pointer;font-size:15px}
+  .form-note{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+  #waPreview{display:none;margin-top:16px;background:#eef6ef;border:1px solid #bcdcc4;border-radius:4px;padding:14px 16px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;line-height:1.6;word-break:break-word}
+  #waPreview a{color:var(--green);font-weight:700}
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#cfc4ab;padding:56px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  @media(max-width:860px){.foot-grid{grid-template-columns:1fr}}
+  footer h4{color:var(--paper);font-size:19px;margin-bottom:14px}
+  footer p,footer li{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.7}
+  footer ul{list-style:none}
+  footer ul a{text-decoration:none;color:#cfc4ab}
+  footer ul a:hover{color:#d9a441}
+  footer ul li{margin-bottom:8px}
+  .foot-brand{font-size:22px;color:var(--paper);text-transform:uppercase;letter-spacing:.06em}
+  .foot-brand em{font-style:normal;color:#d9a441}
+  .foot-base{border-top:1px solid #3a3226;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:#9a8d74}
+  .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#22a35b;color:#fff;text-decoration:none;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .float-wa:hover{background:#1a7d46}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top"><b>We Drive <em>Rent A Car</em></b><span>Dubai · UAE</span></a>
+    <nav>
+      <a href="#fleet">Fleet</a>
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a class="top-cta" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20check%20availability%20and%20price." target="_blank" rel="noopener"><span class="cta-full">WhatsApp +971 50 346 2228</span><span class="cta-short">WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Luxury &amp; supercar rental · Dubai</p>
+        <h1>Drive Dubai in a car that <em>matches the occasion.</em></h1>
+        <p class="lede">From a city run to a wedding arrival — pick your type, see the published daily range, and get your exact price on WhatsApp in minutes. No hidden fees, no paperwork marathons.</p>
+        <div class="hero-points">
+          <span>Late-model luxury fleet</span>
+          <span>Free hotel &amp; airport delivery</span>
+          <span>Daily · Weekly · Monthly</span>
+          <span>WhatsApp booking, 24/7</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#fleet">Browse the fleet</a>
+          <a class="btn btn-ghost" href="#book">Request a booking</a>
+        </div>
+        <p class="hero-note">Showroom: Garhoud, Port Saeed, Dubai · Open daily <b>8am–11pm</b></p>
+      </div>
+      <div class="hero-art">
+        <svg class="skyline" viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect width="600" height="560" fill="#17130e"/>
+          <g fill="#241d13">
+            <rect x="30" y="300" width="70" height="260"/><rect x="120" y="220" width="60" height="340"/>
+            <rect x="200" y="330" width="80" height="230"/><rect x="300" y="150" width="46" height="410"/>
+            <rect x="300" y="120" width="10" height="40"/><rect x="366" y="260" width="70" height="300"/>
+            <rect x="456" y="330" width="60" height="230"/><rect x="530" y="280" width="56" height="280"/>
+          </g>
+          <g fill="#d9a441" opacity=".55">
+            <rect x="48" y="330" width="8" height="8"/><rect x="66" y="360" width="8" height="8"/><rect x="48" y="400" width="8" height="8"/>
+            <rect x="136" y="250" width="8" height="8"/><rect x="156" y="290" width="8" height="8"/><rect x="136" y="340" width="8" height="8"/>
+            <rect x="218" y="360" width="8" height="8"/><rect x="244" y="400" width="8" height="8"/>
+            <rect x="312" y="180" width="8" height="8"/><rect x="312" y="230" width="8" height="8"/><rect x="312" y="300" width="8" height="8"/>
+            <rect x="382" y="290" width="8" height="8"/><rect x="408" y="340" width="8" height="8"/>
+            <rect x="470" y="360" width="8" height="8"/><rect x="544" y="310" width="8" height="8"/>
+          </g>
+          <circle cx="490" cy="90" r="34" fill="#e8c877" opacity=".9"/>
+          <g stroke="#d9a441" stroke-width="3" fill="none" opacity=".9">
+            <path d="M60 520 C 160 470, 220 500, 300 470 S 460 440, 560 470"/>
+            <path d="M40 540 C 180 500, 260 525, 360 500 S 500 480, 570 500"/>
+          </g>
+          <g fill="none" stroke="#f5f0e6" stroke-width="2" opacity=".85">
+            <path d="M120 500 l30 -14 l14 -18 l60 -6 l44 12 l28 10 l16 16"/>
+            <circle cx="168" cy="500" r="13"/><circle cx="452" cy="500" r="13"/>
+          </g>
+        </svg>
+        <span class="range-chip">Published range · AED 210–12,000 / day</span>
+        <div class="art-copy">
+          <p class="big">“Renting a luxury car in Dubai should be seamless, transparent, and prompt.”</p>
+          <p>Every car is delivered to your hotel, home or the airport — clean, fuelled and ready. Your exact price is confirmed on WhatsApp before you commit to anything.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-in">
+      <div><b>Licensed Dubai rental</b><span>Fully licensed &amp; insured UAE rental operator.</span></div>
+      <div><b>Doorstep delivery</b><span>Free hotel &amp; airport delivery across Dubai.</span></div>
+      <div><b>Daily · Weekly · Monthly</b><span>Flexible rates for a day, a week or a month.</span></div>
+      <div><b>24/7 WhatsApp support</b><span>Real replies, day and night, on +971 50 346 2228.</span></div>
+    </div>
+  </div>
+
+  <!-- FLEET -->
+  <section id="fleet">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Select a vehicle <em>by type.</em></h2>
+        <p>Pick a type to see what fits it — from everyday city cars to spacious family SUVs and the flagship luxury marques.</p>
+      </div>
+      <div class="range-note"><b>About prices:</b> the published range across the whole fleet is <b>AED 210–12,000 per day</b>. The exact price depends on the car, the dates and the length of rental, so every card below says “Price on WhatsApp” — message us and we confirm your exact price before you book. No hidden fees.</div>
+
+      <div class="filters" role="group" aria-label="Filter fleet by type">
+        <button type="button" data-filter="all" aria-pressed="true">All vehicles <span class="n">6</span></button>
+        <button type="button" data-filter="economy" aria-pressed="false">Economy <span class="n">2</span></button>
+        <button type="button" data-filter="suv" aria-pressed="false">SUV <span class="n">2</span></button>
+        <button type="button" data-filter="luxury" aria-pressed="false">Luxury <span class="n">2</span></button>
+      </div>
+
+      <div class="fleet" id="fleetGrid">
+        <!-- ECONOMY 1 -->
+        <article class="car" data-category="economy">
+          <div class="car-art">
+            <span class="tag">Economy</span>
+            <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#f5f0e6" stroke-width="2.5"><path d="M30 92 L52 88 L74 62 L128 54 L168 56 L196 74 L268 80 L292 88 L292 94"/><path d="M84 66 L120 60 L150 61 L166 72 L84 72 Z" fill="#d9a441" stroke="none" opacity=".9"/></g><circle cx="92" cy="94" r="16" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="92" cy="94" r="6" fill="#d9a441"/><circle cx="238" cy="94" r="16" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="238" cy="94" r="6" fill="#d9a441"/><path d="M20 96 L300 96" stroke="#8a7c62" stroke-width="2"/></svg>
+          </div>
+          <div class="car-body">
+            <h3>Compact City Car</h3>
+            <p class="sub">Economy · Daily driver</p>
+            <p>Small, easy to park and light on fuel — the sensible choice for getting around Dubai day to day, from Deira to the Marina.</p>
+            <ul class="feats"><li>Automatic</li><li>Daily / Weekly / Monthly</li><li>Free delivery in Dubai</li></ul>
+            <div class="price-row"><span class="lbl">Price</span><span class="val">Price on WhatsApp<small>exact price confirmed before booking</small></span></div>
+            <a class="btn btn-gold" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20book%20an%20Economy%20car%20(Compact%20City%20Car).%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </article>
+        <!-- ECONOMY 2 -->
+        <article class="car" data-category="economy">
+          <div class="car-art">
+            <span class="tag">Economy</span>
+            <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#f5f0e6" stroke-width="2.5"><path d="M24 92 L46 88 L66 66 L120 58 L186 58 L214 72 L272 80 L294 88 L294 94"/><path d="M78 68 L118 62 L176 62 L196 72 L78 72 Z" fill="#d9a441" stroke="none" opacity=".9"/></g><circle cx="90" cy="94" r="16" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="90" cy="94" r="6" fill="#d9a441"/><circle cx="240" cy="94" r="16" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="240" cy="94" r="6" fill="#d9a441"/><path d="M20 96 L300 96" stroke="#8a7c62" stroke-width="2"/></svg>
+          </div>
+          <div class="car-body">
+            <h3>Comfort Sedan</h3>
+            <p class="sub">Economy · Everyday comfort</p>
+            <p>A comfortable four-door sedan with room for luggage and passengers — ideal for business trips, airport runs and longer stays.</p>
+            <ul class="feats"><li>Automatic</li><li>Daily / Weekly / Monthly</li><li>Free delivery in Dubai</li></ul>
+            <div class="price-row"><span class="lbl">Price</span><span class="val">Price on WhatsApp<small>exact price confirmed before booking</small></span></div>
+            <a class="btn btn-gold" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20book%20an%20Economy%20car%20(Comfort%20Sedan).%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </article>
+        <!-- SUV 1 -->
+        <article class="car" data-category="suv">
+          <div class="car-art">
+            <span class="tag">SUV</span>
+            <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#f5f0e6" stroke-width="2.5"><path d="M26 92 L44 88 L58 58 L96 52 L216 52 L244 74 L282 80 L294 88 L294 94"/><path d="M70 60 L104 58 L140 58 L140 72 L70 72 Z" fill="#d9a441" stroke="none" opacity=".9"/><path d="M152 58 L206 58 L226 72 L152 72 Z" fill="#d9a441" stroke="none" opacity=".55"/></g><circle cx="92" cy="94" r="17" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="92" cy="94" r="6" fill="#d9a441"/><circle cx="238" cy="94" r="17" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="238" cy="94" r="6" fill="#d9a441"/><path d="M20 96 L300 96" stroke="#8a7c62" stroke-width="2"/></svg>
+          </div>
+          <div class="car-body">
+            <h3>Mid-Size Luxury SUV</h3>
+            <p class="sub">SUV · Family &amp; city</p>
+            <p>High seating, space for the family and luggage, and a commanding view of Sheikh Zayed Road — comfortable in the city and on the highway.</p>
+            <ul class="feats"><li>Automatic</li><li>Daily / Weekly / Monthly</li><li>Free delivery in Dubai</li></ul>
+            <div class="price-row"><span class="lbl">Price</span><span class="val">Price on WhatsApp<small>exact price confirmed before booking</small></span></div>
+            <a class="btn btn-gold" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20book%20an%20SUV%20(Mid-Size%20Luxury%20SUV).%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </article>
+        <!-- SUV 2 -->
+        <article class="car" data-category="suv">
+          <div class="car-art">
+            <span class="tag">SUV</span>
+            <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#f5f0e6" stroke-width="2.5"><path d="M22 92 L40 88 L52 54 L92 48 L228 48 L252 70 L286 78 L296 88 L296 94"/><path d="M66 56 L102 54 L138 54 L138 70 L66 70 Z" fill="#d9a441" stroke="none" opacity=".9"/><path d="M150 54 L214 54 L232 70 L150 70 Z" fill="#d9a441" stroke="none" opacity=".55"/></g><circle cx="90" cy="94" r="18" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="90" cy="94" r="6" fill="#d9a441"/><circle cx="242" cy="94" r="18" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="242" cy="94" r="6" fill="#d9a441"/><path d="M20 96 L300 96" stroke="#8a7c62" stroke-width="2"/></svg>
+          </div>
+          <div class="car-body">
+            <h3>Full-Size Family SUV</h3>
+            <p class="sub">SUV · Space for everyone</p>
+            <p>Maximum space for passengers, bags and child seats. The go-to choice for family holidays, desert-road trips and group travel.</p>
+            <ul class="feats"><li>Automatic</li><li>Daily / Weekly / Monthly</li><li>Free delivery in Dubai</li></ul>
+            <div class="price-row"><span class="lbl">Price</span><span class="val">Price on WhatsApp<small>exact price confirmed before booking</small></span></div>
+            <a class="btn btn-gold" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20book%20an%20SUV%20(Full-Size%20Family%20SUV).%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </article>
+        <!-- LUXURY 1 -->
+        <article class="car" data-category="luxury">
+          <div class="car-art">
+            <span class="tag">Luxury</span>
+            <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#f5f0e6" stroke-width="2.5"><path d="M22 92 L48 88 L74 70 L120 60 L196 58 L236 70 L282 80 L296 88 L296 94"/><path d="M88 70 L122 64 L182 63 L206 70 L88 70 Z" fill="#d9a441" stroke="none" opacity=".9"/></g><circle cx="92" cy="94" r="16" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="92" cy="94" r="6" fill="#d9a441"/><circle cx="240" cy="94" r="16" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="240" cy="94" r="6" fill="#d9a441"/><path d="M20 96 L300 96" stroke="#8a7c62" stroke-width="2"/></svg>
+          </div>
+          <div class="car-body">
+            <h3>Luxury Saloon</h3>
+            <p class="sub">Luxury · Rolls-Royce · Bentley · Mercedes-AMG</p>
+            <p>Flagship saloons from the world’s finest marques — quiet, immaculate and unmistakable. Arrive the way the occasion deserves.</p>
+            <ul class="feats"><li>Automatic</li><li>Daily / Weekly / Monthly</li><li>Free delivery in Dubai</li></ul>
+            <div class="price-row"><span class="lbl">Price</span><span class="val">Price on WhatsApp<small>exact price confirmed before booking</small></span></div>
+            <a class="btn btn-gold" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20book%20a%20Luxury%20car%20(Luxury%20Saloon).%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </article>
+        <!-- LUXURY 2 -->
+        <article class="car" data-category="luxury">
+          <div class="car-art">
+            <span class="tag">Luxury</span>
+            <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#f5f0e6" stroke-width="2.5"><path d="M22 94 L52 90 L86 78 L128 62 L180 58 L222 66 L268 78 L294 88 L294 94"/><path d="M100 74 L132 66 L172 64 L196 70 L100 70 Z" fill="#d9a441" stroke="none" opacity=".9"/></g><circle cx="94" cy="94" r="15" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="94" cy="94" r="6" fill="#d9a441"/><circle cx="238" cy="94" r="15" fill="none" stroke="#f5f0e6" stroke-width="2.5"/><circle cx="238" cy="94" r="6" fill="#d9a441"/><path d="M20 96 L300 96" stroke="#8a7c62" stroke-width="2"/></svg>
+          </div>
+          <div class="car-body">
+            <h3>Supercar &amp; Exotic</h3>
+            <p class="sub">Luxury · Lamborghini · Ferrari · Porsche</p>
+            <p>Track-bred supercars and exotics for the days you want to remember — for a photoshoot, a celebration, or simply the drive itself.</p>
+            <ul class="feats"><li>Automatic</li><li>Daily / Weekly / Monthly</li><li>Free delivery in Dubai</li></ul>
+            <div class="price-row"><span class="lbl">Price</span><span class="val">Price on WhatsApp<small>exact price confirmed before booking</small></span></div>
+            <a class="btn btn-gold" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20book%20a%20Luxury%20car%20(Supercar%20%26%20Exotic).%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </article>
+      </div>
+      <p class="fleet-empty" id="fleetEmpty">No cars in this type right now — message us on WhatsApp and we will check availability for you.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Booked in three <em>messages.</em></h2>
+        <p>No app to download, no account to create. The whole booking happens on WhatsApp, with a real person on the other end.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Pick your type</h3>
+          <p>Choose Economy, SUV or Luxury above — or tell us the occasion and we will suggest the right car for it.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Message us on WhatsApp</h3>
+          <p>Send your dates and delivery location to <a href="https://wa.me/971503462228" target="_blank" rel="noopener">+971 50 346 2228</a>. We confirm availability and your exact price — no hidden fees.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>We deliver, you drive</h3>
+          <p>The car arrives at your hotel, home or the airport, clean and ready. Hand it back the same way when you are done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>More than a <em>daily rental.</em></h2>
+      <div class="svc-grid">
+        <div class="svc"><b>Luxury Car Rental</b><span>Flagship saloons and executive cars for business and occasions.</span></div>
+        <div class="svc"><b>Supercar Rental</b><span>Lamborghini, Ferrari, Porsche and more — for a day to remember.</span></div>
+        <div class="svc"><b>Monthly Rental</b><span>Longer stays at flexible monthly rates, with the same delivery.</span></div>
+        <div class="svc"><b>Airport Delivery</b><span>Your car waiting when you land at Dubai International.</span></div>
+        <div class="svc"><b>Doorstep Delivery</b><span>Free delivery to your hotel or home anywhere in Dubai.</span></div>
+        <div class="svc"><b>Corporate Rental</b><span>Cars for visiting teams, clients and company events.</span></div>
+        <div class="svc"><b>Wedding &amp; Events</b><span>A statement arrival for weddings and special occasions.</span></div>
+        <div class="svc"><b>Chauffeur Drive</b><span>Prefer to be driven? Ask about chauffeur service on WhatsApp.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-copy">
+          <h2>Reserve your <em>drive.</em></h2>
+          <p>Fill in the form and it opens WhatsApp with your enquiry already written — nothing is stored on this website, and there is no account to create. Prefer to talk first? Message us directly any time, day or night.</p>
+          <div class="contact-lines">
+            <div><span>WhatsApp</span><a href="https://wa.me/971503462228" target="_blank" rel="noopener">+971 50 346 2228</a></div>
+            <div><span>Email</span><a href="mailto:reservations@wedriverentacar.com">reservations@wedriverentacar.com</a></div>
+            <div><span>Instagram</span><a href="https://www.instagram.com/wedriverentacar" target="_blank" rel="noopener">@wedriverentacar</a></div>
+            <div><span>Showroom</span><span>Auto Centre Building, 22 A St, Port Saeed, Dubai</span></div>
+            <div><span>Hours</span><span>Open daily · 8am–11pm</span></div>
+            <div><span>Reviews</span><a href="https://www.google.com/maps/search/?api=1&amp;query=We+Drive+Rent+A+Car+Port+Saeed+Dubai" target="_blank" rel="noopener">Read reviews on Google ↗</a></div>
+          </div>
+        </div>
+        <form id="bookForm" novalidate>
+          <h3>Booking enquiry</h3>
+          <p class="form-sub">Takes less than a minute. Submitting opens WhatsApp with your message ready to send.</p>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" type="text" placeholder="e.g. Ahmed Khan" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Your phone / WhatsApp number</label>
+            <input id="fPhone" type="tel" placeholder="e.g. +971 5X XXX XXXX">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fType">Car type</label>
+              <select id="fType">
+                <option>Economy</option>
+                <option>SUV</option>
+                <option>Luxury</option>
+                <option>Not sure yet — please advise</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDays">Rental length</label>
+              <select id="fDays">
+                <option>Daily</option>
+                <option>Weekly</option>
+                <option>Monthly</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fFrom">Pick-up date</label>
+              <input id="fFrom" type="date">
+            </div>
+            <div class="field">
+              <label for="fTo">Return date</label>
+              <input id="fTo" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fNotes">Anything else? (optional)</label>
+            <textarea id="fNotes" placeholder="e.g. Delivery to Dubai Marina hotel, need a child seat"></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit">Send enquiry on WhatsApp</button>
+          <p class="form-note">No payment is taken here. Your exact price is confirmed on WhatsApp before you book.</p>
+          <div id="waPreview"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">We Drive <em>Rent A Car</em></p>
+        <p style="margin-top:12px;max-width:380px">Luxury &amp; supercar rental in Dubai. Daily, weekly and monthly rental with free hotel &amp; airport delivery and 24/7 WhatsApp booking.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#book">Book</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/971503462228" target="_blank" rel="noopener">WhatsApp +971 50 346 2228</a></li>
+          <li><a href="mailto:reservations@wedriverentacar.com">reservations@wedriverentacar.com</a></li>
+          <li><a href="https://www.instagram.com/wedriverentacar" target="_blank" rel="noopener">Instagram @wedriverentacar</a></li>
+          <li>Auto Centre Building, 22 A St, Port Saeed, Dubai</li>
+          <li>Open daily · 8am–11pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 We Drive Rent A Car. All rights reserved.</span>
+      <span>Preview website concept prepared by Northline Studio · Live site: wedriverentacars.com</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/971503462228?text=Hi%20We%20Drive%20Rent%20A%20Car%2C%20I%27d%20like%20to%20check%20availability%20and%20price." target="_blank" rel="noopener">WhatsApp us</a>
+
+<script>
+(function(){
+  var WA = '971503462228';
+  /* Fleet filter */
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#fleetGrid .car');
+  var empty = document.getElementById('fleetEmpty');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-category') === f);
+        card.classList.toggle('hide', !match);
+        if (match) shown++;
+      });
+      empty.style.display = shown === 0 ? 'block' : 'none';
+    });
+  });
+  /* Booking form -> prefilled WhatsApp link */
+  var form = document.getElementById('bookForm');
+  var preview = document.getElementById('waPreview');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var type = document.getElementById('fType').value;
+    var days = document.getElementById('fDays').value;
+    var from = document.getElementById('fFrom').value;
+    var to = document.getElementById('fTo').value;
+    var notes = document.getElementById('fNotes').value.trim();
+    if (!name) {
+      document.getElementById('fName').focus();
+      document.getElementById('fName').style.borderColor = '#b3261e';
+      return;
+    }
+    var lines = ['Hi We Drive Rent A Car, I would like to enquire about a booking.'];
+    lines.push('Name: ' + name);
+    if (phone) lines.push('My WhatsApp: ' + phone);
+    lines.push('Car type: ' + type);
+    lines.push('Rental length: ' + days);
+    if (from) lines.push('Pick-up date: ' + from);
+    if (to) lines.push('Return date: ' + to);
+    if (notes) lines.push('Notes: ' + notes);
+    lines.push('Please confirm availability and exact price. Thank you.');
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+    preview.style.display = 'block';
+    preview.innerHTML = 'Your WhatsApp message is ready — <a id="waOpenLink" href="' + url + '" target="_blank" rel="noopener">open WhatsApp to send it</a>.';
+    window.open(url, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
