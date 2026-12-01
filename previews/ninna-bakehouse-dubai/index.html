@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ninna Bakehouse &amp; Café — Argentinian Bakery &amp; Café, JBR Dubai</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
   :root{--cream:#FBF6EC;--cream2:#F5EAD3;--brown:#2E1B10;--brown2:#4A2E1B;--caramel:#B26A1F;--caramel2:#C07A2E;--gold:#D9A441;--goldlight:#E8B04B;--ink:#2B1A12;--muted:#6B4A2F}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Jost',Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:76px}
-  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+  body{font-family:'Inter',system-ui,Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:76px}
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,'Times New Roman',serif}
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   /* top bar */
@@ -36,15 +37,15 @@
   .btn-gold{background:var(--gold);color:var(--brown)}
   .rating-strip{margin-top:26px;border-top:2px solid var(--brown);padding-top:16px;font-size:14px}
   .rating-strip b{font-size:20px}
-  /* CSS-only hero visual */
-  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#8A5A24 0%,#B26A1F 42%,#5C3413 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(232,176,75,.55) 0%,rgba(232,176,75,0) 68%);top:-90px;right:-70px}
-  .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(251,246,236,.35);bottom:-60px;left:-50px}
-  .hero-visual .word{position:relative;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:88px;line-height:.95;color:var(--cream);letter-spacing:-.01em}
-  .hero-visual .word span{display:block;font-size:20px;font-style:normal;font-family:'Jost',Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--goldlight)}
-  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--cream);color:var(--brown);border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  /* hero visual — real photography, solid colour */
+  .hero-visual{position:relative;border-radius:8px;overflow:hidden;background:var(--brown)}
+  .hero-visual img{width:100%;height:300px;object-fit:cover;display:block}
+  .hero-visual .hv-body{padding:26px 26px 28px;position:relative}
+  .hero-visual .word{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:76px;line-height:.95;color:var(--cream);letter-spacing:-.01em}
+  .hero-visual .word span{display:block;font-size:20px;font-style:normal;font-family:'Inter',system-ui,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--goldlight)}
+  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--cream);color:var(--brown);border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:2}
   .hero-visual .seal b{font-size:22px;color:var(--caramel)}
-  .hero-visual .tag{position:relative;background:rgba(46,27,16,.85);color:var(--cream);font-size:13px;font-weight:600;padding:10px 14px;border-radius:4px;max-width:280px;line-height:1.4;margin-top:18px}
+  .hero-visual .tag{background:rgba(251,246,236,.12);color:var(--cream);font-size:13px;font-weight:600;padding:10px 14px;border-radius:4px;max-width:320px;line-height:1.4;margin-top:18px}
   /* fix strip */
   .fix{background:var(--brown);color:var(--cream);padding:48px 0;margin-top:56px}
   .fix h2{font-size:30px;margin-bottom:6px}
@@ -62,12 +63,16 @@
   .menu-row h3{font-size:22px}
   .menu-row p{font-size:15px;color:var(--muted);margin-top:2px}
   .menu-row .price{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--caramel);white-space:nowrap}
+  .menu-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .menu-photos figure{border-radius:8px;overflow:hidden}
+  .menu-photos img{width:100%;height:220px;object-fit:cover;display:block}
+  .menu-photos figcaption{font-size:13px;color:var(--muted);padding:10px 2px 0}
   .menu-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
   .menu-card{border-radius:8px;padding:26px 22px;color:var(--cream)}
   .menu-card h3{font-size:22px;margin-bottom:6px}
   .menu-card p{font-size:14px;opacity:.92}
-  .menu-card.c1{background:linear-gradient(135deg,#B26A1F,#7C4A16)}
-  .menu-card.c2{background:linear-gradient(135deg,#4A2E1B,#2E1B10)}
+  .menu-card.c1{background:#B26A1F}
+  .menu-card.c2{background:#2E1B10}
   /* order band */
   .order{background:var(--caramel2);color:#FFF7EA;padding:52px 0}
   .order .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
@@ -112,13 +117,16 @@
   @media(max-width:720px){
     h1{font-size:38px}
     .hero .wrap,.order .wrap{grid-template-columns:1fr}
-    .hero-visual{margin-top:8px;min-height:320px}
-    .hero-visual .word{font-size:60px}
+    .hero-visual{margin-top:8px}
+    .hero-visual img{height:220px}
+    .hero-visual .word{font-size:56px}
     .hero-visual .seal{width:88px;height:88px}
     .order .steps{line-height:2.1}
     .order .steps span{display:block}
     .order .steps span+span::before{content:""}
     .menu-cards{grid-template-columns:1fr}
+    .menu-photos{grid-template-columns:1fr}
+    .menu-photos img{height:200px}
     footer .wrap{grid-template-columns:1fr}
     .menu-row{grid-template-columns:40px 1fr;grid-template-rows:auto auto}
     .menu-row .price{grid-column:2}
@@ -149,9 +157,12 @@
       <p class="rating-strip"><b>&#9733; 4.8</b> &nbsp;from 765 Google reviews &mdash; JBR, Dubai · WhatsApp <a href="https://wa.me/971585743798" target="_blank" rel="noopener">+971 58 574 3798</a></p>
     </div>
     <div class="hero-visual">
+      <img src="assets/cafe-table.jpg" alt="Inside Ninna Bakehouse and Café — a table set with coffee and pastries" width="1200" height="800">
       <div class="seal"><b>&#9733; 4.8</b>765 Google<br>reviews</div>
-      <div class="word">Ninna<span>Bakehouse &amp; Café</span></div>
-      <div class="tag">Artisan breads &amp; pastries, café &amp; coffee, cakes, breakfast &amp; brunch — JBR, Dubai</div>
+      <div class="hv-body">
+        <div class="word">Ninna<span>Bakehouse &amp; Café</span></div>
+        <div class="tag">Artisan breads &amp; pastries, café &amp; coffee, cakes, breakfast &amp; brunch — JBR, Dubai</div>
+      </div>
     </div>
   </div>
 </section>
@@ -198,6 +209,16 @@
       <div class="num">04</div>
       <div><h3>Breakfast &amp; brunch</h3><p>Breakfast and brunch in JBR — sit in, or order ahead on WhatsApp.</p></div>
       <div class="price">Prices on WhatsApp</div>
+    </div>
+    <div class="menu-photos">
+      <figure>
+        <img src="assets/croissants.jpg" alt="Fresh pastries at Ninna Bakehouse and Café" width="1200" height="800" loading="lazy">
+        <figcaption>Fresh pastries, baked through the day.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cake.jpg" alt="A whole cake from Ninna Bakehouse and Café" width="1200" height="800" loading="lazy">
+        <figcaption>Whole cakes to order — birthdays and gatherings.</figcaption>
+      </figure>
     </div>
     <div class="menu-cards">
       <div class="menu-card c1">
