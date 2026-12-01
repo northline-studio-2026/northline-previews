@@ -26,7 +26,11 @@
   img{display:block;max-width:100%}
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
   h1,h2,h3,.serif{font-family:var(--serif)}
+  /* Fraunces "&" glyph reads like a circled R — render ampersands in Inter */
+  .amp{font-family:var(--sans);font-weight:600}
   .kicker{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+  /* .calc-head p / .pricing-head p set 17px — kickers must stay 12px everywhere */
+  .calc-head .kicker,.pricing-head .kicker{font-size:12px}
   .rule{border:none;border-top:2px solid var(--ink)}
 
   /* motion: subtle reveal, respects reduced motion */
@@ -227,7 +231,9 @@
     .hero-grid,.problem-grid,.price-grid,.contact-panel{grid-template-columns:1fr;gap:36px}
     .hero h1{font-size:48px}
     .hero-photo img{height:400px}
-    .hero-note{left:12px;bottom:24px}
+    /* mobile hero: note flows BELOW the photo + caption, never overlapping */
+    .hero-note{position:static;left:auto;bottom:auto;max-width:none;margin-top:18px}
+    .hero-photo figcaption{margin-top:14px}
     .side-label{display:none}
     .work-grid{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr}
@@ -246,8 +252,16 @@
     .hero h1{font-size:38px}
     .hero .lede{font-size:17px}
     .hero-photo img{height:300px}
-    .hero-stats{flex-wrap:wrap;gap:16px 0}
-    .hero-stats div{padding-right:20px;margin-right:20px}
+    /* eyebrow kickers must never wrap mid-phrase on small screens */
+    .kicker,.calc-head .kicker,.pricing-head .kicker{font-size:11px;letter-spacing:.14em;white-space:nowrap}
+    /* top strip: drop the middle phrase so tagline + email stay tidy */
+    .strip-mid{display:none}
+    .strip .wrap{gap:2px 16px}
+    /* trades strip: tighter so the list wraps cleanly */
+    .trades{font-size:14px}
+    .trades span{padding:0 12px}
+    .hero-stats{flex-wrap:nowrap;gap:0}
+    .hero-stats div{padding-right:14px;margin-right:14px}
     .hero-stats b{font-size:24px}
     .problem h2,.includes h2,.work h2,.calc-head h2,.pricing-head h2,.process h2,.faq h2,.contact-panel h2{font-size:31px}
     .work-grid{grid-template-columns:1fr}
@@ -265,7 +279,7 @@
 <!-- Top strip -->
 <div class="strip">
   <div class="wrap">
-    <span>Northline Studio <span class="dot">·</span> Websites for local businesses <span class="dot">·</span> USA · UK · Canada · UAE</span>
+    <span>Northline Studio <span class="dot">·</span> <span class="strip-mid">Websites for local businesses <span class="dot">·</span> </span>USA · UK · Canada · UAE</span>
     <a href="mailto:tikzyre3@gmail.com">tikzyre3@gmail.com</a>
   </div>
 </div>
@@ -383,7 +397,7 @@
       </div>
       <div class="inc reveal">
         <span class="n">04</span>
-        <h3>Trust badges &amp; guarantees</h3>
+        <h3>Trust badges and guarantees</h3>
         <p>Licensed &amp; insured, same-day service, free quotes — the reasons to pick you.</p>
       </div>
       <div class="inc reveal">
@@ -413,7 +427,7 @@
     <div class="work-grid">
       <a class="work-card reveal" href="https://northline-studio-2026.github.io/northline-previews/previews/ninna-bakehouse-dubai/" target="_blank" rel="noopener">
         <span class="shot"><img src="assets/work-ninna.png" alt="Ninna Bakehouse and Café preview website" width="1200" height="800" loading="lazy"></span>
-        <h3>Ninna Bakehouse &amp; Café</h3>
+        <h3>Ninna Bakehouse <span class="amp">&amp;</span> Café</h3>
         <p>Argentinian bakery &amp; café — JBR, Dubai</p>
         <span class="go">View the live preview &rarr;</span>
       </a>
@@ -540,7 +554,7 @@
         <p class="terms">50% deposit ($100) to start · 50% ($99) on launch · Payoneer / Wise / bank wire</p>
       </div>
       <div class="price-card reveal">
-        <h3>Monthly Care &amp; Growth Plan</h3>
+        <h3>Monthly Care and Growth Plan</h3>
         <p class="amount"><b>$99</b> <span>/month · optional</span></p>
         <ul>
           <li>Hosting management included</li>
