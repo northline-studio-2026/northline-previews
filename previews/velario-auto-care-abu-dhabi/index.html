@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velario Auto Care — PPF, Ceramic Coating &amp; Car Detailing, Musaffah Abu Dhabi</title>
+<meta name="description" content="Velario Auto Care — premium car protection in Musaffah, Abu Dhabi. Paint protection film, ceramic coating, car detailing, window tinting, brake caliper painting and CNC rim refurbishment. Get a quote on WhatsApp.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0c0e10; color: #f2f2f0; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .display { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  @media (min-width: 640px) { .wrap { padding-left: 24px; padding-right: 24px; } }
+
+  /* ---------- header ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(12,14,16,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #2a2d30;
+  }
+  .header-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 36px; height: 36px; flex-shrink: 0; border: 1px solid #d98e2b; border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif; font-size: 20px; color: #e8a94a; line-height: 1;
+  }
+  .brand-name { display: block; font-family: Georgia, serif; letter-spacing: .12em; font-size: 11px; white-space: nowrap; }
+  .brand-sub { display: block; font-size: 10px; letter-spacing: .16em; color: #9a9da0; margin-top: 2px; white-space: nowrap; }
+  @media (min-width: 640px) { .brand-name { font-size: 16px; letter-spacing: .18em; } .brand-sub { font-size: 11px; letter-spacing: .28em; } }
+  @media (max-width: 639px) {
+    .brand-mark { width: 32px; height: 32px; font-size: 18px; }
+    .brand { gap: 8px; }
+    .header-cta .btn { padding: 10px 14px; font-size: 13px; }
+  }
+  .header-cta { display: flex; align-items: center; gap: 8px; }
+  @media (min-width: 640px) { .header-cta { gap: 12px; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 9999px; font-weight: 700; font-size: 14px; line-height: 1.2;
+    padding: 10px 20px; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: filter .2s ease, transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .btn-amber {
+    background: linear-gradient(120deg, #b26f14, #d98e2b 45%, #f0b45c 55%, #d98e2b);
+    color: #14100a;
+  }
+  .btn-amber:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-ghost { border-color: #2a2d30; color: #f2f2f0; background: transparent; font-weight: 600; }
+  .btn-ghost:hover { border-color: #d98e2b; background: rgba(217,142,43,.08); }
+  .btn-lg { padding: 14px 28px; font-size: 16px; width: 100%; }
+  @media (min-width: 640px) { .btn-lg { width: auto; } }
+  .hide-sm { display: none; }
+  @media (min-width: 640px) { .hide-sm { display: inline-flex; } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 112px 0 56px; text-align: center;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(217,142,43,.16), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 80% 100%, rgba(217,142,43,.08), transparent 70%);
+  }
+  @media (min-width: 640px) { .hero { padding: 144px 0 80px; } }
+  .eyebrow { font-size: 11px; letter-spacing: .35em; color: #e8a94a; font-weight: 600; }
+  @media (min-width: 640px) { .eyebrow { font-size: 12px; } }
+  h1 { font-size: 48px; line-height: 1.02; margin-top: 20px; }
+  @media (min-width: 640px) { h1 { font-size: 72px; } }
+  @media (min-width: 1024px) { h1 { font-size: 96px; } }
+  .amber-text {
+    background: linear-gradient(100deg, #8a5a12 0%, #d98e2b 25%, #f6cd7d 50%, #d98e2b 75%, #8a5a12 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .gold-line { background: linear-gradient(90deg, transparent, #d98e2b, transparent); height: 1px; width: 160px; margin: 24px auto 32px; }
+  @media (min-width: 640px) { .gold-line { width: 224px; margin: 32px auto; } }
+  .hero p.lede { font-size: 16px; color: #c7c9cc; max-width: 672px; margin: 0 auto; line-height: 1.625; }
+  @media (min-width: 640px) { .hero p.lede { font-size: 20px; } }
+  .hero-ctas { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  @media (min-width: 640px) { .hero-ctas { flex-direction: row; justify-content: center; } }
+  .hero-note { font-size: 12px; color: #9a9da0; margin-top: 16px; }
+
+  /* trust strip — service categories, no numbers */
+  .strip {
+    margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px; background: #2a2d30; border: 1px solid #2a2d30; border-radius: 12px;
+    overflow: hidden; text-align: center;
+  }
+  @media (min-width: 640px) { .strip { grid-template-columns: repeat(4, 1fr); margin-top: 64px; } }
+  .strip div { background: #16181b; padding: 20px 12px; }
+  .strip p.big { font-family: Georgia, serif; font-size: 20px; color: #f0b45c; }
+  @media (min-width: 640px) { .strip p.big { font-size: 24px; } }
+  .strip p.small { font-size: 11px; letter-spacing: .12em; color: #9a9da0; margin-top: 4px; }
+  @media (min-width: 640px) { .strip p.small { font-size: 12px; } }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 48px 0; }
+  @media (min-width: 640px) { section.block { padding: 64px 0; } }
+  .sec-head { text-align: center; max-width: 672px; margin: 0 auto; }
+  .sec-head h2 { font-size: 30px; margin-top: 12px; line-height: 1.25; }
+  @media (min-width: 640px) { .sec-head h2 { font-size: 48px; } }
+  .sec-head p { color: #9a9da0; margin-top: 12px; font-size: 14px; line-height: 1.625; }
+  @media (min-width: 640px) { .sec-head p { font-size: 16px; } }
+
+  .grid-2 { display: grid; gap: 16px; margin-top: 40px; }
+  @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+  .card {
+    background: #16181b; border: 1px solid #2a2d30; border-radius: 16px; padding: 24px;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  @media (min-width: 640px) { .card { padding: 32px; } }
+  .card:hover { transform: translateY(-4px); border-color: #d98e2b; }
+  .card .num { color: #e8a94a; font-size: 12px; letter-spacing: .3em; font-weight: 600; }
+  .card h3 { font-family: Georgia, serif; font-size: 24px; font-weight: 400; margin-top: 12px; }
+  .card p { color: #9a9da0; font-size: 14px; line-height: 1.625; margin-top: 12px; }
+  @media (min-width: 640px) { .card p { font-size: 16px; } }
+  .card a.quote { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: #f0b45c; font-weight: 600; font-size: 14px; }
+  .card a.quote:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* how it works */
+  .sheen { background: linear-gradient(115deg, #0c0e10 0%, #141416 40%, #1e1e22 50%, #141416 60%, #0c0e10 100%); border-top: 1px solid #2a2d30; border-bottom: 1px solid #2a2d30; }
+  .steps { display: grid; gap: 32px; margin-top: 0; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  .step .big { font-family: Georgia, serif; font-size: 30px; color: #f0b45c; }
+  .step h3 { font-weight: 600; margin-top: 8px; font-size: 16px; }
+  .step p { color: #9a9da0; font-size: 14px; line-height: 1.625; margin-top: 8px; }
+  .step a { color: #f0b45c; font-weight: 600; font-size: 14px; display: inline-block; margin-top: 8px; }
+  .step a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* why */
+  .why-grid { display: grid; gap: 32px; }
+  @media (min-width: 640px) { .why-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  .why-grid .big { font-family: Georgia, serif; font-size: 30px; color: #f0b45c; }
+  .why-grid h3 { font-weight: 600; margin-top: 8px; font-size: 16px; }
+  .why-grid p { color: #9a9da0; font-size: 14px; line-height: 1.625; margin-top: 8px; }
+
+  /* ---------- form ---------- */
+  .form-card { max-width: 768px; margin: 0 auto; background: #16181b; border: 1px solid #2a2d30; border-radius: 16px; padding: 24px; }
+  @media (min-width: 640px) { .form-card { padding: 40px; } }
+  .form-card h2 { font-size: 30px; text-align: center; margin-top: 12px; line-height: 1.25; }
+  @media (min-width: 640px) { .form-card h2 { font-size: 36px; } }
+  .form-card .sub { color: #9a9da0; font-size: 14px; text-align: center; margin-top: 12px; line-height: 1.625; }
+  @media (min-width: 640px) { .form-card .sub { font-size: 16px; } }
+  form { margin-top: 32px; }
+  .field-row { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .field-row { grid-template-columns: 1fr 1fr; } }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  label span.opt { color: #9a9da0; font-weight: 400; }
+  input, select, textarea {
+    width: 100%; background: #1c1c1f; border: 1px solid #2a2d30; border-radius: 8px;
+    padding: 12px 16px; font-size: 14px; color: #fff; font-family: inherit;
+  }
+  input::placeholder, textarea::placeholder { color: #9a9da0; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #d98e2b; box-shadow: 0 0 0 1px #d98e2b; }
+  select option { background: #1c1c1f; color: #fff; }
+  textarea { resize: vertical; }
+  .form-note { font-size: 12px; color: #9a9da0; text-align: center; margin-top: 12px; }
+
+  /* ---------- visit / footer ---------- */
+  footer { border-top: 1px solid #2a2d30; padding: 48px 0 112px; }
+  @media (min-width: 640px) { footer { padding: 48px 0 40px; } }
+  .foot-grid { display: grid; gap: 32px; }
+  @media (min-width: 640px) { .foot-grid { grid-template-columns: repeat(3, 1fr); } }
+  .foot-grid h3 { font-size: 12px; font-weight: 600; letter-spacing: .15em; color: #9a9da0; }
+  .foot-grid p, .foot-grid a { font-size: 14px; line-height: 1.625; }
+  .foot-grid p { color: #c7c9cc; margin-top: 12px; }
+  .foot-grid a { color: #f0b45c; font-weight: 600; }
+  .foot-grid a.under { text-decoration: underline; text-underline-offset: 4px; color: #c7c9cc; font-weight: 400; }
+  .foot-grid a.under:hover { color: #f0b45c; }
+  .foot-brand { font-family: Georgia, serif; letter-spacing: .18em; font-size: 14px; }
+  .copyright { text-align: center; font-size: 12px; color: #9a9da0; margin-top: 40px; }
+
+  /* sticky mobile bar + floating button */
+  .sticky-bar {
+    display: flex; gap: 8px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(12,14,16,.95); backdrop-filter: blur(8px);
+    border-top: 1px solid #2a2d30; padding: 12px;
+  }
+  @media (min-width: 640px) { .sticky-bar { display: none; } }
+  .sticky-bar a { flex: 1; }
+  .fab {
+    display: none; position: fixed; bottom: 24px; right: 24px; z-index: 50;
+    width: 56px; height: 56px; border-radius: 50%;
+    align-items: center; justify-content: center; font-size: 24px; line-height: 1;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,.5);
+  }
+  @media (min-width: 640px) { .fab { display: flex; } }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header>
+  <div class="wrap header-in">
+    <a href="#" class="brand">
+      <span class="brand-mark">V</span>
+      <span>
+        <span class="brand-name">VELARIO AUTO CARE</span>
+        <span class="brand-sub">MUSAFFAH &middot; ABU DHABI</span>
+      </span>
+    </a>
+    <div class="header-cta">
+      <a href="tel:+971564260003" class="btn btn-ghost hide-sm"><span aria-hidden="true">&#9742;</span> Call</a>
+      <a href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20my%20car." target="_blank" rel="noopener" class="btn btn-amber"><span aria-hidden="true">&#9990;</span> WhatsApp Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">PREMIUM CAR PROTECTION &middot; ABU DHABI, UAE</p>
+    <h1 class="display"><span class="amber-text">VELARIO</span><br>AUTO CARE</h1>
+    <div class="gold-line"></div>
+    <p class="lede">Paint protection film, ceramic coating, detailing, window tinting and precision refinishing — for drivers who care about every detail.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20my%20car." target="_blank" rel="noopener" class="btn btn-amber btn-lg">Get a Quote on WhatsApp</a>
+      <a href="tel:+971564260003" class="btn btn-ghost btn-lg">Call +971 56 426 0003</a>
+    </div>
+    <p class="hero-note">Pricing depends on your car and the service — send your car details on WhatsApp for an exact quote.</p>
+
+    <div class="strip">
+      <div><p class="big display">PPF</p><p class="small">PAINT PROTECTION</p></div>
+      <div><p class="big display">Ceramic</p><p class="small">COATING &amp; GLOSS</p></div>
+      <div><p class="big display">Detailing</p><p class="small">INTERIOR &amp; EXTERIOR</p></div>
+      <div><p class="big display">Tinting</p><p class="small">HEAT &amp; PRIVACY</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">OUR SERVICES</p>
+      <h2 class="display">Protection, finish and precision.</h2>
+      <p>Specialised services built around protection, appearance and the demands of UAE driving. Every quote is tailored to your car — ask on WhatsApp and we will advise on the right service for your vehicle.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <p class="num">01</p>
+        <h3>Paint Protection Film (PPF)</h3>
+        <p>Protect your vehicle from stone chips, scratches, road debris and harsh UAE conditions with professionally installed clear paint protection film.</p>
+        <a class="quote" href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20paint%20protection%20film%20(PPF)." target="_blank" rel="noopener">Quote on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="card">
+        <p class="num">02</p>
+        <h3>Ceramic Coating</h3>
+        <p>Deep gloss, easier maintenance and durable surface protection for luxury and daily-driven vehicles.</p>
+        <a class="quote" href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20ceramic%20coating." target="_blank" rel="noopener">Quote on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="card">
+        <p class="num">03</p>
+        <h3>Car Detailing</h3>
+        <p>Premium exterior and interior detailing focused on finish, cleanliness and long-term vehicle presentation.</p>
+        <a class="quote" href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20car%20detailing." target="_blank" rel="noopener">Quote on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="card">
+        <p class="num">04</p>
+        <h3>Car Window Tinting</h3>
+        <p>Professional automotive window tint installation for privacy, comfort and heat reduction in the UAE climate.</p>
+        <a class="quote" href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20car%20window%20tinting." target="_blank" rel="noopener">Quote on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="card">
+        <p class="num">05</p>
+        <h3>Brake Caliper Painting</h3>
+        <p>Precision brake caliper refinishing for a clean, distinctive performance look.</p>
+        <a class="quote" href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20brake%20caliper%20painting." target="_blank" rel="noopener">Quote on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="card">
+        <p class="num">06</p>
+        <h3>CNC Rim Refurbishment</h3>
+        <p>Restore curb-damaged and faded alloy wheels with precision CNC diamond-cut refurbishment.</p>
+        <a class="quote" href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20CNC%20rim%20refurbishment." target="_blank" rel="noopener">Quote on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="block sheen">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2 class="display">From message to finished car in three steps.</h2>
+    </div>
+    <div class="steps" style="margin-top:40px;">
+      <div class="step">
+        <p class="big display">1</p>
+        <h3>Send your car details</h3>
+        <p>Message us on WhatsApp with your car make and model and the service you want. Photos of the car help us quote accurately.</p>
+        <a href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20my%20car." target="_blank" rel="noopener">Message on WhatsApp &rarr;</a>
+      </div>
+      <div class="step">
+        <p class="big display">2</p>
+        <h3>Get your quote and book a slot</h3>
+        <p>We reply with a quote for your car and a time that suits you. Confirm on WhatsApp and your slot is booked — no account, no forms to chase.</p>
+      </div>
+      <div class="step">
+        <p class="big display">3</p>
+        <h3>Visit the Musaffah workshop</h3>
+        <p>Bring your car to our workshop in Musaffah, Abu Dhabi. Confirm availability before your visit, and we take care of the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY VELARIO ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">ABOUT VELARIO</p>
+      <h2 class="display">Where details make the difference.</h2>
+    </div>
+    <div class="why-grid" style="margin-top:40px;">
+      <div>
+        <p class="big display">Careful preparation</p>
+        <h3>Done the right way, first</h3>
+        <p>We focus on premium vehicle protection and appearance services with careful preparation, precise installation and a finish worthy of luxury vehicles.</p>
+      </div>
+      <div>
+        <p class="big display">Precision work</p>
+        <h3>Specialists, not generalists</h3>
+        <p>PPF, ceramic coating, tinting and CNC rim work are specialist jobs. Each one is handled by people who do that work every day.</p>
+      </div>
+      <div>
+        <p class="big display">Built for the UAE</p>
+        <h3>Protection that lasts here</h3>
+        <p>Stone chips, desert dust, heat and harsh sun — our services are chosen for the conditions your car actually faces on UAE roads.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING / ENQUIRY FORM ============ -->
+<section id="quote" class="block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="form-card">
+      <p class="eyebrow" style="text-align:center;">GET YOUR QUOTE</p>
+      <h2 class="display">Book in 30 seconds.</h2>
+      <p class="sub">Tell us about your car and the service you want. Your details open straight into WhatsApp — no account, no waiting for a callback.</p>
+
+      <form id="quoteForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="qName">Your name</label>
+            <input id="qName" name="name" type="text" required placeholder="e.g. Ahmed">
+          </div>
+          <div class="field">
+            <label for="qCar">Car make &amp; model</label>
+            <input id="qCar" name="car" type="text" required placeholder="e.g. Nissan Patrol">
+          </div>
+        </div>
+        <div class="field">
+          <label for="qService">Service</label>
+          <select id="qService" name="service" required>
+            <option value="Paint Protection Film (PPF)">Paint Protection Film (PPF)</option>
+            <option value="Ceramic Coating">Ceramic Coating</option>
+            <option value="Car Detailing">Car Detailing</option>
+            <option value="Car Window Tinting">Car Window Tinting</option>
+            <option value="Brake Caliper Painting">Brake Caliper Painting</option>
+            <option value="CNC Rim Refurbishment">CNC Rim Refurbishment</option>
+            <option value="Not sure yet — please advise">Not sure yet — please advise</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qMsg">Message <span class="opt">(optional)</span></label>
+          <textarea id="qMsg" name="message" rows="3" placeholder="e.g. Full PPF before next week, please."></textarea>
+        </div>
+        <button type="submit" class="btn btn-amber btn-lg">Send my enquiry on WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with your details pre-filled. No payment, no commitment.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">VELARIO AUTO CARE</p>
+        <p>Premium car protection in Musaffah, Abu Dhabi — PPF, ceramic coating, detailing, tinting and precision refinishing.</p>
+      </div>
+      <div>
+        <h3>CONTACT</h3>
+        <p><a href="tel:+971564260003">+971 56 426 0003</a></p>
+        <p><a class="under" href="https://wa.me/971564260003" target="_blank" rel="noopener">WhatsApp us</a></p>
+        <p><a class="under" href="mailto:Info@Velarioautocare.com">Info@Velarioautocare.com</a></p>
+        <p><a class="under" href="https://www.instagram.com/velario.uae" target="_blank" rel="noopener">Instagram @velario.uae</a></p>
+      </div>
+      <div>
+        <h3>WORKSHOP</h3>
+        <p>Musaffah, Abu Dhabi, UAE</p>
+        <p><a class="under" href="https://www.velarioautocare.com/locations/" target="_blank" rel="noopener">velarioautocare.com</a></p>
+        <p>Confirm availability before your visit. Quote on WhatsApp — pricing depends on your car and the service.</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; Velario Auto Care — Musaffah, Abu Dhabi.</p>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<div class="sticky-bar">
+  <a href="tel:+971564260003" class="btn btn-ghost"><span aria-hidden="true">&#9742;</span> Call Now</a>
+  <a href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20my%20car." target="_blank" rel="noopener" class="btn btn-amber">WhatsApp Now</a>
+</div>
+
+<!-- Floating WhatsApp (desktop) -->
+<a href="https://wa.me/971564260003?text=Hi%20Velario%20Auto%20Care%2C%20I%27d%20like%20a%20quote%20for%20my%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab btn-amber">
+  <span aria-hidden="true">&#9990;</span>
+</a>
+
+<script>
+  document.getElementById('quoteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('qName').value.trim();
+    var car = document.getElementById('qCar').value.trim();
+    var service = document.getElementById('qService').value;
+    var msg = document.getElementById('qMsg').value.trim();
+    var text = 'Hi Velario Auto Care, I would like a quote.%0A%0A'
+      + 'Name: ' + encodeURIComponent(name) + '%0A'
+      + 'Car: ' + encodeURIComponent(car) + '%0A'
+      + 'Service: ' + encodeURIComponent(service)
+      + (msg ? '%0A%0AMessage: ' + encodeURIComponent(msg) : '');
+    window.open('https://wa.me/971564260003?text=' + text, '_blank');
+  });
+</script>
+</body>
+</html>
