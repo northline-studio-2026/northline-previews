@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon Studio — Salon for Men &amp; Women, DHA Phase 5, Lahore</title>
+<style>
+  :root{--cream:#FAF6EF;--cream2:#F1E8DB;--ink:#1E1B18;--ink2:#4C463F;--gold:#A9853F;--gold2:#C9A86A;--line:#E2D5C2;--muted:#7C7268;--green:#1FA855}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.55;padding-bottom:78px}
+  body,input,select,textarea,button{font-family:Georgia,'Times New Roman',serif}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .sans{font-family:Arial,Helvetica,sans-serif}
+  /* top bar */
+  .topbar{background:var(--ink);color:var(--cream);padding:11px 0;font-size:13px;letter-spacing:.11em;text-transform:uppercase;font-family:Arial,Helvetica,sans-serif}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold2)}
+  .topbar .ig{color:var(--gold2);font-weight:700}
+  /* hero */
+  .hero{padding:54px 0 10px}
+  .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:start}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px;font-family:Arial,Helvetica,sans-serif}
+  h1{font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{font-size:18px;margin:20px 0 24px;max-width:520px}
+  .lede strong{color:var(--gold)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;font-size:15px;font-weight:700;padding:14px 22px;border-radius:4px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-line{border:2px solid var(--ink);color:var(--ink)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .chips{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;font-family:Arial,Helvetica,sans-serif}
+  .chips span{font-size:13px;font-weight:700;letter-spacing:.03em;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;color:var(--ink2)}
+  .follow-line{margin-top:24px;border-top:2px solid var(--ink);padding-top:16px;font-size:14px;font-family:Arial,Helvetica,sans-serif}
+  .follow-line b{font-size:20px}
+  /* hero visual — CSS only */
+  .hero-visual{position:relative;margin-top:30px;border-radius:8px;overflow:hidden;background:linear-gradient(155deg,#1E1B18 0%,#3A2F22 55%,#A9853F 100%);min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.45) 0%,rgba(201,168,106,0) 68%);top:-80px;left:-60px}
+  .hero-visual::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(250,246,239,.35);bottom:-70px;right:-60px}
+  .hero-visual .word{position:relative;font-style:italic;font-size:76px;line-height:.95;color:var(--cream);letter-spacing:-.01em}
+  .hero-visual .word span{display:block;font-size:18px;font-style:normal;font-family:Arial,Helvetica,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin-top:12px;color:var(--gold2)}
+  .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--cream);color:var(--ink);border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.35;font-family:Arial,Helvetica,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .hero-visual .seal b{font-size:22px;color:var(--gold);font-family:Georgia,serif}
+  .hero-visual .tag{position:relative;background:rgba(30,27,24,.85);color:var(--cream);font-size:13px;font-weight:600;padding:10px 14px;border-radius:4px;max-width:310px;line-height:1.45;margin-top:18px;font-family:Arial,Helvetica,sans-serif}
+  /* fix strip */
+  .fix{background:var(--ink);color:var(--cream);padding:48px 0;margin-top:54px}
+  .fix h2{font-size:30px;margin-bottom:6px}
+  .fix .sub{color:#EFE3CF;font-size:16px;margin-bottom:26px;max-width:660px}
+  .fix-row{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid #55483A}
+  .fix-row .num{font-size:26px;font-weight:700;color:var(--gold2)}
+  .fix-row h3{font-size:21px;margin-bottom:4px}
+  .fix-row p{color:#EFE3CF;font-size:15px}
+  /* services */
+  .serv{padding:56px 0}
+  .serv h2{font-size:30px;margin-bottom:6px}
+  .serv .sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:660px}
+  .serv-row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:baseline;padding:22px 0;border-top:2px solid var(--ink)}
+  .serv-row .num{font-size:15px;font-weight:700;color:var(--gold);font-family:Arial,Helvetica,sans-serif}
+  .serv-row h3{font-size:22px}
+  .serv-row p{font-size:15px;color:var(--muted);margin-top:2px}
+  .serv-row .price{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);white-space:nowrap;font-family:Arial,Helvetica,sans-serif;text-align:right}
+  .price-note{font-size:14px;color:var(--muted);margin-top:16px;font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+  .serv-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .serv-card{border-radius:8px;padding:26px 22px;color:var(--cream)}
+  .serv-card h3{font-size:22px;margin-bottom:6px}
+  .serv-card p{font-size:14px;opacity:.93;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+  .serv-card.c1{background:linear-gradient(135deg,#A9853F,#6E5626)}
+  .serv-card.c2{background:linear-gradient(135deg,#3A2F22,#1E1B18)}
+  /* booking band */
+  .book-band{background:var(--gold);color:#FFF8EC;padding:52px 0}
+  .book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+  .book-band h2{font-size:32px;line-height:1.12;margin-bottom:12px}
+  .book-band p{font-size:16px;margin-bottom:18px;font-family:Arial,Helvetica,sans-serif}
+  .book-band .steps{font-size:14px;line-height:1.9;font-family:Arial,Helvetica,sans-serif}
+  .book-band .steps b{color:var(--ink)}
+  .book-band .steps span+span::before{content:"\00a0\00b7\00a0"}
+  .book-card{background:var(--cream);color:var(--ink);border-radius:8px;padding:26px}
+  .book-card h3{font-size:22px;margin-bottom:8px}
+  .book-card p{font-size:14px;color:var(--muted);margin-bottom:14px;font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+  .btn-light{background:#FFF8EC;color:var(--ink)}
+  /* instagram */
+  .insta{padding:52px 0}
+  .insta .big{font-size:44px;font-weight:700;line-height:1.1}
+  .insta .big span{color:var(--gold)}
+  .insta p{font-size:16px;color:var(--muted);max-width:560px;margin-top:10px}
+  .insta a{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold2);font-family:Arial,Helvetica,sans-serif}
+  /* booking form */
+  .book{padding:0 0 56px}
+  .book .card{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:30px 26px;max-width:640px}
+  .book h2{font-size:28px;margin-bottom:6px}
+  .book .sub{font-size:15px;color:var(--muted);margin-bottom:22px;font-family:Arial,Helvetica,sans-serif}
+  .book label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:14px 0 6px;font-family:Arial,Helvetica,sans-serif}
+  .book input,.book select,.book textarea{width:100%;font-family:Arial,Helvetica,sans-serif;font-size:15px;padding:12px 14px;border:1.5px solid #DCC9A8;border-radius:4px;background:var(--cream);color:var(--ink)}
+  .book input:focus,.book select:focus,.book textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .book .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .book .fine{font-size:13px;color:var(--muted);margin-top:14px;font-family:Arial,Helvetica,sans-serif}
+  .book .preview{font-size:13px;color:var(--muted);margin-top:14px;font-family:Arial,Helvetica,sans-serif;word-break:break-all;background:var(--cream2);border:1px solid var(--line);border-radius:4px;padding:10px 12px;display:none}
+  /* footer */
+  footer{background:var(--ink);color:var(--cream);padding:40px 0 28px}
+  footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  footer h3{font-size:22px;margin-bottom:10px}
+  footer p,footer a{font-size:14px;line-height:1.8;color:#EFE3CF;text-decoration:none;font-family:Arial,Helvetica,sans-serif}
+  footer a{border-bottom:1px solid var(--gold2)}
+  footer .note{grid-column:1/-1;border-top:1px solid #55483A;padding-top:16px;font-size:12px;color:#C4B49A}
+  /* sticky bottom bar */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(30,27,24,.97);box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .stickybar .wrap{display:flex;gap:12px;padding:12px 22px}
+  .stickybar a{flex:1;text-align:center;font-size:15px;font-weight:700;padding:13px 10px;border-radius:4px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}
+  .stickybar .wa{background:#25D366;color:#fff}
+  .stickybar .call{background:var(--cream);color:var(--ink)}
+  @media(max-width:720px){
+    h1{font-size:38px}
+    .hero .wrap,.book-band .wrap{grid-template-columns:1fr}
+    .hero-visual{margin-top:8px;min-height:320px}
+    .hero-visual .word{font-size:56px}
+    .hero-visual .seal{width:88px;height:88px}
+    .book-band .steps{line-height:2.1}
+    .book-band .steps span{display:block}
+    .book-band .steps span+span::before{content:""}
+    .serv-cards{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr}
+    .serv-row{grid-template-columns:40px 1fr;grid-template-rows:auto auto}
+    .serv-row .price{grid-column:2;text-align:left}
+    .insta .big{font-size:34px}
+    .book .row2{grid-template-columns:1fr}
+    .stickybar a{font-size:14px;white-space:nowrap;padding:13px 6px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span>Salon Studio · DHA Phase 5, Lahore</span>
+    <span><span class="ig">38K followers</span> on Instagram</span>
+    <span><a href="https://www.instagram.com/salonstudio5" target="_blank" rel="noopener">@salonstudio5</a></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Salon for Men &amp; Women · Lahore</p>
+      <h1>Great hair, <em>booked in a tap.</em></h1>
+      <p class="lede">Salon Studio in DHA Phase 5, Lahore — <strong>38K followers on Instagram</strong>, and a recent post with 1.2K+ likes. But there is no website at all: every booking starts with a WhatsApp message or a phone call, and there is nowhere to see services or book a slot. This is what a proper page looks like.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://wa.me/923264796290" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn btn-line" href="#book">Instant booking</a>
+      </div>
+      <div class="chips">
+        <span>Hair</span>
+        <span>Grooming</span>
+        <span>Bridal</span>
+      </div>
+      <p class="follow-line"><b>38K</b> followers on Instagram &mdash; DHA Phase 5, Lahore · WhatsApp <a href="https://wa.me/923264796290" target="_blank" rel="noopener">+92 326 4796290</a></p>
+    </div>
+    <div class="hero-visual">
+      <div class="seal"><b>38K</b>on Instagram</div>
+      <div class="word">Salon<span>Studio · Lahore</span></div>
+      <div class="tag">Salon for men &amp; women — DHA Phase 5, Lahore · Hair, grooming &amp; bridal</div>
+    </div>
+  </div>
+</section>
+
+<section class="fix">
+  <div class="wrap">
+    <h2>What a proper website fixes</h2>
+    <p class="sub">Today there is no website — only an Instagram page. Every booking means messaging on WhatsApp and waiting. Three things a real page adds:</p>
+    <div class="fix-row">
+      <div class="num">01</div>
+      <div><h3>See the services first</h3><p>Hair, grooming and bridal — laid out clearly, so clients know what the salon does before they message.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">02</div>
+      <div><h3>Pick your day &amp; time</h3><p>Choose the day and time that suit you, instead of starting every booking with a message and a wait.</p></div>
+    </div>
+    <div class="fix-row">
+      <div class="num">03</div>
+      <div><h3>Send it on WhatsApp</h3><p>Your request goes straight to the salon on WhatsApp — no account, no form sitting in an inbox.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="sub">Hair, grooming and bridal services at Salon Studio, DHA Phase 5, Lahore. Prices are confirmed on WhatsApp — ask for the price of the service you choose before you book.</p>
+    <div class="serv-row">
+      <div class="num">01</div>
+      <div><h3>Haircut &amp; styling</h3><p>Cuts and styling for men and women — ask on WhatsApp for details and availability.</p></div>
+      <div class="price">Prices on<br>WhatsApp</div>
+    </div>
+    <div class="serv-row">
+      <div class="num">02</div>
+      <div><h3>Grooming</h3><p>Beard care, grooming and finishing for men — ask on WhatsApp for details and availability.</p></div>
+      <div class="price">Prices on<br>WhatsApp</div>
+    </div>
+    <div class="serv-row">
+      <div class="num">03</div>
+      <div><h3>Hair colour &amp; care</h3><p>Colour, treatments and hair care — ask on WhatsApp for details and availability.</p></div>
+      <div class="price">Prices on<br>WhatsApp</div>
+    </div>
+    <div class="serv-row">
+      <div class="num">04</div>
+      <div><h3>Bridal &amp; party makeup</h3><p>Bridal and party looks — ask on WhatsApp for details, availability and advance booking.</p></div>
+      <div class="price">Prices on<br>WhatsApp</div>
+    </div>
+    <p class="price-note">No prices are published — the exact price depends on the service you choose, so confirm it on WhatsApp before you book.</p>
+    <div class="serv-cards">
+      <div class="serv-card c1">
+        <h3>38K followers on Instagram</h3>
+        <p>The audience Salon Studio already has — with no website at all, and every booking starting on WhatsApp.</p>
+      </div>
+      <div class="serv-card c2">
+        <h3>For men &amp; women</h3>
+        <p>One salon, DHA Phase 5, Lahore — hair, grooming and bridal under one roof.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-band">
+  <div class="wrap">
+    <div>
+      <h2>Book in a tap, not a message thread.</h2>
+      <p>Today there is no online booking at all. With instant booking it works like this:</p>
+      <p class="steps"><span><b>1.</b> Pick a service</span><span><b>2.</b> Pick a day &amp; time</span><span><b>3.</b> Send it on WhatsApp</span></p>
+      <a class="btn btn-light" href="#book">Book now</a>
+    </div>
+    <div class="book-card">
+      <h3>Visit the salon</h3>
+      <p>Salon Studio<br>DHA Phase 5, Lahore, Pakistan</p>
+      <p>WhatsApp: <a href="https://wa.me/923264796290" target="_blank" rel="noopener">+92 326 4796290</a><br>
+      Instagram: <a href="https://www.instagram.com/salonstudio5" target="_blank" rel="noopener">@salonstudio5</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="insta">
+  <div class="wrap">
+    <p class="big"><span>38K</span> followers on Instagram</p>
+    <p>That&rsquo;s the audience Salon Studio already has — with no website at all, and every booking starting in a WhatsApp chat. Imagine what a page that actually lets clients book could do.</p>
+    <p style="margin-top:14px"><a href="https://www.instagram.com/salonstudio5" target="_blank" rel="noopener">Follow @salonstudio5 on Instagram &rarr;</a></p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="card">
+      <h2>Instant booking</h2>
+      <p class="sub">Pick a service, a day and a time — it opens WhatsApp with your request ready to send to +92 326 4796290. No account, no waiting for a reply to start.</p>
+      <form id="bookForm">
+        <label for="bservice">Service</label>
+        <select id="bservice" required>
+          <option value="" selected>Choose a service</option>
+          <option>Haircut &amp; styling</option>
+          <option>Grooming</option>
+          <option>Hair colour &amp; care</option>
+          <option>Bridal &amp; party makeup</option>
+          <option>Not sure yet — please advise</option>
+        </select>
+        <div class="row2">
+          <div>
+            <label for="bday">Preferred day</label>
+            <input id="bday" type="date" required>
+          </div>
+          <div>
+            <label for="btime">Preferred time</label>
+            <select id="btime" required>
+              <option value="" selected>Choose a time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+        <label for="bname">Your name</label>
+        <input id="bname" type="text" placeholder="Your name" required>
+        <label for="bmsg">Message (optional)</label>
+        <textarea id="bmsg" rows="3" placeholder="Anything the salon should know? e.g. bridal date, hair type"></textarea>
+        <div style="margin-top:20px"><button class="btn btn-gold" type="submit" style="border:none;cursor:pointer;width:100%">Send booking on WhatsApp</button></div>
+      </form>
+      <p class="preview" id="linkPreview"></p>
+      <p class="fine">This opens WhatsApp with your booking request ready to send to +92 326 4796290. Nothing is stored anywhere. Prices are confirmed on WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Salon Studio</h3>
+      <p>Salon for men &amp; women<br>DHA Phase 5, Lahore, Pakistan</p>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>WhatsApp: <a href="https://wa.me/923264796290" target="_blank" rel="noopener">+92 326 4796290</a><br>
+      Instagram: <a href="https://www.instagram.com/salonstudio5" target="_blank" rel="noopener">@salonstudio5</a></p>
+    </div>
+    <p class="note">Preview concept for Salon Studio, DHA Phase 5, Lahore — built by Northline Studio. No website exists for this business yet; services and prices are confirmed on WhatsApp.</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="wrap">
+    <a class="wa" href="https://wa.me/923264796290" target="_blank" rel="noopener">WhatsApp Now</a>
+    <a class="call" href="tel:+923264796290">Call +92 326 4796290</a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var service = document.getElementById('bservice').value;
+    var day = document.getElementById('bday').value;
+    var time = document.getElementById('btime').value;
+    var name = document.getElementById('bname').value.trim();
+    var msg = document.getElementById('bmsg').value.trim();
+    var text = "Hi Salon Studio! I'd like to book an appointment.\nService: " + service + "\nPreferred day: " + day + "\nPreferred time: " + time + "\nName: " + name;
+    if (msg) { text += "\nMessage: " + msg; }
+    var url = 'https://wa.me/923264796290?text=' + encodeURIComponent(text);
+    var prev = document.getElementById('linkPreview');
+    prev.style.display = 'block';
+    prev.textContent = 'Opening WhatsApp: ' + url;
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
