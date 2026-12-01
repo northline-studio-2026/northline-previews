@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteFleet Car Rental — Luxury Car Rental in Dubai | Rolls-Royce, Urus, G 63</title>
+<meta name="description" content="EliteFleet Car Rental, Dubai. 12 hand-picked luxury cars — Rolls-Royce Cullinan, Lamborghini Urus, Mercedes-AMG G 63, Ferrari Roma Spider and more. Daily, weekly and monthly hire. Enquire on WhatsApp and get your confirmed rate before you book.">
+<style>
+  :root{
+    --ink:#141310; --ink2:#1d1b17; --ivory:#f4efe6; --paper:#fbf8f1; --stone:#e7dfd0;
+    --brass:#b9975b; --brass-d:#9a7d43; --muted:#6f675a; --line:#ddd3bf; --green:#1faa55;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--ink);color:var(--ivory)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+  .brand{font-family:Georgia,serif;font-size:22px;letter-spacing:.14em;font-weight:700;text-decoration:none}
+  .brand span{color:var(--brass)}
+  .topnav{display:flex;gap:22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .topnav a{text-decoration:none;opacity:.85}
+  .topnav a:hover{opacity:1;color:var(--brass)}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;font-size:15px;border:2px solid transparent;cursor:pointer;text-align:center}
+  .btn-wa{background:var(--green);color:#fff}
+  .btn-wa:hover{background:#178a45}
+  .btn-gold{background:var(--brass);color:#171410}
+  .btn-gold:hover{background:#c9ab6e}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+  .btn-sm{padding:9px 16px;font-size:13px}
+  /* ---------- hero (asymmetric, editorial) ---------- */
+  .hero{background:var(--ink);color:var(--ivory);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.55fr .85fr;gap:0;padding-top:0;padding-bottom:0}
+  .hero-left{padding:64px 48px 64px 0;border-right:1px solid #2c2a25}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:700}
+  .hero h1{font-family:Georgia,serif;font-size:clamp(44px,6.2vw,84px);line-height:1.02;font-weight:700;margin:18px 0 20px;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--brass)}
+  .hero p.lede{font-size:18px;line-height:1.6;color:#d8d2c4;max-width:560px}
+  .hero p.lede strong{color:var(--ivory)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-note{margin-top:22px;font-size:13px;color:#a49c8b}
+  .hero-note a{color:var(--brass)}
+  .hero-right{padding:56px 0 56px 44px;display:flex;flex-direction:column;justify-content:center;gap:0}
+  .hero-stat{padding:20px 0;border-bottom:1px solid #2c2a25}
+  .hero-stat:first-child{padding-top:0}
+  .hero-stat:last-child{border-bottom:0;padding-bottom:0}
+  .hero-stat .num{font-family:Georgia,serif;font-size:40px;line-height:1;color:var(--ivory)}
+  .hero-stat .num span{color:var(--brass)}
+  .hero-stat .lbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a49c8b;margin-top:6px}
+  /* name strip */
+  .strip{background:var(--brass);color:#171410;overflow:hidden;white-space:nowrap;padding:11px 0;font-family:Georgia,serif;font-size:15px;letter-spacing:.06em}
+  .strip span{padding:0 14px}
+  /* ---------- rates band (the fix) ---------- */
+  .rates{background:var(--ivory);border-bottom:1px solid var(--line)}
+  .rates .wrap{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding-top:44px;padding-bottom:44px;align-items:start}
+  .rates h2{font-family:Georgia,serif;font-size:30px;line-height:1.15}
+  .rates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .rate-cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .rate-cell h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .rate-cell p{font-size:15px}
+  .rate-cell p b{font-family:Georgia,serif;font-size:19px}
+  .rates-foot{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+  /* ---------- fleet ---------- */
+  .fleet{padding:64px 0 72px}
+  .fleet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+  .fleet-head h2{font-family:Georgia,serif;font-size:clamp(32px,4vw,46px);line-height:1.05}
+  .fleet-head p{color:var(--muted);max-width:520px;margin-top:10px}
+  .count{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .filters{position:sticky;top:0;z-index:20;background:var(--paper);padding:18px 0 14px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .filter-row + .filter-row{margin-top:10px}
+  .filter-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+  .pill{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  .pill:hover{border-color:var(--brass-d);color:var(--brass-d)}
+  .pill.active{background:var(--ink);color:var(--ivory)}
+  .pill.period.active{background:var(--brass);border-color:var(--brass);color:#171410}
+  .period-note{font-size:13px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+  .card:hover{box-shadow:0 14px 34px rgba(20,19,16,.14)}
+  .card.hidden{display:none}
+  .car-art{background:var(--ink);padding:26px 18px 8px;position:relative}
+  .car-art svg{width:100%;height:auto;display:block}
+  .tag{position:absolute;top:14px;left:14px;background:var(--brass);color:#171410;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .save{position:absolute;top:14px;right:14px;background:rgba(244,239,230,.14);color:var(--ivory);border:1px solid rgba(244,239,230,.35);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+  .card-body .make{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card-body h3{font-family:Georgia,serif;font-size:26px;line-height:1.1;margin:4px 0 8px}
+  .card-body .spec{font-size:14px;color:#4c463c;min-height:44px}
+  .rate-rows{margin:16px 0;border-top:1px solid var(--line)}
+  .rate-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px;border-radius:6px}
+  .rate-row .per{color:var(--muted)}
+  .rate-row .val{font-weight:700}
+  .rate-row.on{background:#f3ead3;outline:1px solid var(--brass)}
+  .rate-row.on .val{color:var(--brass-d)}
+  .long-hire{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .card .btn-wa{margin-top:auto;width:100%}
+  .no-results{display:none;text-align:center;padding:48px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+  .no-results.show{display:block}
+  /* ---------- how it works ---------- */
+  .how{background:var(--ink);color:var(--ivory);padding:68px 0}
+  .how h2{font-family:Georgia,serif;font-size:clamp(32px,4vw,46px);line-height:1.05}
+  .how .sub{color:#b7ae9c;margin-top:10px;max-width:560px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .step{border:1px solid #33302a;border-radius:16px;padding:28px 24px;background:var(--ink2)}
+  .step .n{font-family:Georgia,serif;font-size:52px;color:var(--brass);line-height:1}
+  .step h3{font-family:Georgia,serif;font-size:23px;margin:14px 0 8px}
+  .step p{color:#cfc8b8;font-size:15px}
+  .step p a{color:var(--brass)}
+  /* ---------- enquiry ---------- */
+  .enquiry{padding:68px 0}
+  .enquiry .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .enquiry h2{font-family:Georgia,serif;font-size:clamp(32px,4vw,44px);line-height:1.08}
+  .enquiry .lede{color:var(--muted);margin-top:12px;max-width:420px}
+  .enquiry ul{list-style:none;margin-top:24px}
+  .enquiry ul li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+  .enquiry ul li::before{content:"✓";position:absolute;left:2px;top:11px;color:var(--brass-d);font-weight:800}
+  .enquiry ul li:last-child{border-bottom:0}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+  .form-card h3{font-family:Georgia,serif;font-size:22px;margin-bottom:4px}
+  .form-card>p{font-size:14px;color:var(--muted);margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;background:var(--paper);color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass);border-color:var(--brass)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-card .btn-wa{width:100%;padding:14px;font-size:16px}
+  .fine{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+  .form-result{display:none;margin-top:16px;background:#eef7f0;border:1px solid #bfe3c9;border-radius:12px;padding:16px;font-size:14px}
+  .form-result.show{display:block}
+  .form-result a{color:#146c37;font-weight:700;word-break:break-all}
+  /* ---------- visit ---------- */
+  .visit{background:var(--ivory);border-top:1px solid var(--line);padding:56px 0}
+  .visit .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .visit h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .visit p,.visit a{font-size:15px;text-decoration:none}
+  .visit a:hover{color:var(--brass-d);text-decoration:underline}
+  .visit .big{font-family:Georgia,serif;font-size:20px;line-height:1.3}
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#a49c8b;padding:36px 0 28px;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--ivory);text-decoration:none}
+  footer a:hover{color:var(--brass)}
+  .foot-brand{font-family:Georgia,serif;font-size:20px;letter-spacing:.14em;color:var(--ivory);font-weight:700}
+  .foot-brand span{color:var(--brass)}
+  /* floating wa */
+  .float-wa{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3);font-size:26px}
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-left{padding:48px 0;border-right:0;border-bottom:1px solid #2c2a25}
+    .hero-right{padding:32px 0 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .hero-stat{padding:0;border-bottom:0}
+    .hero-stat .num{font-size:30px}
+    .rates .wrap{grid-template-columns:1fr;gap:24px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .enquiry .wrap{grid-template-columns:1fr;gap:32px}
+    .visit .wrap{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:600px){
+    .topnav{display:none}
+    .topbar .wrap{gap:10px;padding-left:16px;padding-right:16px}
+    .brand{font-size:18px}
+    .topbar .btn-sm{white-space:nowrap;padding:9px 10px;font-size:12px}
+    .hero-left{padding:40px 0 36px}
+    .hero p.lede{font-size:16px}
+    .hero-right{grid-template-columns:1fr 1fr;gap:16px}
+    .hero-stat .num{font-size:26px}
+    .rates-grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .visit .wrap{grid-template-columns:1fr}
+    .period-note{margin-left:0;width:100%}
+    .float-wa{width:52px;height:52px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">ELITE<span>FLEET</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#fleet">The Collection</a>
+      <a href="#rates">Rates</a>
+      <a href="#how">How It Works</a>
+      <a href="#enquire">Enquire</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20renting%20a%20car%20in%20Dubai." target="_blank" rel="noopener">WhatsApp +971 58 521 0105</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-left">
+      <p class="eyebrow">Luxury Car Rental · Dubai</p>
+      <h1>Drive beyond<br><em>ordinary.</em></h1>
+      <p class="lede">Twelve hand-picked luxury cars in our own Dubai showroom — Rolls-Royce, Lamborghini, Ferrari, Mercedes-AMG and more. <strong>Pick a car, send your dates on WhatsApp, and get your confirmed rate before anything is booked.</strong></p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#fleet">Explore the collection ↓</a>
+        <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20renting%20a%20car%20in%20Dubai." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
+      <p class="hero-note">No online payment, no guesswork — your rate is confirmed by our team on WhatsApp first. · Instagram <a href="https://www.instagram.com/elitefleetcar" target="_blank" rel="noopener">@elitefleetcar</a></p>
+    </div>
+    <aside class="hero-right" aria-label="At a glance">
+      <div class="hero-stat">
+        <div class="num">12 <span>cars</span></div>
+        <div class="lbl">Hand-picked fleet, one showroom</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">Daily <span>·</span> Weekly <span>·</span> Monthly</div>
+        <div class="lbl">Hire for a day, a week or a month</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">7 <span>days a week</span></div>
+        <div class="lbl">Open every day — enquire any time</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- name strip -->
+<div class="strip" aria-hidden="true">
+  <span>Rolls-Royce Cullinan</span>·<span>Lamborghini Urus</span>·<span>Mercedes-AMG G 63</span>·<span>Range Rover</span>·<span>Cadillac Escalade</span>·<span>GMC Yukon</span>·<span>Jetour T2</span>·<span>Land Rover Defender</span>·<span>Ferrari Roma Spider</span>·<span>BMW M4 Convertible</span>·<span>Audi RS 3 Sportback</span>·<span>Mercedes-Benz V-Class VIP</span>·
+</div>
+
+<!-- ============ RATES — THE FIX ============ -->
+<section class="rates" id="rates">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Rates, made clear</p>
+      <h2 class="serif">Every car. Every hire length. One message to confirm your rate.</h2>
+    </div>
+    <div class="rates-grid">
+      <div class="rate-cell">
+        <h3>Daily</h3>
+        <p><b>Price on request</b><br>Ask on WhatsApp — confirmed for your exact dates.</p>
+      </div>
+      <div class="rate-cell">
+        <h3>Weekly</h3>
+        <p><b>Price on request</b><br>Rent 7+ days and save — ask for your weekly rate.</p>
+      </div>
+      <div class="rate-cell">
+        <h3>Monthly</h3>
+        <p><b>Price on request</b><br>Best value for longer stays — ask for your monthly rate.</p>
+      </div>
+      <p class="rates-foot">Rates depend on the car, your dates and availability, so we confirm the exact rate with you on WhatsApp before anything is booked. No payment is taken through this website — your booking is confirmed only when our team replies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLEET ============ -->
+<section class="fleet" id="fleet">
+  <div class="wrap">
+    <div class="fleet-head">
+      <div>
+        <p class="eyebrow">The Collection</p>
+        <h2>See all 12 cars.</h2>
+        <p>Filter by type, pick your hire length, and enquire on WhatsApp — your message already names the car, so there is nothing to retype.</p>
+      </div>
+      <p class="count" id="fleetCount">Showing 12 of 12 cars</p>
+    </div>
+
+    <div class="filters">
+      <div class="filter-row" role="group" aria-label="Filter by car type">
+        <span class="filter-label">Type</span>
+        <button class="pill active" data-type="all" type="button">All 12</button>
+        <button class="pill" data-type="luxury-suv" type="button">Luxury SUV</button>
+        <button class="pill" data-type="super-suv" type="button">Super SUV</button>
+        <button class="pill" data-type="offroad" type="button">Off-Road SUV</button>
+        <button class="pill" data-type="convertible" type="button">Convertible</button>
+        <button class="pill" data-type="performance" type="button">Performance</button>
+        <button class="pill" data-type="vip-van" type="button">VIP Van</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Hire length">
+        <span class="filter-label">Hire length</span>
+        <button class="pill period active" data-period="daily" type="button">Daily</button>
+        <button class="pill period" data-period="weekly" type="button">Weekly</button>
+        <button class="pill period" data-period="monthly" type="button">Monthly</button>
+        <span class="period-note" id="periodNote">Showing daily rates — all prices on request, confirmed on WhatsApp.</span>
+      </div>
+    </div>
+
+    <div class="grid" id="fleetGrid">
+
+      <!-- 1 Cullinan -->
+      <article class="card" data-type="luxury-suv">
+        <div class="car-art">
+          <span class="tag">Luxury SUV</span><span class="save">Flagship</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Rolls-Royce Cullinan silhouette"><path d="M18 78 L30 62 Q48 52 78 50 L118 48 Q150 30 196 30 L248 32 Q282 36 296 52 L302 78 L296 84 L268 84 A20 20 0 0 0 228 84 L118 84 A20 20 0 0 0 78 84 L34 84 Q18 84 18 78 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="98" cy="84" r="17" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="248" cy="84" r="17" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M120 50 L150 34 L194 34 L196 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M206 34 L244 36 L262 50 L206 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Rolls-Royce</p>
+          <h3>Cullinan</h3>
+          <p class="spec">6.75 L twin-turbo V12, all-wheel drive, coach doors, starlight headliner.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Rolls-Royce%20Cullinan.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 2 Urus -->
+      <article class="card" data-type="super-suv">
+        <div class="car-art">
+          <span class="tag">Super SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Lamborghini Urus silhouette"><path d="M16 80 L34 64 Q60 56 96 52 L138 46 Q168 28 210 28 L252 30 Q286 38 300 58 L304 80 L292 84 L264 84 A19 19 0 0 0 226 84 L120 84 A19 19 0 0 0 82 84 L30 84 Q16 84 16 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="101" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="245" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M142 48 L172 32 L206 32 L210 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Lamborghini</p>
+          <h3>Urus</h3>
+          <p class="spec">4.0 L twin-turbo V8, all-wheel drive, five seats.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Lamborghini%20Urus.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 3 G 63 -->
+      <article class="card" data-type="luxury-suv">
+        <div class="car-art">
+          <span class="tag">Luxury SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Mercedes-AMG G 63 silhouette"><path d="M20 80 L26 56 Q28 48 40 48 L88 48 Q104 32 140 30 L232 30 Q252 30 262 44 L296 52 L300 80 L288 84 L262 84 A19 19 0 0 0 224 84 L120 84 A19 19 0 0 0 82 84 L34 84 Q20 84 20 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="101" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="243" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M96 48 L118 34 L146 34 L150 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M160 34 L226 34 L232 48 L160 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Mercedes-AMG</p>
+          <h3>G 63</h3>
+          <p class="spec">4.0 L twin-turbo V8, all-wheel drive, five seats.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Mercedes-AMG%20G%2063.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 4 Range Rover -->
+      <article class="card" data-type="luxury-suv">
+        <div class="car-art">
+          <span class="tag">Luxury SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Land Rover Range Rover silhouette"><path d="M18 78 L30 62 Q50 52 82 50 L124 48 Q154 30 198 30 L246 32 Q282 36 296 52 L302 78 L294 84 L266 84 A20 20 0 0 0 226 84 L118 84 A20 20 0 0 0 78 84 L34 84 Q18 84 18 78 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="98" cy="84" r="17" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="246" cy="84" r="17" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M126 50 L156 34 L196 34 L198 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M208 34 L242 36 L260 50 L208 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Land Rover</p>
+          <h3>Range Rover</h3>
+          <p class="spec">All-wheel drive, air suspension, tan leather interior.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Land%20Rover%20Range%20Rover.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 5 Escalade -->
+      <article class="card" data-type="luxury-suv">
+        <div class="car-art">
+          <span class="tag">Full-size luxury SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Cadillac Escalade silhouette"><path d="M16 80 L28 58 Q46 50 80 48 L126 46 Q156 28 200 28 L248 30 Q284 36 298 54 L302 80 L292 84 L264 84 A19 19 0 0 0 226 84 L116 84 A19 19 0 0 0 78 84 L30 84 Q16 84 16 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="97" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="245" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M128 48 L158 32 L198 32 L200 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M210 32 L244 34 L262 48 L210 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Cadillac</p>
+          <h3>Escalade</h3>
+          <p class="spec">6.2 L V8, three rows of seats, quilted leather interior.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Cadillac%20Escalade.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 6 Yukon -->
+      <article class="card" data-type="luxury-suv">
+        <div class="car-art">
+          <span class="tag">Full-size luxury SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="GMC Yukon silhouette"><path d="M16 80 L28 58 Q46 50 80 48 L126 46 Q156 28 200 28 L248 30 Q284 36 298 54 L302 80 L292 84 L264 84 A19 19 0 0 0 226 84 L116 84 A19 19 0 0 0 78 84 L30 84 Q16 84 16 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="97" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="245" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M128 48 L158 32 L198 32 L200 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M210 32 L244 34 L262 48 L210 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">GMC</p>
+          <h3>Yukon</h3>
+          <p class="spec">V8, three rows of seats, panoramic sunroof.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20GMC%20Yukon.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 7 Jetour T2 -->
+      <article class="card" data-type="offroad">
+        <div class="car-art">
+          <span class="tag">Off-road SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Jetour T2 silhouette"><path d="M20 80 L26 56 Q28 48 40 48 L88 48 Q104 32 140 30 L232 30 Q252 30 262 44 L296 52 L300 80 L288 84 L262 84 A19 19 0 0 0 224 84 L120 84 A19 19 0 0 0 82 84 L34 84 Q20 84 20 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="101" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="243" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M96 48 L118 34 L146 34 L150 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M160 34 L226 34 L232 48 L160 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Jetour</p>
+          <h3>T2</h3>
+          <p class="spec">2.0 L turbo, four-wheel drive, green leather interior.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Jetour%20T2.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 8 Defender -->
+      <article class="card" data-type="offroad">
+        <div class="car-art">
+          <span class="tag">Off-road SUV</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Land Rover Defender silhouette"><path d="M20 80 L26 56 Q28 48 40 48 L88 48 Q104 32 140 30 L232 30 Q252 30 262 44 L296 52 L300 80 L288 84 L262 84 A19 19 0 0 0 224 84 L120 84 A19 19 0 0 0 82 84 L34 84 Q20 84 20 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="101" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="243" cy="84" r="16" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M96 48 L118 34 L146 34 L150 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M160 34 L226 34 L232 48 L160 48" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Land Rover</p>
+          <h3>Defender</h3>
+          <p class="spec">Permanent four-wheel drive, light leather interior, side-opening tailgate.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Land%20Rover%20Defender.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 9 Roma Spider -->
+      <article class="card" data-type="convertible">
+        <div class="car-art">
+          <span class="tag">Convertible grand tourer</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Ferrari Roma Spider silhouette"><path d="M14 80 L36 66 Q62 58 98 54 L140 50 Q168 30 206 30 L246 32 Q282 38 298 56 L304 78 L292 84 L264 84 A18 18 0 0 0 228 84 L118 84 A18 18 0 0 0 82 84 L28 84 Q14 84 14 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="100" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="246" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M144 50 L172 34 L204 34 L208 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Ferrari</p>
+          <h3>Roma Spider</h3>
+          <p class="spec">3.9 L twin-turbo V8, soft-top roof, 2+2 seats.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Ferrari%20Roma%20Spider.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 10 M4 Convertible -->
+      <article class="card" data-type="convertible">
+        <div class="car-art">
+          <span class="tag">Performance convertible</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="BMW M4 Convertible silhouette"><path d="M14 80 L36 66 Q62 58 98 54 L140 50 Q168 30 206 30 L246 32 Q282 38 298 56 L304 78 L292 84 L264 84 A18 18 0 0 0 228 84 L118 84 A18 18 0 0 0 82 84 L28 84 Q14 84 14 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="100" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="246" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M144 50 L172 34 L204 34 L208 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">BMW</p>
+          <h3>M4 Convertible</h3>
+          <p class="spec">3.0 L twin-turbo inline-six, soft-top roof, four seats.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20BMW%20M4%20Convertible.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 11 RS 3 Sportback -->
+      <article class="card" data-type="performance">
+        <div class="car-art">
+          <span class="tag">Performance hatchback</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Audi RS 3 Sportback silhouette"><path d="M16 80 L34 66 Q58 58 94 54 L132 50 Q160 32 200 32 L240 34 Q278 40 294 56 L300 78 L290 84 L262 84 A18 18 0 0 0 226 84 L118 84 A18 18 0 0 0 82 84 L30 84 Q16 84 16 80 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="100" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="244" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M136 50 L164 36 L198 36 L202 50" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Audi</p>
+          <h3>RS 3 Sportback</h3>
+          <p class="spec">2.5 L turbo five-cylinder, quattro all-wheel drive, five seats.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Audi%20RS%203%20Sportback.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- 12 V-Class VIP -->
+      <article class="card" data-type="vip-van">
+        <div class="car-art">
+          <span class="tag">VIP van</span>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Mercedes-Benz V-Class VIP silhouette"><path d="M18 82 L24 54 Q26 44 40 44 L92 44 Q110 28 148 26 L240 26 Q262 26 272 40 L298 52 L302 80 L290 84 L262 84 A18 18 0 0 0 226 84 L118 84 A18 18 0 0 0 82 84 L32 84 Q18 84 18 82 Z" fill="none" stroke="#b9975b" stroke-width="3"/><circle cx="100" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><circle cx="244" cy="84" r="15" fill="none" stroke="#f4efe6" stroke-width="3"/><path d="M100 44 L124 30 L150 30 L154 44" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/><path d="M164 30 L236 30 L240 44 L164 44" fill="none" stroke="#f4efe6" stroke-width="2" opacity=".7"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="make">Mercedes-Benz</p>
+          <h3>V-Class VIP</h3>
+          <p class="spec">Lounge seating, starlight roof, rear-cabin screen.</p>
+          <div class="rate-rows">
+            <div class="rate-row on" data-rate="daily"><span class="per">Daily</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="weekly"><span class="per">Weekly</span><span class="val">On request</span></div>
+            <div class="rate-row" data-rate="monthly"><span class="per">Monthly</span><span class="val">On request</span></div>
+          </div>
+          <p class="long-hire">Rent 7+ days and save.</p>
+          <a class="btn btn-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20the%20Mercedes-Benz%20V-Class%20VIP.%20Please%20share%20availability%20and%20the%20rate." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </article>
+
+    </div>
+    <div class="no-results" id="noResults">No cars match that filter. Try “All 12”.</div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How It Works</p>
+    <h2>Three steps from browsing<br>to driving.</h2>
+    <p class="sub">No account, no online payment, no waiting on an enquiry form. One WhatsApp conversation covers the whole booking.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Choose a car</h3>
+        <p>Browse the collection above and pick the car that fits your trip — a convertible for the coast road, an SUV for the family, or the Cullinan for the occasion.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Send your dates</h3>
+        <p>One message on <a href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20renting%20a%20car%20in%20Dubai." target="_blank" rel="noopener">WhatsApp</a> with your car and your dates. We confirm availability and the rate for your exact hire length.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Get the keys</h3>
+        <p>We arrange the handover with you, and the car is yours for the trip. Pay by card, mobile wallet, bank transfer or cash at the showroom once confirmed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENQUIRY FORM ============ -->
+<section class="enquiry" id="enquire">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Reserve a Car</p>
+      <h2>Your next drive starts here.</h2>
+      <p class="lede">Send us the car and your dates. We confirm availability and the rate before anything is booked.</p>
+      <ul>
+        <li>Your message opens in WhatsApp — already written, nothing to retype.</li>
+        <li>Rate confirmed by our team for your exact dates and hire length.</li>
+        <li>No payment taken through this website.</li>
+        <li>Prefer to talk first? WhatsApp <a href="https://wa.me/971585210105" target="_blank" rel="noopener">+971 58 521 0105</a> or visit the showroom in Al Quoz 1.</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <h3>Booking enquiry</h3>
+      <p>This sends an enquiry, not a booking. Your reservation is confirmed only when our team replies.</p>
+      <form id="enquiryForm" novalidate>
+        <div class="field">
+          <label for="fName">Your name *</label>
+          <input id="fName" type="text" placeholder="e.g. Ahmed Khan" required autocomplete="name">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fCar">Car *</label>
+            <select id="fCar" required>
+              <option value="">Choose a car…</option>
+              <option>Rolls-Royce Cullinan</option>
+              <option>Lamborghini Urus</option>
+              <option>Mercedes-AMG G 63</option>
+              <option>Land Rover Range Rover</option>
+              <option>Cadillac Escalade</option>
+              <option>GMC Yukon</option>
+              <option>Jetour T2</option>
+              <option>Land Rover Defender</option>
+              <option>Ferrari Roma Spider</option>
+              <option>BMW M4 Convertible</option>
+              <option>Audi RS 3 Sportback</option>
+              <option>Mercedes-Benz V-Class VIP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fPeriod">Hire length *</label>
+            <select id="fPeriod" required>
+              <option value="">Choose…</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+              <option>Monthly</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fPickup">Pick-up date *</label>
+            <input id="fPickup" type="date" required>
+          </div>
+          <div class="field">
+            <label for="fReturn">Return date *</label>
+            <input id="fReturn" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fHandover">Handover</label>
+          <select id="fHandover">
+            <option>Showroom pick-up — Al Quoz 1, Dubai</option>
+            <option>Discuss handover on WhatsApp</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fNotes">Anything else? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="fNotes" rows="3" placeholder="e.g. Airport arrival time, extra driver, child seat…"></textarea>
+        </div>
+        <button class="btn btn-wa" type="submit">Send enquiry on WhatsApp →</button>
+        <p class="fine">Opens WhatsApp with your enquiry ready to send.</p>
+        <div class="form-result" id="formResult" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT / CONTACT ============ -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h3>Showroom</h3>
+      <p class="big">Al Tayer Warehouse 24,<br>Al Quoz 1, Dubai, UAE</p>
+    </div>
+    <div>
+      <h3>WhatsApp</h3>
+      <p class="big"><a href="https://wa.me/971585210105" target="_blank" rel="noopener">+971 58 521 0105</a></p>
+      <p>Fastest way to check availability and your rate.</p>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <p class="big"><a href="https://www.instagram.com/elitefleetcar" target="_blank" rel="noopener">Instagram @elitefleetcar</a></p>
+      <p>See the cars in the showroom and on the road.</p>
+    </div>
+    <div>
+      <h3>Hours &amp; Reviews</h3>
+      <p class="big">Open 7 days a week</p>
+      <p><a href="https://www.google.com/search?q=EliteFleet+Car+Rental+Dubai+reviews" target="_blank" rel="noopener">Read reviews on Google →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="foot-brand">ELITE<span>FLEET</span> — DUBAI</div>
+      <p style="margin-top:8px">Luxury car rental in Dubai. Website: <a href="https://efcars.ae/" target="_blank" rel="noopener">efcars.ae</a></p>
+    </div>
+    <p>Preview concept prepared by Northline Studio — not the live site.<br>Rates are confirmed on WhatsApp; nothing on this page is a booking.</p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/971585210105?text=Hi%20EliteFleet%2C%20I%27d%20like%20to%20enquire%20about%20renting%20a%20car%20in%20Dubai." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+
+<script>
+(function(){
+  var WA_NUMBER = '971585210105';
+
+  /* ---- type filter ---- */
+  var typePills = document.querySelectorAll('.pill[data-type]');
+  var cards = document.querySelectorAll('#fleetGrid .card');
+  var countEl = document.getElementById('fleetCount');
+  var noResults = document.getElementById('noResults');
+
+  function applyFilter(type){
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = (type === 'all') || (card.getAttribute('data-type') === type);
+      card.classList.toggle('hidden', !match);
+      if (match) shown++;
+    });
+    countEl.textContent = 'Showing ' + shown + ' of 12 cars';
+    noResults.classList.toggle('show', shown === 0);
+  }
+
+  typePills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      typePills.forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      applyFilter(pill.getAttribute('data-type'));
+    });
+  });
+
+  /* ---- period toggle: highlights the matching rate row on every card ---- */
+  var periodPills = document.querySelectorAll('.pill.period');
+  var periodNote = document.getElementById('periodNote');
+  var periodLabels = {daily:'daily', weekly:'weekly', monthly:'monthly'};
+  periodPills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      periodPills.forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      var period = pill.getAttribute('data-period');
+      document.querySelectorAll('#fleetGrid .rate-row').forEach(function(row){
+        row.classList.toggle('on', row.getAttribute('data-rate') === period);
+      });
+      periodNote.textContent = 'Showing ' + periodLabels[period] + ' rates — all prices on request, confirmed on WhatsApp.';
+      var sel = document.getElementById('fPeriod');
+      if (sel) sel.value = period.charAt(0).toUpperCase() + period.slice(1);
+    });
+  });
+
+  /* ---- enquiry form -> prefilled WhatsApp link ---- */
+  var form = document.getElementById('enquiryForm');
+  var result = document.getElementById('formResult');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var car = document.getElementById('fCar').value;
+    var period = document.getElementById('fPeriod').value;
+    var pickup = document.getElementById('fPickup').value;
+    var ret = document.getElementById('fReturn').value;
+    var handover = document.getElementById('fHandover').value;
+    var notes = document.getElementById('fNotes').value.trim();
+
+    if (!name || !car || !period || !pickup || !ret) {
+      result.className = 'form-result show';
+      result.style.background = '#fdf3e7';
+      result.style.borderColor = '#ecd9ae';
+      result.textContent = 'Please fill in your name, car, hire length, pick-up date and return date — then send again.';
+      return;
+    }
+    var lines = [
+      'Hi EliteFleet, I would like to enquire about renting a car.',
+      '',
+      'Name: ' + name,
+      'Car: ' + car,
+      'Hire length: ' + period,
+      'Pick-up date: ' + pickup,
+      'Return date: ' + ret,
+      'Handover: ' + handover
+    ];
+    if (notes) { lines.push('', 'Notes: ' + notes); }
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+    result.className = 'form-result show';
+    result.style.background = '#eef7f0';
+    result.style.borderColor = '#bfe3c9';
+    result.innerHTML = 'Your enquiry is ready — WhatsApp should open now. If it did not, use this link: <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+    window.open(url, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
