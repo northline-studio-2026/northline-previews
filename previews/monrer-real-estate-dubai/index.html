@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monrer Real Estate — Boutique Real Estate Agency, Dubai</title>
+<meta name="description" content="Monrer Real Estate is a family-owned boutique real estate agency in Dubai. Search homes by type and area, and enquire on WhatsApp. RERA-licensed brokerage, ORN 33500.">
+<style>
+:root{
+  --ink:#0d1b2a; --ink-2:#12283d; --sand:#efe7d8; --sand-2:#e4d9c4;
+  --brass:#b08d57; --brass-dark:#96733f; --paper:#fdfcf8; --line:#d8cfbc;
+  --muted:#5b6b7c; --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--brass-dark)}
+.btn{display:inline-block;background:var(--brass);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:3px;border:1px solid var(--brass);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--brass-dark);border-color:var(--brass-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.wa{background:#1faa55;border-color:#1faa55}
+.btn.wa:hover{background:#178a45;border-color:#178a45}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(253,252,248,.97);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1180px;margin:0 auto}
+.logo{font-family:Georgia,serif;font-size:26px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--brass-dark)}
+.logo small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--brass-dark)}
+.header-cta{display:flex;gap:10px;align-items:center}
+.header-cta .btn{padding:10px 18px;font-size:14px}
+@media(max-width:860px){nav{display:none}.header-cta .btn.ghost{display:none}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding:72px 24px 0;max-width:1180px;margin:0 auto}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.08;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:#d9b98a}
+.hero p.lede{font-size:18px;line-height:1.65;color:#c9d3dd;max-width:520px}
+.hero p.lede strong{color:#fff;font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 40px}
+.hero-actions .btn.ghost{color:#fff;border-color:#fff}
+.hero-actions .btn.ghost:hover{background:#fff;color:var(--ink)}
+.hero-facts{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.22);margin-bottom:44px}
+.hero-facts div{padding:18px 26px 0 0;margin-right:26px;border-right:1px solid rgba(255,255,255,.16)}
+.hero-facts div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-facts b{display:block;font-family:Georgia,serif;font-size:20px;font-weight:400;color:#e9d9b8}
+.hero-facts span{font-size:12.5px;color:#9fb0bf;letter-spacing:.04em}
+.hero-panel{background:var(--sand);color:var(--ink);border-radius:6px 6px 0 0;padding:30px 28px;align-self:end}
+.hero-panel h2{font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.hero-panel p{font-size:14.5px;color:#4c5a68;margin-bottom:18px}
+.mini-search{display:flex;flex-direction:column;gap:10px}
+.mini-search select,.mini-search input{width:100%;padding:13px 14px;font-size:15px;border:1px solid #c9bda2;border-radius:3px;background:#fff;color:var(--ink);font-family:inherit}
+.mini-search .btn{width:100%;text-align:center}
+.hero-panel .fine{font-size:12.5px;color:#6b6a5e;margin-top:12px}
+.skyline{width:100%;height:auto;margin-top:-1px}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding-top:52px}
+  .hero-facts{flex-wrap:wrap;gap:0}
+  .hero-facts div{padding-right:18px;margin-right:18px}
+  .hero-panel{border-radius:6px;margin-bottom:0}
+}
+
+/* ---------- sections ---------- */
+section{padding:76px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:40px}
+.sec-head h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin-top:14px}
+.sec-head p{font-size:16px;color:var(--muted);max-width:480px;justify-self:end}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
+
+/* ---------- search / listings ---------- */
+#listings{background:var(--sand)}
+.filters{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;margin-bottom:28px}
+.filters-row{display:flex;gap:12px;flex-wrap:wrap}
+.filters-row input,.filters-row select{flex:1;min-width:180px;padding:13px 14px;font-size:15px;border:1px solid #cfc6ae;border-radius:3px;font-family:inherit;background:#fff;color:var(--ink)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{padding:9px 18px;border:1px solid #b7ab8c;background:transparent;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);font-family:inherit}
+.pill:hover{border-color:var(--ink)}
+.pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result-line{font-size:14px;color:var(--muted);margin-bottom:18px}
+.result-line b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(13,27,42,.14);transform:translateY(-3px)}
+.card-art{height:170px;position:relative;overflow:hidden}
+.card-art svg{width:100%;height:100%}
+.card-tags{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.tag{background:rgba(13,27,42,.88);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
+.tag.brass{background:var(--brass)}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-family:Georgia,serif;font-size:21px;font-weight:400;margin-bottom:4px}
+.card-body .area{font-size:14px;color:var(--muted);margin-bottom:14px}
+.card-body .desc{font-size:14.5px;color:#445362;line-height:1.6;margin-bottom:18px;flex:1}
+.card-cta{display:inline-flex;align-items:center;gap:8px;color:#178a45;font-weight:700;font-size:14.5px;text-decoration:none;border-top:1px solid var(--line);padding-top:14px}
+.card-cta:hover{text-decoration:underline}
+.empty{display:none;background:#fff;border:1px dashed #b7ab8c;border-radius:6px;padding:44px 24px;text-align:center}
+.empty h3{font-family:Georgia,serif;font-size:22px;font-weight:400;margin-bottom:8px}
+.empty p{color:var(--muted);font-size:15px;max-width:460px;margin:0 auto 18px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* ---------- services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.service{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 26px}
+.service .num{font-family:Georgia,serif;font-size:15px;color:var(--brass-dark)}
+.service h3{font-family:Georgia,serif;font-size:21px;font-weight:400;margin:12px 0 10px}
+.service p{font-size:14.5px;color:var(--muted)}
+.service ul{list-style:none;margin-top:12px}
+.service li{font-size:14px;color:#445362;padding:5px 0 5px 20px;position:relative}
+.service li:before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;background:var(--brass);border-radius:50%}
+@media(max-width:860px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}}
+
+/* ---------- how it works ---------- */
+#how{background:var(--ink);color:#fff}
+#how .eyebrow{color:#d9b98a}
+#how h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin:14px 0 40px;max-width:640px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{border-top:2px solid var(--brass);padding-top:22px}
+.step b{font-family:Georgia,serif;font-size:44px;font-weight:400;color:#d9b98a;display:block;margin-bottom:10px}
+.step h3{font-family:Georgia,serif;font-size:21px;font-weight:400;margin-bottom:8px}
+.step p{font-size:15px;color:#c9d3dd}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.about-grid h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.15;margin-top:14px}
+.about-grid .lede{font-size:17px;line-height:1.7;color:#3c4a58;margin-bottom:16px}
+.about-grid p{font-size:15.5px;color:var(--muted);margin-bottom:14px}
+.cred{border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:26px;background:#fff}
+.cred div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #eee7d6;font-size:14.5px}
+.cred div:last-child{border-bottom:0}
+.cred span:first-child{color:var(--muted)}
+.cred span:last-child{font-weight:600;text-align:right}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- contact ---------- */
+#contact{background:var(--sand)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px}
+.contact-grid h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.15;margin:14px 0 16px}
+.contact-grid .lede{font-size:16px;color:#445362;margin-bottom:26px;max-width:420px}
+.contact-lines{list-style:none}
+.contact-lines li{padding:14px 0;border-top:1px solid #d5c9ae;font-size:15.5px}
+.contact-lines li:last-child{border-bottom:1px solid #d5c9ae}
+.contact-lines b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-dark);margin-bottom:3px}
+.contact-lines a{color:var(--ink);font-weight:600;text-decoration:none}
+.contact-lines a:hover{text-decoration:underline}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 28px}
+.form-card h3{font-family:Georgia,serif;font-size:23px;font-weight:400;margin-bottom:6px}
+.form-card>p{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;font-size:15px;border:1px solid #cfc6ae;border-radius:3px;font-family:inherit;background:#fff;color:var(--ink)}
+.field textarea{min-height:96px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:13px;color:var(--muted);margin-top:14px}
+.wa-confirm{display:none;background:#e9f7ef;border:1px solid #bfe6cd;border-radius:6px;padding:18px 20px;margin-top:18px;font-size:15px}
+.wa-confirm.show{display:block}
+.wa-confirm a{color:#178a45;font-weight:700}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:36px}.field-row{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#c9d3dd;padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid .logo{color:#fff}
+.foot-grid p{font-size:14.5px;margin-top:14px;max-width:340px}
+.foot-grid h4{color:#fff;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:10px}
+.foot-grid a{color:#c9d3dd;text-decoration:none;font-size:14.5px}
+.foot-grid a:hover{color:#fff;text-decoration:underline}
+.foot-base{border-top:1px solid rgba(255,255,255,.16);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#8fa0af}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top">MONRER<span>.</span><small>Real Estate &middot; Dubai</small></a>
+    <nav>
+      <a href="#listings">Find a home</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn ghost" href="tel:+971585869488">+971 58 586 9488</a>
+      <a class="btn wa" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20would%20like%20to%20enquire%20about%20a%20property%20in%20Dubai." target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow" style="color:#d9b98a">Boutique real estate agency &middot; Dubai, UAE</span>
+      <h1>Find your place in Dubai, <em>with people who know the city.</em></h1>
+      <p class="lede">Monrer is a family-owned boutique agency. We help individuals, families and investors <strong>buy, sell and rent</strong> homes across Dubai &mdash; from Marina apartments to Hills villas &mdash; with relocation, legal and banking support handled alongside the move.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#listings">Search homes</a>
+        <a class="btn ghost" href="#contact">Book a call</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>ORN 33500</b><span>RERA-licensed brokerage</span></div>
+        <div><b>Est. 2023</b><span>Family-owned agency</span></div>
+        <div><b>Business Bay</b><span>Ontario Tower office</span></div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <h2>Start your search</h2>
+      <p>Tell us what you are looking for and we will shortlist matching homes for you.</p>
+      <form class="mini-search" id="miniSearch">
+        <select id="miniTenure" aria-label="Looking to">
+          <option value="all">Buy or rent</option>
+          <option value="sale">Buy</option>
+          <option value="rent">Rent</option>
+        </select>
+        <select id="miniType" aria-label="Property type">
+          <option value="all">Any property type</option>
+          <option value="apartment">Apartment</option>
+          <option value="villa">Villa</option>
+          <option value="studio">Studio</option>
+          <option value="townhouse">Townhouse</option>
+        </select>
+        <select id="miniArea" aria-label="Area">
+          <option value="all">Any area</option>
+          <option value="business bay">Business Bay</option>
+          <option value="dubai marina">Dubai Marina</option>
+          <option value="jumeirah village circle">Jumeirah Village Circle</option>
+          <option value="city walk">City Walk</option>
+          <option value="dubai hills estate">Dubai Hills Estate</option>
+          <option value="mina rashid">Mina Rashid</option>
+        </select>
+        <button class="btn" type="submit">See matching homes</button>
+      </form>
+      <p class="fine">No endless scrolling through outdated lists &mdash; every enquiry is answered by a broker, on WhatsApp.</p>
+    </div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="1440" height="120" fill="#0d1b2a"/>
+    <g fill="#1b3349">
+      <rect x="40" y="55" width="46" height="65"/><rect x="96" y="30" width="38" height="90"/>
+      <rect x="144" y="62" width="52" height="58"/><rect x="206" y="18" width="30" height="102"/>
+      <rect x="246" y="48" width="58" height="72"/><rect x="314" y="70" width="40" height="50"/>
+      <rect x="364" y="8" width="14" height="112"/><rect x="388" y="42" width="48" height="78"/>
+      <rect x="446" y="60" width="36" height="60"/><rect x="492" y="26" width="54" height="94"/>
+      <rect x="556" y="58" width="40" height="62"/><rect x="606" y="38" width="30" height="82"/>
+      <rect x="646" y="66" width="56" height="54"/><rect x="712" y="22" width="34" height="98"/>
+      <rect x="756" y="52" width="48" height="68"/><rect x="814" y="68" width="38" height="52"/>
+      <rect x="862" y="34" width="44" height="86"/><rect x="916" y="58" width="32" height="62"/>
+      <rect x="958" y="14" width="16" height="106"/><rect x="984" y="46" width="52" height="74"/>
+      <rect x="1046" y="64" width="40" height="56"/><rect x="1096" y="28" width="50" height="92"/>
+      <rect x="1156" y="56" width="36" height="64"/><rect x="1202" y="40" width="44" height="80"/>
+      <rect x="1256" y="62" width="30" height="58"/><rect x="1296" y="24" width="56" height="96"/>
+      <rect x="1362" y="54" width="38" height="66"/>
+    </g>
+    <g fill="#b08d57">
+      <rect x="206" y="14" width="30" height="4"/><rect x="364" y="4" width="14" height="4"/>
+      <rect x="958" y="10" width="16" height="4"/>
+    </g>
+    <rect y="116" width="1440" height="4" fill="#b08d57"/>
+  </svg>
+</div>
+
+<!-- LISTINGS -->
+<section id="listings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Search homes</span>
+        <h2>Browse by type and area.<br>Enquire in one tap.</h2>
+      </div>
+      <p>Every home below is a starting point, not a stale list. Choose a type and an area, then message us on WhatsApp for current availability, viewing times and full details.</p>
+    </div>
+
+    <div class="filters">
+      <div class="filters-row">
+        <input type="search" id="q" placeholder="Search by area or type &mdash; try &ldquo;Marina&rdquo; or &ldquo;villa&rdquo;" aria-label="Search homes">
+        <select id="fTenure" aria-label="Buy or rent">
+          <option value="all">Buy or rent</option>
+          <option value="sale">For sale</option>
+          <option value="rent">For rent</option>
+        </select>
+        <select id="fArea" aria-label="Area">
+          <option value="all">All areas</option>
+          <option value="business bay">Business Bay</option>
+          <option value="dubai marina">Dubai Marina</option>
+          <option value="jumeirah village circle">Jumeirah Village Circle</option>
+          <option value="city walk">City Walk</option>
+          <option value="dubai hills estate">Dubai Hills Estate</option>
+          <option value="mina rashid">Mina Rashid</option>
+        </select>
+      </div>
+      <div class="pills" id="typePills" role="group" aria-label="Property type">
+        <button class="pill active" type="button" data-type="all">All types</button>
+        <button class="pill" type="button" data-type="apartment">Apartments</button>
+        <button class="pill" type="button" data-type="villa">Villas</button>
+        <button class="pill" type="button" data-type="studio">Studios</button>
+        <button class="pill" type="button" data-type="townhouse">Townhouses</button>
+      </div>
+    </div>
+
+    <p class="result-line" id="resultLine"></p>
+
+    <div class="cards" id="cards">
+      <article class="card" data-type="apartment" data-area="business bay" data-tenure="sale" data-kw="apartment business bay sale">
+        <div class="card-art" style="background:linear-gradient(135deg,#12283d,#2c4a63)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#0d1b2a"><rect x="150" y="20" width="100" height="150"/><rect x="90" y="60" width="50" height="110"/><rect x="260" y="45" width="55" height="125"/></g><g fill="#e9d9b8"><rect x="165" y="38" width="14" height="12"/><rect x="195" y="38" width="14" height="12"/><rect x="225" y="38" width="14" height="12"/><rect x="165" y="66" width="14" height="12"/><rect x="195" y="66" width="14" height="12"/><rect x="225" y="66" width="14" height="12"/><rect x="165" y="94" width="14" height="12"/><rect x="195" y="94" width="14" height="12"/><rect x="225" y="94" width="14" height="12"/></g><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For sale</span><span class="tag brass">Apartment</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Apartment in Business Bay</h3>
+          <p class="area">Business Bay, Dubai</p>
+          <p class="desc">City living beside the canal, close to Downtown and the office district. Ask us about layouts currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20an%20apartment%20for%20sale%20in%20Business%20Bay.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="apartment" data-area="dubai marina" data-tenure="rent" data-kw="apartment dubai marina rent">
+        <div class="card-art" style="background:linear-gradient(135deg,#1d4e5f,#3a7d8c)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#12303c"><rect x="120" y="10" width="26" height="160"/><rect x="160" y="30" width="80" height="140"/><rect x="255" y="55" width="45" height="115"/></g><g fill="#dfe9e4"><rect x="172" y="46" width="14" height="12"/><rect x="198" y="46" width="14" height="12"/><rect x="172" y="74" width="14" height="12"/><rect x="198" y="74" width="14" height="12"/><rect x="172" y="102" width="14" height="12"/><rect x="198" y="102" width="14" height="12"/></g><path d="M0 150 Q100 138 200 150 T400 150 V170 H0 Z" fill="#0d1b2a"/><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For rent</span><span class="tag brass">Apartment</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Apartment in Dubai Marina</h3>
+          <p class="area">Dubai Marina, Dubai</p>
+          <p class="desc">Marina-front living with the walk, the beach and the tram on your doorstep. Ask us about rental homes currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20an%20apartment%20for%20rent%20in%20Dubai%20Marina.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="apartment" data-area="jumeirah village circle" data-tenure="rent" data-kw="apartment jumeirah village circle jvc rent">
+        <div class="card-art" style="background:linear-gradient(135deg,#4a3a28,#8a6d43)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#2e2415"><rect x="80" y="55" width="90" height="115"/><rect x="185" y="35" width="70" height="135"/><rect x="270" y="70" width="60" height="100"/></g><g fill="#f0e6cf"><rect x="95" y="70" width="14" height="12"/><rect x="125" y="70" width="14" height="12"/><rect x="95" y="98" width="14" height="12"/><rect x="125" y="98" width="14" height="12"/><rect x="198" y="52" width="14" height="12"/><rect x="222" y="52" width="14" height="12"/><rect x="198" y="80" width="14" height="12"/><rect x="222" y="80" width="14" height="12"/></g><circle cx="330" cy="38" r="16" fill="#e9d9b8"/><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For rent</span><span class="tag brass">Apartment</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Apartment in Jumeirah Village Circle</h3>
+          <p class="area">Jumeirah Village Circle, Dubai</p>
+          <p class="desc">A family-friendly community with parks, schools and caf&eacute;s nearby. Ask us about rental homes currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20an%20apartment%20for%20rent%20in%20Jumeirah%20Village%20Circle.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="studio" data-area="business bay" data-tenure="rent" data-kw="studio business bay rent">
+        <div class="card-art" style="background:linear-gradient(135deg,#12283d,#5b7a8c)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#0d1b2a"><rect x="170" y="40" width="70" height="130"/><rect x="120" y="80" width="40" height="90"/><rect x="250" y="65" width="45" height="105"/></g><g fill="#e9d9b8"><rect x="182" y="56" width="14" height="12"/><rect x="206" y="56" width="14" height="12"/><rect x="182" y="84" width="14" height="12"/><rect x="206" y="84" width="14" height="12"/><rect x="182" y="112" width="14" height="12"/><rect x="206" y="112" width="14" height="12"/></g><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For rent</span><span class="tag brass">Studio</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Studio in Business Bay</h3>
+          <p class="area">Business Bay, Dubai</p>
+          <p class="desc">A compact first home or base in the city, minutes from Downtown. Ask us about studios currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20a%20studio%20for%20rent%20in%20Business%20Bay.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="villa" data-area="dubai hills estate" data-tenure="sale" data-kw="villa dubai hills estate sale">
+        <div class="card-art" style="background:linear-gradient(135deg,#274d33,#5d8a68)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#1a3320"><path d="M70 150 V95 L140 55 L210 95 V150 Z"/><rect x="230" y="105" width="90" height="45"/><rect x="250" y="80" width="50" height="25"/></g><g fill="#e9d9b8"><rect x="128" y="100" width="22" height="26"/><rect x="92" y="105" width="14" height="12"/><rect x="160" y="105" width="14" height="12"/><rect x="262" y="88" width="12" height="10"/></g><path d="M0 150 H400 V170 H0 Z" fill="#122b18"/><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For sale</span><span class="tag brass">Villa</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Villa in Dubai Hills Estate</h3>
+          <p class="area">Dubai Hills Estate, Dubai</p>
+          <p class="desc">Family villas beside the golf course, with parks and schools inside the community. Ask us about villas currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20a%20villa%20for%20sale%20in%20Dubai%20Hills%20Estate.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="townhouse" data-area="dubai hills estate" data-tenure="sale" data-kw="townhouse dubai hills estate sale">
+        <div class="card-art" style="background:linear-gradient(135deg,#3d2c1e,#7d5f3d)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#241a10"><rect x="60" y="70" width="80" height="100"/><rect x="145" y="55" width="80" height="115"/><rect x="230" y="70" width="80" height="100"/></g><g fill="#f0e6cf"><rect x="80" y="86" width="14" height="12"/><rect x="110" y="86" width="14" height="12"/><rect x="165" y="72" width="14" height="12"/><rect x="195" y="72" width="14" height="12"/><rect x="250" y="86" width="14" height="12"/><rect x="280" y="86" width="14" height="12"/></g><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For sale</span><span class="tag brass">Townhouse</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Townhouse in Dubai Hills Estate</h3>
+          <p class="area">Dubai Hills Estate, Dubai</p>
+          <p class="desc">Modern townhouses with gardens and community facilities, made for family life. Ask us about townhouses currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20a%20townhouse%20for%20sale%20in%20Dubai%20Hills%20Estate.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="apartment" data-area="city walk" data-tenure="sale" data-kw="apartment city walk al wasl sale">
+        <div class="card-art" style="background:linear-gradient(135deg,#12283d,#8a6d43)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#0d1b2a"><rect x="100" y="45" width="70" height="125"/><rect x="180" y="25" width="60" height="145"/><rect x="250" y="60" width="55" height="110"/></g><g fill="#e9d9b8"><rect x="112" y="60" width="14" height="12"/><rect x="138" y="60" width="14" height="12"/><rect x="112" y="88" width="14" height="12"/><rect x="138" y="88" width="14" height="12"/><rect x="192" y="42" width="14" height="12"/><rect x="216" y="42" width="14" height="12"/><rect x="192" y="70" width="14" height="12"/><rect x="216" y="70" width="14" height="12"/></g><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For sale</span><span class="tag brass">Apartment</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Apartment in City Walk</h3>
+          <p class="area">City Walk, Al Wasl, Dubai</p>
+          <p class="desc">Low-rise living on a leafy, walkable street with boutiques and caf&eacute;s below. Ask us about homes currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20an%20apartment%20for%20sale%20in%20City%20Walk.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="apartment" data-area="mina rashid" data-tenure="rent" data-kw="apartment mina rashid seagate rent waterfront">
+        <div class="card-art" style="background:linear-gradient(135deg,#12303c,#2f6d7a)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#0d1b2a"><rect x="90" y="70" width="80" height="100"/><rect x="180" y="45" width="75" height="125"/><rect x="265" y="75" width="55" height="95"/></g><g fill="#dfe9e4"><rect x="104" y="84" width="14" height="12"/><rect x="130" y="84" width="14" height="12"/><rect x="194" y="60" width="14" height="12"/><rect x="220" y="60" width="14" height="12"/><rect x="194" y="88" width="14" height="12"/><rect x="220" y="88" width="14" height="12"/></g><path d="M0 148 Q100 138 200 148 T400 148 V170 H0 Z" fill="#12303c"/><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For rent</span><span class="tag brass">Apartment</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Apartment in Mina Rashid</h3>
+          <p class="area">Mina Rashid, Dubai</p>
+          <p class="desc">Waterfront living by the marina, with the sea and the skyline in view. Ask us about rental homes currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20an%20apartment%20for%20rent%20in%20Mina%20Rashid.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="studio" data-area="jumeirah village circle" data-tenure="sale" data-kw="studio jumeirah village circle jvc sale">
+        <div class="card-art" style="background:linear-gradient(135deg,#4a3a28,#5b7a8c)">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#2e2415"><rect x="150" y="45" width="80" height="125"/><rect x="100" y="85" width="42" height="85"/><rect x="238" y="70" width="48" height="100"/></g><g fill="#f0e6cf"><rect x="162" y="60" width="14" height="12"/><rect x="192" y="60" width="14" height="12"/><rect x="162" y="88" width="14" height="12"/><rect x="192" y="88" width="14" height="12"/><rect x="162" y="116" width="14" height="12"/><rect x="192" y="116" width="14" height="12"/></g><rect x="0" y="166" width="400" height="4" fill="#b08d57"/></svg>
+          <div class="card-tags"><span class="tag">For sale</span><span class="tag brass">Studio</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Studio in Jumeirah Village Circle</h3>
+          <p class="area">Jumeirah Village Circle, Dubai</p>
+          <p class="desc">A smart first purchase or investment home in a well-priced community. Ask us about studios currently available in the area.</p>
+          <a class="card-cta" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20am%20interested%20in%20a%20studio%20for%20sale%20in%20Jumeirah%20Village%20Circle.%20Please%20share%20current%20availability." target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <h3>No homes match that search</h3>
+      <p>Try a different area or property type &mdash; or send us your brief on WhatsApp and we will search the wider market for you.</p>
+      <a class="btn wa" href="https://wa.me/971585869488?text=Hello%20Monrer%20Real%20Estate%2C%20I%20could%20not%20find%20what%20I%20was%20looking%20for.%20Here%20is%20what%20I%20need%3A%20" target="_blank" rel="noopener">Message us your brief</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2>Full-market specialists, not a single-developer shop.</h2>
+      </div>
+      <p>Our brokers are not tied to specific developers or areas. Each client is a separate project, handled end to end.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <span class="num">01</span>
+        <h3>Buying</h3>
+        <p>We search the whole market for you &mdash; ready homes and off-plan &mdash; and guide you through viewing, negotiation and transfer.</p>
+        <ul><li>Residential and commercial</li><li>Off-plan and secondary market</li><li>Land plots</li></ul>
+      </div>
+      <div class="service">
+        <span class="num">02</span>
+        <h3>Selling &amp; leasing</h3>
+        <p>We present your property properly, bring qualified buyers and tenants, and manage the paperwork through to handover.</p>
+        <ul><li>Valuation guidance</li><li>Viewings arranged for you</li><li>Contracts and handover</li></ul>
+      </div>
+      <div class="service">
+        <span class="num">03</span>
+        <h3>Investment</h3>
+        <p>For individuals, families and funds: we look at yield, location and exit, not just the brochure.</p>
+        <ul><li>Buy-to-let shortlists</li><li>Off-plan payment plans</li><li>Portfolio reviews</li></ul>
+      </div>
+      <div class="service">
+        <span class="num">04</span>
+        <h3>Relocation support</h3>
+        <p>Moving to Dubai from abroad? We help with the move itself, not just the front door.</p>
+        <ul><li>Area and school guidance</li><li>Settling-in support</li><li>Home search before you land</li></ul>
+      </div>
+      <div class="service">
+        <span class="num">05</span>
+        <h3>Company &amp; banking setup</h3>
+        <p>For clients relocating a business as well as a home, we support the practical steps around it.</p>
+        <ul><li>Company registration</li><li>Opening bank accounts</li><li>Money transfers</li></ul>
+      </div>
+      <div class="service">
+        <span class="num">06</span>
+        <h3>Legal support</h3>
+        <p>Property deals need clean paperwork. We work with legal support so contracts, transfers and registrations are handled properly.</p>
+        <ul><li>Contracts checked</li><li>Transfer and registration</li><li>Clear next steps, in writing</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>Three steps from first message to front door.</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Tell us what you need</h3><p>Message us on WhatsApp or use the form below. Budget aside, tell us the area, the type of home and when you want to move.</p></div>
+      <div class="step"><b>2</b><h3>We shortlist for you</h3><p>Your broker searches the full market &mdash; not one developer&rsquo;s list &mdash; and sends a shortlist of homes that genuinely fit.</p></div>
+      <div class="step"><b>3</b><h3>View, decide, move in</h3><p>We arrange viewings around your schedule and handle negotiation, contracts and handover with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About Monrer</span>
+        <h2>A family-owned agency that treats every client as a project of their own.</h2>
+      </div>
+      <div>
+        <p class="lede">Monrer is a family-owned business that is so much more than a real estate agency. Our brokers are full-market specialists &mdash; not tied to specific developers, areas or emirates &mdash; with access to residential and commercial properties, land plots, off-plan homes and the secondary market.</p>
+        <p>We provide turnkey solutions for individuals, families and funds, and support the move around the property too: relocation, company registration, bank accounts, legal support and money transfers from almost every jurisdiction around the globe.</p>
+        <div class="cred">
+          <div><span>Registered name</span><span>Monrer Real Estate Brokerage L.L.C.</span></div>
+          <div><span>Licence</span><span>RERA-licensed brokerage, ORN 33500</span></div>
+          <div><span>Established</span><span>2023, Dubai</span></div>
+          <div><span>Office</span><span>C1801, Ontario Tower, Business Bay, Dubai, UAE</span></div>
+          <div><span>Phone &amp; WhatsApp</span><span>+971 58 586 9488</span></div>
+          <div><span>Email</span><span>info@monrer.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h2>Talk to a broker today.</h2>
+        <p class="lede">Send your brief and we will reply on WhatsApp. No forms that disappear into an inbox &mdash; your message opens straight into a chat with us.</p>
+        <ul class="contact-lines">
+          <li><b>Phone &amp; WhatsApp</b><a href="tel:+971585869488">+971 58 586 9488</a></li>
+          <li><b>Email</b><a href="mailto:info@monrer.com">info@monrer.com</a></li>
+          <li><b>Instagram</b><a href="https://www.instagram.com/monrer.agency/" target="_blank" rel="noopener">@monrer.agency</a></li>
+          <li><b>Office</b>C1801, Ontario Tower, Business Bay, Dubai, UAE</li>
+          <li><b>Website</b><a href="https://monrer.com/" target="_blank" rel="noopener">monrer.com</a></li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h3>Send your brief</h3>
+        <p>Fill this in and your message will open in WhatsApp, ready to send.</p>
+        <form id="enquiryForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="fName">Your name</label>
+              <input id="fName" type="text" required placeholder="Full name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone (optional)</label>
+              <input id="fPhone" type="tel" placeholder="+971 ..." autocomplete="tel">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fIntent">I am looking to</label>
+              <select id="fIntent">
+                <option>Buy a home</option>
+                <option>Rent a home</option>
+                <option>Sell a property</option>
+                <option>Invest in Dubai property</option>
+                <option>Relocate to Dubai</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fArea2">Area of interest</label>
+              <select id="fArea2">
+                <option>Business Bay</option>
+                <option>Dubai Marina</option>
+                <option>Jumeirah Village Circle</option>
+                <option>City Walk</option>
+                <option>Dubai Hills Estate</option>
+                <option>Mina Rashid</option>
+                <option>Not sure yet &mdash; advise me</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fType">Property type</label>
+            <select id="fType">
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Studio</option>
+              <option>Townhouse</option>
+              <option>Not sure yet &mdash; advise me</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMsg">Anything else? (optional)</label>
+            <textarea id="fMsg" placeholder="For example: moving in March, need two bedrooms, near a school&hellip;"></textarea>
+          </div>
+          <button class="btn wa" type="submit" style="width:100%">Send via WhatsApp</button>
+          <p class="form-note">Submitting opens WhatsApp with your message prefilled. Nothing is stored on this website.</p>
+          <div class="wa-confirm" id="waConfirm">
+            Your WhatsApp message is ready &mdash; <a id="waLink" href="#" target="_blank" rel="noopener">open it here</a> if it did not open automatically.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">MONRER<span>.</span><small>Real Estate &middot; Dubai</small></a>
+        <p>A family-owned boutique real estate agency in Dubai. Full-market specialists for buying, selling, renting and investing &mdash; with relocation and setup support alongside.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#listings">Find a home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+971585869488">+971 58 586 9488</a></li>
+          <li><a href="https://wa.me/971585869488" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:info@monrer.com">info@monrer.com</a></li>
+          <li><a href="https://www.instagram.com/monrer.agency/" target="_blank" rel="noopener">@monrer.agency</a></li>
+          <li>C1801, Ontario Tower,<br>Business Bay, Dubai, UAE</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Monrer Real Estate Brokerage L.L.C. &mdash; RERA-licensed brokerage, ORN 33500.</span>
+      <span>Website preview concept by Northline Studio.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+  var q = document.getElementById('q');
+  var fTenure = document.getElementById('fTenure');
+  var fArea = document.getElementById('fArea');
+  var pills = document.querySelectorAll('#typePills .pill');
+  var resultLine = document.getElementById('resultLine');
+  var emptyState = document.getElementById('emptyState');
+  var activeType = 'all';
+
+  function applyFilters(){
+    var query = q.value.trim().toLowerCase();
+    var tenure = fTenure.value;
+    var area = fArea.value;
+    var shown = 0;
+    cards.forEach(function(card){
+      var okType = activeType === 'all' || card.dataset.type === activeType;
+      var okTenure = tenure === 'all' || card.dataset.tenure === tenure;
+      var okArea = area === 'all' || card.dataset.area === area;
+      var okQ = !query || card.dataset.kw.toLowerCase().indexOf(query) !== -1;
+      var show = okType && okTenure && okArea && okQ;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    resultLine.innerHTML = shown === cards.length
+      ? 'Showing <b>all ' + cards.length + ' home types</b> &mdash; enquire on WhatsApp for current availability.'
+      : 'Showing <b>' + shown + ' of ' + cards.length + ' home types</b>.';
+    emptyState.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  pills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      pills.forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      activeType = pill.dataset.type;
+      applyFilters();
+    });
+  });
+
+  q.addEventListener('input', applyFilters);
+  fTenure.addEventListener('change', applyFilters);
+  fArea.addEventListener('change', applyFilters);
+
+  // Hero mini-search drives the same filters and scrolls to listings
+  document.getElementById('miniSearch').addEventListener('submit', function(e){
+    e.preventDefault();
+    fTenure.value = document.getElementById('miniTenure').value;
+    fArea.value = document.getElementById('miniArea').value;
+    var t = document.getElementById('miniType').value;
+    activeType = t;
+    pills.forEach(function(p){ p.classList.toggle('active', p.dataset.type === t); });
+    applyFilters();
+    document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+  });
+
+  applyFilters();
+
+  // Enquiry form -> prefilled WhatsApp link
+  document.getElementById('enquiryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var intent = document.getElementById('fIntent').value;
+    var area = document.getElementById('fArea2').value;
+    var type = document.getElementById('fType').value;
+    var msg = document.getElementById('fMsg').value.trim();
+    var lines = ['Hello Monrer Real Estate,', '', 'My name is ' + name + '.', 'I am looking to: ' + intent, 'Property type: ' + type, 'Area: ' + area];
+    if (phone) lines.push('My phone: ' + phone);
+    if (msg) lines.push('', msg);
+    var url = 'https://wa.me/971585869488?text=' + encodeURIComponent(lines.join('\n'));
+    var link = document.getElementById('waLink');
+    link.href = url;
+    document.getElementById('waConfirm').classList.add('show');
+    window.open(url, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
