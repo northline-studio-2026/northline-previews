@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Lion Fitness Gym — Al Quoz 4, Dubai | Strength, Cardio &amp; Group Training</title>
+<meta name="description" content="Red Lion Fitness Gym in Al Quoz 4, Dubai. Strength training, cardio, group classes and personal training across three training areas. Message us on WhatsApp to join.">
+<style>
+  :root{
+    --ink:#141210; --ink2:#1e1b18; --paper:#f6f2ec; --paper2:#fffdf8;
+    --red:#c8102e; --red-dark:#9c0b22; --gold:#e8a317; --muted:#6f6a63;
+    --line:#e2dcd2; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.sans{font-family:'Helvetica Neue',Arial,sans-serif}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 22px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn-wa{background:#1faa53;color:#fff}
+  .btn-wa:hover{background:#178a42}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--ink);color:#f6f2ec}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .topbar a{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.02em}
+  .topbar a:hover{text-decoration:underline}
+  .topbar .hours{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:#cfc8bd}
+
+  /* ---------- header ---------- */
+  header.site{background:var(--paper2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .mark{width:46px;height:46px;flex:0 0 46px}
+  .brand .name{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:19px;line-height:1.1;letter-spacing:.01em}
+  .brand .name span{color:var(--red)}
+  .brand .sub{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  nav.main{display:flex;gap:22px}
+  nav.main a{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
+  nav.main a:hover{color:var(--red)}
+  header .btn{padding:10px 18px;font-size:14px}
+
+  /* ---------- hero (asymmetric editorial) ---------- */
+  .hero{background:var(--ink);color:#f6f2ec;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:0;padding-top:0;padding-bottom:0}
+  .hero-copy{padding:64px 48px 64px 20px}
+  .hero-copy .eyebrow{color:var(--gold)}
+  .hero h1{font-size:clamp(42px,5.4vw,72px);line-height:.98;font-weight:800;letter-spacing:-.01em;margin:18px 0 20px}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:2px #f6f2ec}
+  .hero p.lede{font-size:19px;line-height:1.6;color:#d8d2c6;max-width:520px}
+  .hero p.lede strong{color:#fff}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hero .btn-ghost{border-color:#f6f2ec;color:#f6f2ec}
+  .hero .btn-ghost:hover{background:#f6f2ec;color:var(--ink)}
+  .hero-facts{display:flex;gap:0;margin-top:36px;border-top:1px solid #3a352f;flex-wrap:wrap}
+  .hero-facts div{padding:16px 28px 0 0;margin-right:28px;border-right:1px solid #3a352f}
+  .hero-facts div:last-child{border-right:0;margin-right:0;padding-right:0}
+  .hero-facts b{display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px}
+  .hero-facts span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:#a89f92}
+  .hero-art{background:var(--red);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 36px;min-height:420px}
+  .hero-art .bigmark{position:absolute;top:24px;right:24px;width:150px;height:150px;opacity:.92}
+  .hero-art .tag{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+  .hero-art .tag small{display:block;font-size:12px;letter-spacing:.2em;color:#ffd9de;margin-top:10px;font-weight:700}
+  .hero-art .stripes{position:absolute;left:0;bottom:0;width:100%;height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,var(--ink) 26px 52px)}
+
+  /* ---------- marquee strip ---------- */
+  .strip{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;padding:11px 0}
+  .strip span{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:0 18px}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0}
+  .sec-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.01em;margin-top:12px}
+  .sec-head h2 em{font-style:normal;color:var(--red)}
+  .sec-head p{max-width:480px;color:var(--muted);font-size:16px}
+  .kicker{color:var(--red)}
+
+  /* ---------- about / areas ---------- */
+  .about{background:var(--paper2);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .about-grid p{font-size:17px;line-height:1.7;color:#3d3833}
+  .about-grid p + p{margin-top:14px}
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .area{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--paper)}
+  .area .n{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:26px;color:var(--red)}
+  .area h3{font-size:17px;margin:8px 0 6px}
+  .area p{font-size:14.5px;color:var(--muted);line-height:1.55}
+
+  /* ---------- programmes + filter ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .chip:hover{background:var(--ink);color:var(--paper)}
+  .chip.active{background:var(--red);border-color:var(--red);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;min-height:280px}
+  .card .icon{width:52px;height:52px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card .icon svg{width:28px;height:28px}
+  .card .cat{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  .card h3{font-size:21px;margin:8px 0 8px;line-height:1.2}
+  .card p{font-size:15px;color:var(--muted);flex:1}
+  .card .price-line{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:700;margin:16px 0 12px;color:var(--ink)}
+  .card .btn{justify-content:center;width:100%}
+  .card.hide{display:none}
+  .no-results{display:none;text-align:center;padding:36px;border:1px dashed var(--line);border-radius:var(--radius);font-family:'Helvetica Neue',Arial,sans-serif;color:var(--muted)}
+  .no-results.show{display:block}
+
+  /* ---------- timetable ---------- */
+  .timetable{background:var(--ink);color:#f6f2ec}
+  .timetable .sec-head h2{color:#f6f2ec}
+  .timetable .sec-head p{color:#b7b0a4}
+  .tt-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+  .tt-card{background:#221e1b;border:1px solid #3a352f;border-radius:var(--radius);padding:28px}
+  .tt-card h3{font-size:20px;margin-bottom:6px}
+  .tt-card p{color:#b7b0a4;font-size:15px}
+  .tt-rows{margin-top:18px}
+  .tt-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #3a352f;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px}
+  .tt-row:last-child{border-bottom:0}
+  .tt-row b{font-weight:700}
+  .tt-row span{color:#cfc8bd}
+  .tt-note{margin-top:20px;background:var(--red);border-radius:10px;padding:16px 18px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.5}
+  .tt-note b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+
+  /* ---------- visit / info ---------- */
+  .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .info-card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .info-card h3{font-size:18px;margin-bottom:10px}
+  .info-card p,.info-card li{font-size:15px;color:#3d3833;line-height:1.65}
+  .info-card ul{list-style:none}
+  .info-card li{padding:7px 0;border-bottom:1px solid var(--line)}
+  .info-card li:last-child{border-bottom:0}
+  .info-card li b{font-family:'Helvetica Neue',Arial,sans-serif}
+  .info-card a{color:var(--red);font-weight:700;text-decoration:none}
+  .info-card a:hover{text-decoration:underline}
+
+  /* ---------- join form ---------- */
+  .join{background:var(--paper2);border-top:1px solid var(--line)}
+  .join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .join-grid h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:800;margin-top:12px}
+  .join-grid h2 em{font-style:normal;color:var(--red)}
+  .join-grid .intro{color:var(--muted);font-size:16px;margin-top:14px;max-width:420px}
+  .join-grid .direct{margin-top:24px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.7}
+  .join-grid .direct a{color:var(--red);font-weight:700;text-decoration:none}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  label{display:block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 6px}
+  input,select,textarea{width:100%;font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;padding:12px 14px;border:1.5px solid #cfc8bd;border-radius:10px;background:#fff;color:var(--ink);margin-bottom:16px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+  textarea{min-height:96px;resize:vertical}
+  .form-note{font-size:13px;color:var(--muted);margin-top:12px;font-family:'Helvetica Neue',Arial,sans-serif}
+  #waPreview{display:none;margin-top:16px;background:#e9f7ee;border:1px solid #bfe6cc;border-radius:10px;padding:14px 16px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;word-break:break-all}
+  #waPreview a{color:#178a42;font-weight:700}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#cfc8bd;padding:56px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer .brand .name{color:#f6f2ec}
+  footer p{font-size:14.5px;line-height:1.7}
+  footer h4{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f6f2ec;margin-bottom:14px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:9px}
+  footer a{color:#cfc8bd;text-decoration:none;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px}
+  footer a:hover{color:#fff;text-decoration:underline}
+  .foot-base{border-top:1px solid #3a352f;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:#8f877c}
+  .foot-base a{color:#8f877c}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-copy{padding:48px 20px 44px}
+    .hero-art{min-height:280px;padding:32px 24px}
+    .hero-art .bigmark{width:110px;height:110px}
+    .about-grid,.tt-grid,.join-grid{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .areas,.visit-grid{grid-template-columns:1fr 1fr}
+    .sec-head{grid-template-columns:1fr}
+    nav.main{display:none}
+  }
+  @media (max-width:560px){
+    section{padding:52px 0}
+    .cards,.areas,.visit-grid{grid-template-columns:1fr}
+    .hero h1{font-size:42px}
+    .hero-facts div{padding-right:18px;margin-right:18px}
+    .hero-facts div:nth-child(2){border-right:0}
+    .foot-grid{grid-template-columns:1fr}
+    .topbar .hours{display:none}
+    .brand .name{font-size:16px}
+    .brand .sub{display:none}
+    .brand .mark{width:40px;height:40px;flex-basis:40px}
+    header .btn{padding:9px 14px;font-size:13px;white-space:nowrap}
+    .hero-cta .btn{width:100%;justify-content:center}
+    form{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="https://wa.me/971554737960" target="_blank" rel="noopener">WhatsApp: +971 55 473 7960</a>
+    <span class="hours">Mon–Sat 5:00 AM – 12:00 AM &nbsp;·&nbsp; Sun 3:30 PM – 12:00 AM</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Red Lion Fitness Gym — home">
+      <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Red Lion Fitness Gym logo"><rect width="48" height="48" rx="10" fill="#c8102e"/><path d="M24 8l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1L24 8z" fill="#f6f2ec"/><rect x="12" y="33" width="24" height="3.4" rx="1.7" fill="#e8a317"/></svg>
+      <span><span class="name">RED LION <span>FITNESS</span></span><br><span class="sub">Gym · Al Quoz 4, Dubai</span></span>
+    </a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="#programmes">Programmes</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#join">Join</a>
+    </nav>
+    <a class="btn btn-red" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20joining." target="_blank" rel="noopener">Join on WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Al Quoz 4 · Dubai · Grand Castle Building, 4th Floor</p>
+        <h1>Train hard.<br><em>Train</em> <span class="outline">like a lion</span>.</h1>
+        <p class="lede">A proper gym in Al Quoz 4 with <strong>three training areas</strong>, modern equipment, certified trainers and group classes — open early, open late, seven days a week. No website forms, no waiting around: message us on WhatsApp and start this week.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20joining." target="_blank" rel="noopener">Message on WhatsApp →</a>
+          <a class="btn btn-ghost" href="#programmes">See programmes</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>3 training areas</b><span>Two gym floors + outdoor gym</span></div>
+          <div><b>5 AM – midnight</b><span>Mon–Sat · Sun from 3:30 PM</span></div>
+          <div><b>Group classes</b><span>Daily cardio class included</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="bigmark" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#f6f2ec" stroke-width="3" opacity=".45"/><path d="M100 30l14 29 32 4.5-23 22.5 5.5 31.5L100 102l-28.5 15.5L77 86 54 63.5 86 59 100 30z" fill="#f6f2ec"/><path d="M60 158h80" stroke="#e8a317" stroke-width="8" stroke-linecap="round"/><path d="M74 172h52" stroke="#e8a317" stroke-width="8" stroke-linecap="round" opacity=".6"/></svg>
+        <p class="tag">Strength. Cardio.<br>Community.<br><small>Al Quoz 4 — Opposite Al Khail Gate</small></p>
+        <div class="stripes"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <span>Strength Training</span>·<span>Cardio</span>·<span>Group Classes</span>·<span>Personal Training</span>·<span>Outdoor Gym</span>·<span>Badminton Court</span>·<span>Al Quoz 4, Dubai</span>·<span>Strength Training</span>·<span>Cardio</span>·<span>Group Classes</span>·<span>Personal Training</span>
+  </div>
+
+  <!-- ABOUT / AREAS -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow kicker">The gym</p>
+          <h2 style="font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:800;margin:12px 0 18px">One gym.<br>Three ways to train.</h2>
+          <p>Red Lion Fitness Gym sits on the 4th floor of the Grand Castle Building in Al Quoz 4, opposite Al Khail Gate. Inside you will find two full gym floors and a rooftop outdoor area — so whether you want heavy lifting, a cardio session, a group class or a game of badminton after training, it is all under one roof.</p>
+          <p>Our trainers are certified and on the floor to help. New to the gym? Come in, look around, and ask us anything — the first step is a message on WhatsApp.</p>
+        </div>
+        <div class="areas" style="margin-top:0">
+          <div class="area"><span class="n">01</span><h3>Gym Floor 1</h3><p>Cardio machines and weight machines for a full-body session.</p></div>
+          <div class="area"><span class="n">02</span><h3>Gym Floor 2</h3><p>Dumbbells, benches and free weights for serious strength work.</p></div>
+          <div class="area"><span class="n">03</span><h3>Outdoor Gym &amp; Badminton</h3><p>Rooftop training under the open sky, with a badminton court.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMMES -->
+  <section id="programmes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow kicker">Programmes</p>
+          <h2>Pick your training.<br><em>Ask the price on WhatsApp.</em></h2>
+        </div>
+        <p>Every programme below is available at Red Lion Fitness Gym. Tap a filter to narrow it down, then tap “Ask on WhatsApp” — your message is pre-written with the programme name, so all you do is send it.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter programmes by category">
+        <button class="chip active" data-filter="all" type="button">All programmes</button>
+        <button class="chip" data-filter="strength" type="button">Strength</button>
+        <button class="chip" data-filter="cardio" type="button">Cardio</button>
+        <button class="chip" data-filter="group" type="button">Group Classes</button>
+        <button class="chip" data-filter="personal" type="button">Personal Training</button>
+        <button class="chip" data-filter="outdoor" type="button">Outdoor</button>
+      </div>
+
+      <div class="cards" id="cards">
+        <article class="card" data-cat="strength">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div>
+          <p class="cat">Strength</p>
+          <h3>Strength Training</h3>
+          <p>Build muscle and real strength with free weights, benches and weight machines across two gym floors, with trainers on hand to guide your form.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20Strength%20Training." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="strength">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="12" r="3.2"/><circle cx="17" cy="12" r="3.2"/><path d="M10.2 12h3.6"/></svg></div>
+          <p class="cat">Strength</p>
+          <h3>Free Weights &amp; Machines</h3>
+          <p>Dumbbells, plate-loaded machines and cable stations — everything you need for a structured lifting session, from your first rep to your heaviest set.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20Free%20Weights%20%26%20Machines." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="cardio">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></div>
+          <p class="cat">Cardio</p>
+          <h3>Cardio Training</h3>
+          <p>Treadmills and cardio machines on Gym Floor 1 for fat-burning, stamina and warm-ups — train at your own pace, any time the gym is open.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20Cardio%20Training." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="group">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.4-4.5 4.5-4.5S11.9 16 12.5 19M13.5 19c.5-2.3 1.8-3.5 3.4-3.5 1.4 0 2.6 1 3.1 3.5"/></svg></div>
+          <p class="cat">Group Classes</p>
+          <h3>Group Classes</h3>
+          <p>High-energy group workouts led by an instructor — train together, push each other, and stay consistent. Ask on WhatsApp for this week’s class days.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20Group%20Classes." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="group cardio">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg></div>
+          <p class="cat">Group Classes · Cardio</p>
+          <h3>Daily Cardio Class</h3>
+          <p>Our daily group cardio class — a guided, full-body session on the mats. A great way to start if you are new to the gym. Ask on WhatsApp for today’s session time.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20the%20Daily%20Cardio%20Class." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="personal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.4"/><path d="M5.5 20c.8-3.6 3.4-5.4 6.5-5.4s5.7 1.8 6.5 5.4"/></svg></div>
+          <p class="cat">Personal Training</p>
+          <h3>Personal Training</h3>
+          <p>One-to-one coaching with a certified trainer — a plan built around your goal, your level and your schedule, with someone correcting every rep.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20Personal%20Training." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="outdoor group">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+          <p class="cat">Outdoor · Group Classes</p>
+          <h3>Outdoor Gym &amp; Badminton</h3>
+          <p>Train under the open sky on our rooftop outdoor gym, then finish with a game on the badminton court. Evening sessions are a favourite here.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20ask%20about%20the%20Outdoor%20Gym%20%26%20Badminton." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <article class="card" data-cat="personal strength">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6 19.5V9l6-5 6 5v10.5"/><path d="M9.5 19.5v-5h5v5"/></svg></div>
+          <p class="cat">Personal Training · Strength</p>
+          <h3>Getting Started — First Visit</h3>
+          <p>Never trained before? Book a first visit: we will show you the floors, the equipment and the classes, and help you pick the right starting programme.</p>
+          <p class="price-line">Price on WhatsApp</p>
+          <a class="btn btn-wa" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20I%27d%20like%20to%20book%20a%20first%20visit." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+      </div>
+      <p class="no-results" id="noResults">No programmes in this category yet — message us on WhatsApp and we will help you pick the right one.</p>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section class="timetable" id="timetable">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" style="color:var(--gold)">Opening hours &amp; classes</p>
+          <h2>Open early.<br><em style="color:var(--red)">Open late.</em></h2>
+        </div>
+        <p>Opening hours are fixed. Class days and times change week to week — so instead of printing a timetable that goes out of date, ask us on WhatsApp and we will send you this week’s schedule.</p>
+      </div>
+      <div class="tt-grid">
+        <div class="tt-card">
+          <h3>Opening hours</h3>
+          <p>Walk in any time during these hours.</p>
+          <div class="tt-rows">
+            <div class="tt-row"><b>Monday – Saturday</b><span>5:00 AM – 12:00 AM</span></div>
+            <div class="tt-row"><b>Sunday</b><span>3:30 PM – 12:00 AM</span></div>
+          </div>
+          <div class="tt-note"><b>This week’s class timetable</b>Ask on WhatsApp for this week’s timetable — class days and session times are confirmed week by week.</div>
+        </div>
+        <div class="tt-card">
+          <h3>How classes work</h3>
+          <p>Group sessions run through the week, including a daily cardio class. Because days and times are set week by week, we do not publish fixed class times here — the fastest way to get them is a WhatsApp message.</p>
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-red" href="https://wa.me/971554737960?text=Hi%20Red%20Lion%20Fitness%20Gym%2C%20please%20send%20me%20this%20week%27s%20class%20timetable." target="_blank" rel="noopener">Ask for this week’s timetable</a>
+          </div>
+          <p style="margin-top:18px">Prefer to call? <a href="tel:+971554737960" style="color:#fff;font-weight:700">+971 55 473 7960</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow kicker">Visit us</p>
+          <h2>Find us in <em>Al Quoz 4.</em></h2>
+        </div>
+        <p>On the 4th floor of the Grand Castle Building, opposite Al Khail Gate. Message us on WhatsApp if you need directions — we will send you the location pin.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="info-card">
+          <h3>Address</h3>
+          <p>Grand Castle Building, 4th Floor<br>74 Latifa Bint Hamdan St<br>Al Quoz 4, Dubai, UAE<br><span style="color:var(--muted)">Opposite Al Khail Gate</span></p>
+          <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Red+Lion+Fitness+Gym+Al+Quoz+4+Dubai" target="_blank" rel="noopener">Open in Google Maps →</a></p>
+        </div>
+        <div class="info-card">
+          <h3>Contact</h3>
+          <ul>
+            <li><b>WhatsApp / Call:</b> <a href="https://wa.me/971554737960" target="_blank" rel="noopener">+971 55 473 7960</a></li>
+            <li><b>Instagram:</b> <a href="https://www.instagram.com/redlionfitnessdxb/" target="_blank" rel="noopener">@redlionfitnessdxb</a></li>
+            <li><b>Facebook:</b> <a href="https://www.facebook.com/search/top?q=%40REDLIONFITNESSGYM" target="_blank" rel="noopener">@REDLIONFITNESSGYM</a></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Reviews</h3>
+          <p>See what members say about training here — read our reviews on Google before your first visit.</p>
+          <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Red+Lion+Fitness+Gym+Al+Quoz+4+Dubai" target="_blank" rel="noopener">Read reviews on Google →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN FORM -->
+  <section class="join" id="join">
+    <div class="wrap">
+      <div class="join-grid">
+        <div>
+          <p class="eyebrow kicker">Join / Enquire</p>
+          <h2>Ready to start?<br><em>Send us a message.</em></h2>
+          <p class="intro">Fill in the form and tap “Send on WhatsApp”. Your message opens in WhatsApp, pre-written and ready to send — no account, no waiting for a call back.</p>
+          <p class="direct">Prefer to message directly?<br>WhatsApp us at <a href="https://wa.me/971554737960" target="_blank" rel="noopener">+971 55 473 7960</a><br>or follow us on Instagram <a href="https://www.instagram.com/redlionfitnessdxb/" target="_blank" rel="noopener">@redlionfitnessdxb</a>.</p>
+        </div>
+        <form id="joinForm" novalidate>
+          <label for="fName">Your name</label>
+          <input id="fName" name="name" type="text" placeholder="e.g. Ahmed Khan" required>
+          <label for="fGoal">I’m interested in</label>
+          <select id="fGoal" name="goal">
+            <option>General membership</option>
+            <option>Strength Training</option>
+            <option>Cardio Training</option>
+            <option>Group Classes</option>
+            <option>Daily Cardio Class</option>
+            <option>Personal Training</option>
+            <option>Outdoor Gym &amp; Badminton</option>
+            <option>First visit / tour</option>
+            <option>This week’s class timetable</option>
+          </select>
+          <label for="fMsg">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="fMsg" name="message" placeholder="e.g. I’m a beginner and I’d like to train in the evenings."></textarea>
+          <button class="btn btn-wa" type="submit" style="width:100%;justify-content:center">Send on WhatsApp →</button>
+          <p class="form-note">This form does not store anything — it opens WhatsApp with your message ready to send.</p>
+          <div id="waPreview" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:14px">
+          <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Red Lion Fitness Gym logo"><rect width="48" height="48" rx="10" fill="#c8102e"/><path d="M24 8l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1L24 8z" fill="#f6f2ec"/><rect x="12" y="33" width="24" height="3.4" rx="1.7" fill="#e8a317"/></svg>
+          <span><span class="name">RED LION <span style="color:var(--red)">FITNESS</span></span><br><span class="sub">Gym · Al Quoz 4, Dubai</span></span>
+        </a>
+        <p style="margin-top:14px">Strength, cardio, group classes and personal training in Al Quoz 4, Dubai — across two gym floors and a rooftop outdoor gym.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#timetable">Opening hours &amp; timetable</a></li>
+          <li><a href="#visit">Visit us</a></li>
+          <li><a href="#join">Join / Enquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/971554737960" target="_blank" rel="noopener">WhatsApp: +971 55 473 7960</a></li>
+          <li><a href="tel:+971554737960">Call: +971 55 473 7960</a></li>
+          <li><a href="https://www.instagram.com/redlionfitnessdxb/" target="_blank" rel="noopener">Instagram: @redlionfitnessdxb</a></li>
+          <li>Grand Castle Building, 4th Floor, Al Quoz 4, Dubai</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Red Lion Fitness Gym, Al Quoz 4, Dubai. All rights reserved.</span>
+      <span>Mon–Sat 5:00 AM – 12:00 AM · Sun 3:30 PM – 12:00 AM</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Programme filter
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cards .card');
+  var noResults = document.getElementById('noResults');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        var show = (f === 'all') || cats.indexOf(f) !== -1;
+        card.classList.toggle('hide', !show);
+        if (show) shown++;
+      });
+      noResults.classList.toggle('show', shown === 0);
+    });
+  });
+
+  // Join form -> prefilled WhatsApp link
+  var form = document.getElementById('joinForm');
+  var preview = document.getElementById('waPreview');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var goal = document.getElementById('fGoal').value;
+    var msg = document.getElementById('fMsg').value.trim();
+    if (!name) {
+      document.getElementById('fName').focus();
+      document.getElementById('fName').style.outline = '2px solid #c8102e';
+      return;
+    }
+    var text = 'Hi Red Lion Fitness Gym, my name is ' + name + '. I am interested in ' + goal + '.';
+    if (msg) text += ' ' + msg;
+    text += ' Please send me the details.';
+    var url = 'https://wa.me/971554737960?text=' + encodeURIComponent(text);
+    preview.style.display = 'block';
+    preview.innerHTML = 'Your WhatsApp message is ready — <a href="' + url + '" target="_blank" rel="noopener">tap here to open it in WhatsApp</a> if it does not open automatically.';
+    window.open(url, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
