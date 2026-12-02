@@ -39,8 +39,8 @@
   .rating-strip b{font-size:20px;color:var(--paper)}
   .rating-strip a{color:var(--teal2)}
   /* CSS-only hero visual */
-  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(155deg,#20262C 0%,#0B0C0E 55%,#0F2A28 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(31,182,166,.45) 0%,rgba(31,182,166,0) 68%);top:-90px;right:-70px}
+  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:#20262C;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:transparent;top:-90px;right:-70px}
   .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(245,242,236,.28);bottom:-60px;left:-50px}
   .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--paper);color:var(--ink);border-radius:50%;width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .hero-visual .seal b{font-size:22px;color:var(--teal)}
@@ -70,8 +70,8 @@
   .svc-card{border-radius:8px;padding:26px 22px;color:var(--paper)}
   .svc-card h3{font-size:22px;margin-bottom:6px}
   .svc-card p{font-size:14px;opacity:.92}
-  .svc-card.c1{background:linear-gradient(135deg,#233038,#0B0C0E)}
-  .svc-card.c2{background:linear-gradient(135deg,#0F5B52,#082B27)}
+  .svc-card.c1{background:#233038}
+  .svc-card.c2{background:#0F5B52}
   /* branches */
   .branches{padding:52px 0;background:var(--ink);color:var(--paper)}
   .branches h2{font-size:30px;margin-bottom:6px}
@@ -144,7 +144,23 @@
     .reviews .big{font-size:34px}
     .book .row2{grid-template-columns:1fr}
   }
+
+/* northline-reveal: scroll-reveal + hero entrance (JS-gated, no-JS stays visible) */
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--reveal-delay,0ms)}
+html.js .reveal .reveal{transform:translateY(12px)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .hero>*{animation:northline-hero-in .8s ease both}
+html.js .hero>*:nth-child(2){animation-delay:.12s}
+html.js .hero>*:nth-child(3){animation-delay:.24s}
+html.js .hero>*:nth-child(4){animation-delay:.36s}
+@keyframes northline-hero-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  html.js .hero>*{animation:none}
+}
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}.hero>*{animation:none !important}</style></noscript>
 </head>
 <body>
 
@@ -379,5 +395,45 @@
   });
 </script>
 
+
+<script>
+/* northline-reveal */
+(function(){
+  document.documentElement.classList.add('js');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = [];
+  function add(el, delay){
+    if(!el || el.classList.contains('reveal')) return;
+    el.classList.add('reveal');
+    if(delay) el.style.setProperty('--reveal-delay', delay + 'ms');
+    targets.push(el);
+  }
+  document.querySelectorAll('section:not(.hero), footer').forEach(function(el){ add(el, 0); });
+  document.querySelectorAll('article, .card, .treat-card, .svc-card, .form-card, .book-card, .step, .branch').forEach(function(el){
+    var idx = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    add(el, (idx % 6) * 90);
+  });
+  if(reduced || !('IntersectionObserver' in window)){
+    targets.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+  /* Safety: never leave above-the-fold content hidden if observer misses. */
+  setTimeout(function(){
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }, 2500);
+})();
+</script>
 </body>
 </html>
