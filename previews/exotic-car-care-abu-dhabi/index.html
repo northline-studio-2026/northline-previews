@@ -39,8 +39,8 @@
   .rating-strip b{font-size:20px;color:var(--paper)}
   .rating-strip a{color:var(--gold2)}
   /* CSS-only hero visual: supercar silhouette */
-  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#23262C 0%,#0B0C0E 58%,#2A1D0F 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.45) 0%,rgba(201,162,39,0) 68%);top:-90px;right:-70px}
+  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:#141518;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(201,162,39,.22);top:-90px;right:-70px}
   .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(244,241,234,.28);bottom:-60px;left:-50px}
   .hero-visual .seal{position:absolute;top:22px;right:22px;background:var(--paper);color:var(--ink);border-radius:50%;width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .hero-visual .seal b{font-size:22px;color:var(--copper)}
@@ -77,8 +77,8 @@
   .svc-card{border-radius:8px;padding:26px 22px;color:var(--paper)}
   .svc-card h3{font-size:22px;margin-bottom:6px}
   .svc-card p{font-size:14px;opacity:.92}
-  .svc-card.c1{background:linear-gradient(135deg,#3A3F46,#141518)}
-  .svc-card.c2{background:linear-gradient(135deg,#8A5A24,#4A2E1B)}
+  .svc-card.c1{background:#23262c}
+  .svc-card.c2{background:#5c3d1e}
   /* booking band */
   .book-band{padding:52px 0}
   .book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
@@ -137,6 +137,13 @@
     .reviews .big{font-size:34px}
     .book .row2{grid-template-columns:1fr}
   }
+
+/* Northline scroll-reveal (JS-gated: content stays visible without JS) */
+html.js-reveal .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+html.js-reveal .reveal.is-visible{opacity:1;transform:none}
+html.js-reveal .hero-entrance{animation:nl-hero-in .9s cubic-bezier(.22,.61,.36,1) both}
+@keyframes nl-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){html.js-reveal .reveal{opacity:1!important;transform:none!important;transition:none!important}html.js-reveal .hero-entrance{animation:none!important}}
 </style>
 </head>
 <body>
@@ -344,5 +351,46 @@
   });
 </script>
 
+
+<!-- Northline scroll-reveal -->
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero=document.querySelector('.hero');
+  var seen=[];
+  function add(el){if(el&&seen.indexOf(el)===-1&&!(hero&&hero.contains(el)&&el!==hero)){seen.push(el);}}
+  document.querySelectorAll('section:not(.hero), article, footer').forEach(add);
+  document.querySelectorAll('[class*="card"],[class*="tile"]').forEach(function(el){
+    if(el.closest('header,nav,.topbar'))return;
+    add(el);
+  });
+  seen.forEach(function(el,i){
+    el.classList.add('reveal');
+    var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList&&c.classList.contains('reveal');}):[];
+    var idx=Math.max(0,sibs.indexOf(el));
+    el.style.setProperty('--reveal-delay',Math.min(idx,5)*90+'ms');
+  });
+  if(reduce||!('IntersectionObserver' in window)){
+    seen.forEach(function(el){el.classList.add('is-visible');});
+    return;
+  }
+  document.documentElement.classList.add('js-reveal');
+  if(hero)hero.classList.add('hero-entrance');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  seen.forEach(function(el){io.observe(el);});
+  /* Safety: reveal anything already in view if observer stalls */
+  setTimeout(function(){
+    seen.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('is-visible');
+    });
+  },1600);
+})();
+</script>
 </body>
 </html>
