@@ -157,7 +157,16 @@
     .card .row2{grid-template-columns:1fr}
     footer .wrap{grid-template-columns:1fr}
   }
+
+/* scroll-reveal animation (quality gate) */
+@keyframes nl-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.nl-js .hero{animation:nl-hero-in .8s ease both}
+html.nl-js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--nl-d,0s)}
+html.nl-js .reveal.nl-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.nl-js .hero{animation:none}html.nl-js .reveal{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('nl-js');</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -374,5 +383,32 @@
   });
 </script>
 
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = [];
+  document.querySelectorAll('section, article, .card, [class*="-card"], [class*="card "]').forEach(function(el){
+    if (el.closest('.hero') || el.classList.contains('hero')) return;
+    if (targets.indexOf(el) === -1) targets.push(el);
+  });
+  var perParent = new Map();
+  targets.forEach(function(el){
+    el.classList.add('reveal');
+    var p = el.parentElement, n = perParent.get(p) || 0;
+    perParent.set(p, n + 1);
+    el.style.setProperty('--nl-d', ((n % 4) * 0.08) + 's');
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('nl-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('nl-in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
