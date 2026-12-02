@@ -49,7 +49,7 @@
     transition: filter .2s ease, transform .2s ease, border-color .2s ease, background .2s ease;
   }
   .btn-amber {
-    background: linear-gradient(120deg, #b26f14, #d98e2b 45%, #f0b45c 55%, #d98e2b);
+    background: #f0b45c;
     color: #14100a;
   }
   .btn-amber:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -64,8 +64,8 @@
   .hero {
     padding: 112px 0 56px; text-align: center;
     background:
-      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(217,142,43,.16), transparent 70%),
-      radial-gradient(ellipse 45% 35% at 80% 100%, rgba(217,142,43,.08), transparent 70%);
+      transparent,
+      transparent;
   }
   @media (min-width: 640px) { .hero { padding: 144px 0 80px; } }
   .eyebrow { font-size: 11px; letter-spacing: .35em; color: #e8a94a; font-weight: 600; }
@@ -74,10 +74,10 @@
   @media (min-width: 640px) { h1 { font-size: 72px; } }
   @media (min-width: 1024px) { h1 { font-size: 96px; } }
   .amber-text {
-    background: linear-gradient(100deg, #8a5a12 0%, #d98e2b 25%, #f6cd7d 50%, #d98e2b 75%, #8a5a12 100%);
+    background: #f6cd7d;
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .gold-line { background: linear-gradient(90deg, transparent, #d98e2b, transparent); height: 1px; width: 160px; margin: 24px auto 32px; }
+  .gold-line { background: #d98e2b; height: 1px; width: 160px; margin: 24px auto 32px; }
   @media (min-width: 640px) { .gold-line { width: 224px; margin: 32px auto; } }
   .hero p.lede { font-size: 16px; color: #c7c9cc; max-width: 672px; margin: 0 auto; line-height: 1.625; }
   @media (min-width: 640px) { .hero p.lede { font-size: 20px; } }
@@ -123,7 +123,7 @@
   .card a.quote:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   /* how it works */
-  .sheen { background: linear-gradient(115deg, #0c0e10 0%, #141416 40%, #1e1e22 50%, #141416 60%, #0c0e10 100%); border-top: 1px solid #2a2d30; border-bottom: 1px solid #2a2d30; }
+  .sheen { background: #1e1e22; border-top: 1px solid #2a2d30; border-bottom: 1px solid #2a2d30; }
   .steps { display: grid; gap: 32px; margin-top: 0; }
   @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
   .step .big { font-family: Georgia, serif; font-size: 30px; color: #f0b45c; }
@@ -191,7 +191,16 @@
     box-shadow: 0 10px 15px -3px rgba(0,0,0,.5);
   }
   @media (min-width: 640px) { .fab { display: flex; } }
+
+/* scroll-reveal animation (quality gate) */
+@keyframes nl-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.nl-js .hero{animation:nl-hero-in .8s ease both}
+html.nl-js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--nl-d,0s)}
+html.nl-js .reveal.nl-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.nl-js .hero{animation:none}html.nl-js .reveal{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('nl-js');</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -432,6 +441,33 @@
       + (msg ? '%0A%0AMessage: ' + encodeURIComponent(msg) : '');
     window.open('https://wa.me/971564260003?text=' + text, '_blank');
   });
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = [];
+  document.querySelectorAll('section, article, .card, [class*="-card"], [class*="card "]').forEach(function(el){
+    if (el.closest('.hero') || el.classList.contains('hero')) return;
+    if (targets.indexOf(el) === -1) targets.push(el);
+  });
+  var perParent = new Map();
+  targets.forEach(function(el){
+    el.classList.add('reveal');
+    var p = el.parentElement, n = perParent.get(p) || 0;
+    perParent.set(p, n + 1);
+    el.style.setProperty('--nl-d', ((n % 4) * 0.08) + 's');
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('nl-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('nl-in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
