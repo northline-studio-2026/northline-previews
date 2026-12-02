@@ -36,8 +36,8 @@
   .follow-line{margin-top:24px;border-top:2px solid var(--ink);padding-top:16px;font-size:14px;font-family:Arial,Helvetica,sans-serif}
   .follow-line b{font-size:20px}
   /* hero visual — CSS only */
-  .hero-visual{position:relative;margin-top:30px;border-radius:8px;overflow:hidden;background:linear-gradient(155deg,#1E1B18 0%,#3A2F22 55%,#A9853F 100%);min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-  .hero-visual::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.45) 0%,rgba(201,168,106,0) 68%);top:-80px;left:-60px}
+  .hero-visual{position:relative;margin-top:30px;border-radius:8px;overflow:hidden;background:#3A2F22;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:transparent;top:-80px;left:-60px}
   .hero-visual::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(250,246,239,.35);bottom:-70px;right:-60px}
   .hero-visual .word{position:relative;font-style:italic;font-size:76px;line-height:.95;color:var(--cream);letter-spacing:-.01em}
   .hero-visual .word span{display:block;font-size:18px;font-style:normal;font-family:Arial,Helvetica,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin-top:12px;color:var(--gold2)}
@@ -66,8 +66,8 @@
   .serv-card{border-radius:8px;padding:26px 22px;color:var(--cream)}
   .serv-card h3{font-size:22px;margin-bottom:6px}
   .serv-card p{font-size:14px;opacity:.93;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-  .serv-card.c1{background:linear-gradient(135deg,#A9853F,#6E5626)}
-  .serv-card.c2{background:linear-gradient(135deg,#3A2F22,#1E1B18)}
+  .serv-card.c1{background:#6E5626}
+  .serv-card.c2{background:#1E1B18}
   /* booking band */
   .book-band{background:var(--gold);color:#FFF8EC;padding:52px 0}
   .book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
@@ -127,7 +127,16 @@
     .book .row2{grid-template-columns:1fr}
     .stickybar a{font-size:14px;white-space:nowrap;padding:13px 6px}
   }
+
+/* scroll-reveal animation (quality gate) */
+@keyframes nl-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.nl-js .hero{animation:nl-hero-in .8s ease both}
+html.nl-js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--nl-d,0s)}
+html.nl-js .reveal.nl-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.nl-js .hero{animation:none}html.nl-js .reveal{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('nl-js');</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -328,5 +337,32 @@
   });
 </script>
 
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = [];
+  document.querySelectorAll('section, article, .card, [class*="-card"], [class*="card "]').forEach(function(el){
+    if (el.closest('.hero') || el.classList.contains('hero')) return;
+    if (targets.indexOf(el) === -1) targets.push(el);
+  });
+  var perParent = new Map();
+  targets.forEach(function(el){
+    el.classList.add('reveal');
+    var p = el.parentElement, n = perParent.get(p) || 0;
+    perParent.set(p, n + 1);
+    el.style.setProperty('--nl-d', ((n % 4) * 0.08) + 's');
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('nl-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('nl-in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
