@@ -178,6 +178,13 @@
     .period-note{margin-left:0;width:100%}
     .float-wa{width:52px;height:52px}
   }
+
+/* Northline scroll-reveal (JS-gated: content stays visible without JS) */
+html.js-reveal .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+html.js-reveal .reveal.is-visible{opacity:1;transform:none}
+html.js-reveal .hero-entrance{animation:nl-hero-in .9s cubic-bezier(.22,.61,.36,1) both}
+@keyframes nl-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){html.js-reveal .reveal{opacity:1!important;transform:none!important;transition:none!important}html.js-reveal .hero-entrance{animation:none!important}}
 </style>
 </head>
 <body>
@@ -765,6 +772,47 @@
     result.innerHTML = 'Your enquiry is ready — WhatsApp should open now. If it did not, use this link: <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
     window.open(url, '_blank');
   });
+})();
+</script>
+
+<!-- Northline scroll-reveal -->
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero=document.querySelector('.hero');
+  var seen=[];
+  function add(el){if(el&&seen.indexOf(el)===-1&&!(hero&&hero.contains(el)&&el!==hero)){seen.push(el);}}
+  document.querySelectorAll('section:not(.hero), article, footer').forEach(add);
+  document.querySelectorAll('[class*="card"],[class*="tile"]').forEach(function(el){
+    if(el.closest('header,nav,.topbar'))return;
+    add(el);
+  });
+  seen.forEach(function(el,i){
+    el.classList.add('reveal');
+    var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList&&c.classList.contains('reveal');}):[];
+    var idx=Math.max(0,sibs.indexOf(el));
+    el.style.setProperty('--reveal-delay',Math.min(idx,5)*90+'ms');
+  });
+  if(reduce||!('IntersectionObserver' in window)){
+    seen.forEach(function(el){el.classList.add('is-visible');});
+    return;
+  }
+  document.documentElement.classList.add('js-reveal');
+  if(hero)hero.classList.add('hero-entrance');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  seen.forEach(function(el){io.observe(el);});
+  /* Safety: reveal anything already in view if observer stalls */
+  setTimeout(function(){
+    seen.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('is-visible');
+    });
+  },1600);
 })();
 </script>
 </body>
