@@ -36,8 +36,8 @@
   .trust{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-family:Arial,Helvetica,sans-serif}
   .trust span{font-size:13px;font-weight:700;letter-spacing:.04em;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;color:var(--ink2)}
   /* CSS-only hero visual */
-  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#3A2E22 0%,#A97F45 48%,#211D1A 100%);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
-  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.55) 0%,rgba(201,168,106,0) 68%);top:-90px;right:-70px}
+  .hero-visual{position:relative;margin-top:34px;border-radius:8px;overflow:hidden;background:#A97F45;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+  .hero-visual::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:transparent;top:-90px;right:-70px}
   .hero-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(250,247,241,.35);bottom:-60px;left:-50px}
   .hero-visual .word{position:relative;font-style:italic;font-size:82px;line-height:.95;color:var(--ivory);letter-spacing:-.01em}
   .hero-visual .word span{display:block;font-size:19px;font-style:normal;font-family:Arial,Helvetica,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--gold)}
@@ -65,8 +65,8 @@
   .treat-card{border-radius:8px;padding:26px 22px;color:var(--ivory)}
   .treat-card h3{font-size:22px;margin-bottom:6px}
   .treat-card p{font-size:14px;opacity:.92;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-  .treat-card.c1{background:linear-gradient(135deg,#A97F45,#6B4E26)}
-  .treat-card.c2{background:linear-gradient(135deg,#3A2E22,#211D1A)}
+  .treat-card.c1{background:#6B4E26}
+  .treat-card.c2{background:#211D1A}
   /* booking band */
   .book-band{background:var(--bronze);color:#FFF7EA;padding:52px 0}
   .book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
@@ -125,7 +125,16 @@
     .reviews .big{font-size:34px}
     .book .row2{grid-template-columns:1fr}
   }
+
+/* scroll-reveal animation (quality gate) */
+@keyframes nl-hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html.nl-js .hero{animation:nl-hero-in .8s ease both}
+html.nl-js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--nl-d,0s)}
+html.nl-js .reveal.nl-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.nl-js .hero{animation:none}html.nl-js .reveal{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('nl-js');</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -318,5 +327,32 @@
   });
 </script>
 
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = [];
+  document.querySelectorAll('section, article, .card, [class*="-card"], [class*="card "]').forEach(function(el){
+    if (el.closest('.hero') || el.classList.contains('hero')) return;
+    if (targets.indexOf(el) === -1) targets.push(el);
+  });
+  var perParent = new Map();
+  targets.forEach(function(el){
+    el.classList.add('reveal');
+    var p = el.parentElement, n = perParent.get(p) || 0;
+    perParent.set(p, n + 1);
+    el.style.setProperty('--nl-d', ((n % 4) * 0.08) + 's');
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('nl-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('nl-in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
